@@ -23,6 +23,12 @@ const TYPE_LABEL: Record<string, string> = {
 
 const remainingPlanned = stats.plannedArticlesCount - stats.publishedArticlesCount;
 
+const categoryCountsMap = new Map<string, number>();
+for (const art of published) {
+  categoryCountsMap.set(art.category, (categoryCountsMap.get(art.category) ?? 0) + 1);
+}
+const articleCategories = Array.from(categoryCountsMap.entries()).sort((a, b) => b[1] - a[1]);
+
 const batchSummary = [
   { id: 'TASK 02-01', count: stats.batchCounts.batch1, published: published.filter((a) => a.batch === 'TASK 02-01').length, note: '第一批基础评测与场景对比文章（20/20 已全部上线）' },
   { id: 'TASK 02-02', count: stats.batchCounts.batch2, published: published.filter((a) => a.batch === 'TASK 02-02').length, note: '第二批品牌拆解、大容量横评、客户端与排障风控（20/20 已全部上线）' },
@@ -33,15 +39,15 @@ const previewItems = planned.slice(0, 200);
 ---
 
 <BaseLayout
-  title={`正式文章库（已发布 ${stats.publishedArticlesCount} 篇 / 规划 ${stats.plannedArticlesCount} 篇）— ${site.name}`}
-  description={`浏览 ${site.name} 已上线的 ${stats.publishedArticlesCount} 篇首轮原创试生产正式文章（含 ${stats.articleFaqCount} 条独立问答），并查看 20+20+100+60 共 ${stats.plannedArticlesCount} 篇批次排期。`}
+  title={`文章精选与目录（已发布 ${stats.publishedArticlesCount} 篇 / 规划 ${stats.plannedArticlesCount} 篇）— ${site.name}`}
+  description={`浏览 ${site.name} 全部 ${stats.publishedArticlesCount} 篇正式文章（含 ${stats.articleFaqCount} 条独立问答），支持分类筛选与关键词检索，并查看 20+20+100+60 批次排期。`}
   canonicalPath="/articles/"
-  activeNav="guides"
+  activeNav="articles"
 >
-  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '文章规划与目录' }]} />
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '文章精选' }]} />
 
   <header class="jcpro-page-head">
-    <h1 class="jcpro-page-title">正式文章库与发布排期</h1>
+    <h1 class="jcpro-page-title">文章精选与完整目录</h1>
     <p class="jcpro-page-lead">
       正式文章规划总量 <strong>{stats.plannedArticlesCount} 篇</strong>（按批次 20 + 20 + 100 + 60 推进）。当前已完成<strong>全部 {stats.publishedArticlesCount} / {stats.plannedArticlesCount} 篇正式文章</strong>（累计文章专属 FAQ {stats.articleFaqCount} 条，全站 FAQ {stats.uniqueFaqTotal} 条），全部四批均已上线真实静态页面。
     </p>
@@ -78,12 +84,46 @@ const previewItems = planned.slice(0, 200);
       <SectionHeader
         index="01"
         title={`已发布正式文章（全部 ${published.length} 篇）`}
-        subtitle="每篇均附 4 个实质性正文章节与 10 条独立问答，数据引用本站 2026-12 归档快照参考口径。"
+        subtitle="支持按分类或关键词即时筛选全部 200 篇文章，每篇均附 4 个实质性正文章节与 10 条独立问答。"
         level="h2"
       />
-      <div class="jcpro-pub-grid">
+
+      <div class="jcpro-art-toolbar" data-pagefind-ignore="all">
+        <div class="jcpro-art-search-row">
+          <label class="jcpro-sr-only" for="jcpro-art-search">筛选正式文章</label>
+          <input
+            id="jcpro-art-search"
+            type="search"
+            class="jcpro-art-search-input"
+            placeholder="输入编号、标题、关键词或分类（例如：Clash、环球梯、年付）"
+            autocomplete="off"
+          />
+          <button type="button" id="jcpro-art-reset" class="jcpro-art-reset-btn">重置</button>
+          <a class="jcpro-art-pf-link" href="/search/">全文搜索（Pagefind）→</a>
+        </div>
+        <div class="jcpro-art-cats" role="tablist" aria-label="文章分类筛选">
+          <button type="button" class="jcpro-art-cat is-active" data-art-cat="all" role="tab" aria-selected="true">
+            全部（{published.length}）
+          </button>
+          {articleCategories.map(([cat, count]) => (
+            <button type="button" class="jcpro-art-cat" data-art-cat={cat} role="tab" aria-selected="false">
+              {cat}（{count}）
+            </button>
+          ))}
+        </div>
+        <p class="jcpro-art-count" id="jcpro-art-count" aria-live="polite">
+          当前显示 <strong>{published.length}</strong> / {published.length} 篇
+        </p>
+      </div>
+
+      <div class="jcpro-pub-grid" id="jcpro-pub-grid">
         {published.map((art) => (
-          <article class="jcpro-pub-card">
+          <article
+            class="jcpro-pub-card"
+            data-art-card
+            data-art-category={art.category}
+            data-art-search={`${art.id} ${art.title} ${art.description} ${art.primaryKeyword} ${art.category} ${TYPE_LABEL[art.articleType] ?? art.articleType}`.toLowerCase()}
+          >
             <div class="jcpro-pub-card__meta">
               <span class="jcpro-mono jcpro-pub-id">{art.id}</span>
               <DataTag label={art.category} tone="teal" />
@@ -100,6 +140,9 @@ const previewItems = planned.slice(0, 200);
           </article>
         ))}
       </div>
+      <p id="jcpro-art-empty" class="jcpro-art-empty" hidden>
+        未匹配到符合当前分类或关键词的文章，请尝试清空检索词或点击「重置」。
+      </p>
     </section>
   )}
 
@@ -169,6 +212,67 @@ const previewItems = planned.slice(0, 200);
     </section>
   )}
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const searchInput = document.getElementById('jcpro-art-search');
+    const resetBtn = document.getElementById('jcpro-art-reset');
+    const countEl = document.getElementById('jcpro-art-count');
+    const emptyEl = document.getElementById('jcpro-art-empty');
+    const catBtns = Array.from(document.querySelectorAll('[data-art-cat]'));
+    const cards = Array.from(document.querySelectorAll('[data-art-card]'));
+    if (!searchInput || !cards.length) return;
+
+    let activeCat = 'all';
+    const total = cards.length;
+
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const cat = card.getAttribute('data-art-category') || '';
+        const hay = card.getAttribute('data-art-search') || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchQ = !q || hay.includes(q);
+        const visible = matchCat && matchQ;
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+      if (countEl) {
+        countEl.textContent = '当前显示 ' + shown + ' / ' + total + ' 篇';
+      }
+      if (emptyEl) {
+        emptyEl.hidden = shown > 0;
+      }
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-art-cat') || 'all';
+        catBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilter);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCat = 'all';
+        catBtns.forEach((b) => {
+          const on = (b.getAttribute('data-art-cat') || '') === 'all';
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        applyFilter();
+      });
+    }
+  })();
+</script>
 
 <style>
   .jcpro-page-head {
@@ -395,5 +499,111 @@ const previewItems = planned.slice(0, 200);
   .jcpro-tbl-link:hover {
     color: var(--jcpro-accent, #b83a2d);
     text-decoration: underline;
+  }
+
+  .jcpro-art-toolbar {
+    margin: 0.85rem 0 1rem;
+    padding: 0.9rem;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .jcpro-art-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .jcpro-art-search-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-radius: 2px;
+    background: #ffffff;
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.9rem;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+
+  .jcpro-art-reset-btn {
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: var(--jcpro-canvas, #eef1f2);
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .jcpro-art-reset-btn:hover {
+    border-color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-art-pf-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .jcpro-art-pf-link:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+
+  .jcpro-art-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .jcpro-art-cat {
+    min-height: 34px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: var(--jcpro-canvas, #eef1f2);
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .jcpro-art-cat:hover {
+    border-color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-art-cat.is-active {
+    background: var(--jcpro-ink, #161b20);
+    border-color: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+  }
+
+  .jcpro-art-count {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    font-family: var(--jcpro-font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-art-empty {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    border: 1px dashed var(--jcpro-rule, #c9d1d6);
+    background: var(--jcpro-surface, #fafbfc);
+    font-size: 0.88rem;
+    color: var(--jcpro-ink-muted, #4a5560);
   }
 </style>

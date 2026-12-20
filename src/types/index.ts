@@ -78,6 +78,17 @@ export interface FaqItem {
   brandSlug?: string;
 }
 
+export interface SiteFaqIndexEntry {
+  id: string;
+  q: string;
+  a: string;
+  src: 'faq_center' | 'home' | 'brand' | 'guide' | 'article';
+  srcLabel: string;
+  cat: string;
+  url: string;
+  pageTitle: string;
+}
+
 export interface GuideSection {
   id: string;
   heading: string;

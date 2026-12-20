@@ -2,7 +2,7 @@
 import { getSiteConfig } from '@/lib/data/ssot';
 
 interface Props {
-  activeNav?: 'rankings' | 'brands' | 'compare' | 'guides' | 'tools' | 'search' | 'none';
+  activeNav?: 'rankings' | 'brands' | 'compare' | 'guides' | 'articles' | 'faq' | 'tools' | 'search' | 'none';
 }
 
 const { activeNav = 'none' } = Astro.props;
@@ -13,6 +13,8 @@ const navItems = [
   { key: 'brands', label: '品牌档案', href: '/brands/' },
   { key: 'compare', label: '套餐对比', href: '/compare/' },
   { key: 'guides', label: '指南库', href: '/guides/' },
+  { key: 'articles', label: '文章精选', href: '/articles/' },
+  { key: 'faq', label: '问答中心', href: '/faq/' },
   { key: 'tools', label: '工具箱', href: '/tools/' }
 ] as const;
 ---
@@ -177,7 +179,7 @@ const navItems = [
   .jcpro-nav__list {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.125rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -186,12 +188,12 @@ const navItems = [
   .jcpro-nav__link {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.625rem;
     min-height: 40px;
     box-sizing: border-box;
     text-decoration: none;
     color: var(--jcpro-ink, #161b20);
-    font-size: 0.9375rem;
+    font-size: 0.9rem;
     font-weight: 600;
     border-bottom: 2px solid transparent;
     white-space: nowrap;
@@ -293,7 +295,7 @@ const navItems = [
     background: var(--jcpro-canvas, #eef1f2);
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 1040px) {
     .jcpro-nav {
       display: block;
     }

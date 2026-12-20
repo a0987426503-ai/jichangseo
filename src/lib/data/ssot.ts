@@ -45,7 +45,8 @@ import type {
   ProtocolRecord,
   PublishedArticleRecord,
   RankingLockFile,
-  SiteConfig
+  SiteConfig,
+  SiteFaqIndexEntry
 } from '@/types/index';
 
 const siteConfig = siteConfigJson as SiteConfig;
@@ -153,6 +154,76 @@ export function getBrandFaqs(slug: string): FaqItem[] {
 
 export function getAllBrandFaqs(): FaqItem[] {
   return brandFaqs;
+}
+
+export function getAllSiteFaqs(): SiteFaqIndexEntry[] {
+  const entries: SiteFaqIndexEntry[] = [];
+  for (const f of faqCenterItems) {
+    entries.push({
+      id: f.id,
+      q: f.question,
+      a: f.answer,
+      src: 'faq_center',
+      srcLabel: '中心精选',
+      cat: f.category ?? '通用',
+      url: '/faq/',
+      pageTitle: '常见问答中心'
+    });
+  }
+  for (const f of homeFaqs) {
+    entries.push({
+      id: f.id,
+      q: f.question,
+      a: f.answer,
+      src: 'home',
+      srcLabel: '首页问答',
+      cat: f.category ?? '通用',
+      url: '/',
+      pageTitle: '站点首页'
+    });
+  }
+  for (const f of brandFaqs) {
+    const brand = f.brandSlug ? brandMap.get(f.brandSlug) : undefined;
+    entries.push({
+      id: f.id,
+      q: f.question,
+      a: f.answer,
+      src: 'brand',
+      srcLabel: '品牌档案',
+      cat: brand ? brand.name : (f.category ?? '品牌'),
+      url: brand ? `/brands/${brand.slug}/` : '/brands/',
+      pageTitle: brand ? `${brand.name} 品牌档案` : '品牌档案'
+    });
+  }
+  for (const g of guides) {
+    for (const f of g.faqs) {
+      entries.push({
+        id: f.id,
+        q: f.question,
+        a: f.answer,
+        src: 'guide',
+        srcLabel: '基础指南',
+        cat: g.category,
+        url: `/guides/${g.slug}/`,
+        pageTitle: g.title
+      });
+    }
+  }
+  for (const a of publishedArticles) {
+    for (const f of a.faqs) {
+      entries.push({
+        id: f.id,
+        q: f.question,
+        a: f.answer,
+        src: 'article',
+        srcLabel: '正式文章',
+        cat: a.category,
+        url: `/articles/${a.slug}/`,
+        pageTitle: `${a.id} ${a.title}`
+      });
+    }
+  }
+  return entries;
 }
 
 export function getAllGuides(): GuideRecord[] {
