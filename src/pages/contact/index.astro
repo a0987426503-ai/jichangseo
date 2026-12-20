@@ -1,0 +1,134 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  title={`联系方式与勘误反馈 — ${site.name}`}
+  description={`通过官方 Telegram ${site.telegramHandle} 联系 ${site.name}，反馈链接变更、价格勘误或内容建议。`}
+  canonicalPath="/contact/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '联系方式' }]} />
+
+  <article class="jcpro-prose">
+    <h1>联系方式与勘误反馈</h1>
+    <p class="jcpro-lead">
+      如发现品牌链接变化、套餐下架、价格口径误差，或有工具功能改进建议，欢迎通过本站统一联络渠道反馈。
+    </p>
+
+    <div class="jcpro-contact-card">
+      <span class="jcpro-contact-card__label">唯一公开联络方式（Telegram）</span>
+      <p class="jcpro-contact-card__handle">{site.telegramHandle}</p>
+      <a class="jcpro-btn" href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
+        前往 Telegram 联系 {site.telegramHandle}
+      </a>
+    </div>
+
+    <h2>提交勘误建议附带</h2>
+    <ul>
+      <li>涉及的页面路径（例如 <code>/brands/guangsuyun/</code>）。</li>
+      <li>需要修订的字段（套餐价格、流量、周期、优惠码或链接状态）。</li>
+      <li>公开可查阅的参考来源链接或说明文字。</li>
+    </ul>
+
+    <h2>说明</h2>
+    <p>
+      本站不提供第三方机场的售后工单处理或代购充值服务；涉及账号、扣费与节点故障的问题，请直接联系对应服务商的官方客服系统。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-prose {
+    max-width: 780px;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .jcpro-prose h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+  }
+
+  .jcpro-lead {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin: 0 0 1.25rem;
+  }
+
+  .jcpro-contact-card {
+    padding: 1.25rem;
+    background: var(--jcpro-canvas, #eef1f2);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-left: 4px solid var(--jcpro-teal, #1e5c6b);
+    margin-bottom: 1.5rem;
+  }
+
+  .jcpro-contact-card__label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin-bottom: 0.25rem;
+  }
+
+  .jcpro-contact-card__handle {
+    margin: 0 0 0.85rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 1.1rem;
+    background: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  .jcpro-btn:hover {
+    background: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-prose p,
+  .jcpro-prose li {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .jcpro-prose ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .jcpro-prose code {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.85em;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    padding: 0.1rem 0.3rem;
+  }
+</style>

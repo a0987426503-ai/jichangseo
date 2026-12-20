@@ -1,0 +1,117 @@
+---
+import type { FaqItem } from '@/types';
+
+interface Props {
+  items: FaqItem[];
+  emitJsonLd?: boolean;
+  openFirst?: boolean;
+}
+
+const { items, emitJsonLd = true, openFirst = false } = Astro.props;
+
+const faqSchema =
+  emitJsonLd && items.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer
+          }
+        }))
+      }
+    : null;
+---
+
+<div class="jcpro-faq">
+  {items.map((item, idx) => (
+    <details class="jcpro-faq__item" open={openFirst && idx === 0} data-faq-category={item.category ?? '通用'}>
+      <summary class="jcpro-faq__q">
+        <span class="jcpro-faq__idx">{String(idx + 1).padStart(2, '0')}</span>
+        <span class="jcpro-faq__text">{item.question}</span>
+        <span class="jcpro-faq__icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="jcpro-faq__a">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+{faqSchema && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
+
+<style>
+  .jcpro-faq {
+    border-top: 1px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-faq__item {
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-faq__q {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.95rem 1rem;
+    display: grid;
+    grid-template-columns: 2rem 1fr 1.25rem;
+    align-items: start;
+    gap: 0.65rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .jcpro-faq__q:hover {
+    background: var(--jcpro-surface-muted, #e3e8ea);
+  }
+
+  .jcpro-faq__idx {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-teal, #1e5c6b);
+    padding-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-faq__icon {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 1.125rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--jcpro-accent, #b83a2d);
+    transition: transform 0.15s ease;
+  }
+
+  .jcpro-faq__item[open] .jcpro-faq__icon {
+    transform: rotate(45deg);
+  }
+
+  .jcpro-faq__a {
+    padding: 0 1rem 1rem 3.65rem;
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-faq__a p {
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .jcpro-faq__a {
+      padding-left: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,317 @@
+---
+import { getAllPlans } from '@/lib/data/ssot';
+
+const plans = getAllPlans().filter((p) => p.status === 'active_reference');
+const payload = JSON.stringify(
+  plans.map((p) => ({
+    id: p.id,
+    brandSlug: p.brandSlug,
+    brandName: p.brandName,
+    name: p.name,
+    cycle: p.cycle,
+    priceCny: p.priceCny,
+    quotaGb: p.quotaGb,
+    resetRule: p.resetRule
+  }))
+).replace(/</g, '\\u003c');
+---
+
+<section class="jcpro-tool" id="budget-matcher" aria-labelledby="tool-budget-title">
+  <div class="jcpro-tool__head">
+    <h2 id="tool-budget-title" class="jcpro-tool__title">01 预算与周期套餐筛选器</h2>
+    <p class="jcpro-tool__desc">
+      从站内已归档的 {plans.length} 档参考套餐中，按付款周期、总价上限与最低流量即时筛选，并计算参考单 GB 成本。
+    </p>
+  </div>
+
+  <div class="jcpro-tool__controls">
+    <div class="jcpro-field">
+      <label for="bm-cycle">付款周期</label>
+      <select id="bm-cycle">
+        <option value="all">全部周期</option>
+        <option value="monthly">月付</option>
+        <option value="annual">年付</option>
+        <option value="onetime">不限时 / 一次性</option>
+        <option value="custom">其他周期</option>
+      </select>
+    </div>
+
+    <div class="jcpro-field">
+      <label for="bm-max-price">价格上限（¥）</label>
+      <input id="bm-max-price" type="number" min="1" step="1" value="150" placeholder="如 50" />
+    </div>
+
+    <div class="jcpro-field">
+      <label for="bm-min-gb">最低流量（GB）</label>
+      <input id="bm-min-gb" type="number" min="0" step="10" value="50" placeholder="如 100" />
+    </div>
+
+    <div class="jcpro-field">
+      <label for="bm-sort">排序方式</label>
+      <select id="bm-sort">
+        <option value="price_asc">总价从低到高</option>
+        <option value="unit_asc">参考单 GB 成本升序</option>
+        <option value="gb_desc">流量从高到低</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="jcpro-tool__status" id="bm-status" aria-live="polite">正在加载筛选结果…</p>
+
+  <div class="jcpro-table-wrap">
+    <table class="jcpro-data-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名</th>
+          <th>周期</th>
+          <th>参考价</th>
+          <th>流量</th>
+          <th>参考单 GB</th>
+          <th>重置说明</th>
+        </tr>
+      </thead>
+      <tbody id="bm-tbody"></tbody>
+    </table>
+  </div>
+
+  <script is:inline type="application/json" id="bm-data" set:html={payload} />
+</section>
+
+<script is:inline>
+  (() => {
+    const dataEl = document.getElementById('bm-data');
+    const tbody = document.getElementById('bm-tbody');
+    const status = document.getElementById('bm-status');
+    const cycleEl = document.getElementById('bm-cycle');
+    const maxPriceEl = document.getElementById('bm-max-price');
+    const minGbEl = document.getElementById('bm-min-gb');
+    const sortEl = document.getElementById('bm-sort');
+    if (!dataEl || !tbody || !status || !cycleEl || !maxPriceEl || !minGbEl || !sortEl) return;
+
+    const cycleLabelMap = {
+      monthly: '月付',
+      annual: '年付',
+      onetime: '不限时',
+      custom: '其他'
+    };
+
+    let plans = [];
+    try {
+      plans = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      status.textContent = '套餐数据解析失败，请刷新页面重试。';
+      return;
+    }
+
+    function calcUnitCost(plan) {
+      if (!plan.quotaGb || plan.quotaGb <= 0) return Number.POSITIVE_INFINITY;
+      if (plan.cycle === 'annual') {
+        const monthlyPrice = plan.priceCny / 12;
+        return monthlyPrice / plan.quotaGb;
+      }
+      return plan.priceCny / plan.quotaGb;
+    }
+
+    function render() {
+      const cycle = cycleEl.value;
+      const rawMax = Number(maxPriceEl.value);
+      const maxPrice = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : Number.POSITIVE_INFINITY;
+      const rawMinGb = Number(minGbEl.value);
+      const minGb = Number.isFinite(rawMinGb) && rawMinGb >= 0 ? rawMinGb : 0;
+      const sort = sortEl.value;
+
+      const filtered = plans.filter((p) => {
+        if (cycle !== 'all' && p.cycle !== cycle) return false;
+        if (p.priceCny > maxPrice) return false;
+        if (p.quotaGb < minGb) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === 'unit_asc') return calcUnitCost(a) - calcUnitCost(b);
+        if (sort === 'gb_desc') return b.quotaGb - a.quotaGb;
+        return a.priceCny - b.priceCny;
+      });
+
+      tbody.replaceChildren();
+      const shown = filtered.slice(0, 40);
+
+      if (shown.length === 0) {
+        status.textContent = '没有符合当前条件的参考套餐，请放宽价格上限或降低最低流量。';
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 7;
+        td.textContent = '暂无匹配套餐。';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      status.textContent = `匹配 ${filtered.length} 档参考套餐${filtered.length > 40 ? '（当前展示前 40 档）' : ''}。注：年付套餐的参考单 GB 按“年价 ÷ 12 ÷ 标注月流量”口径估算，仅供参考。`;
+
+      for (const p of shown) {
+        const tr = document.createElement('tr');
+
+        const tdBrand = document.createElement('td');
+        const link = document.createElement('a');
+        link.href = `/brands/${p.brandSlug}/`;
+        link.textContent = p.brandName;
+        tdBrand.appendChild(link);
+        tr.appendChild(tdBrand);
+
+        const tdName = document.createElement('td');
+        tdName.textContent = p.name;
+        tr.appendChild(tdName);
+
+        const tdCycle = document.createElement('td');
+        tdCycle.textContent = cycleLabelMap[p.cycle] || p.cycle;
+        tr.appendChild(tdCycle);
+
+        const tdPrice = document.createElement('td');
+        tdPrice.className = 'jcpro-num-cell';
+        tdPrice.textContent = `¥${p.priceCny}`;
+        tr.appendChild(tdPrice);
+
+        const tdGb = document.createElement('td');
+        tdGb.className = 'jcpro-num-cell';
+        tdGb.textContent = `${p.quotaGb} GB`;
+        tr.appendChild(tdGb);
+
+        const tdUnit = document.createElement('td');
+        tdUnit.className = 'jcpro-num-cell';
+        const unit = calcUnitCost(p);
+        tdUnit.textContent = Number.isFinite(unit) ? `¥${unit.toFixed(3)}/GB` : '未公开';
+        tr.appendChild(tdUnit);
+
+        const tdReset = document.createElement('td');
+        tdReset.textContent = p.resetRule || '未公开';
+        tr.appendChild(tdReset);
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    [cycleEl, maxPriceEl, minGbEl, sortEl].forEach((el) => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    render();
+  })();
+</script>
+
+<style>
+  .jcpro-tool {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.25rem;
+  }
+
+  .jcpro-tool__head {
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-tool__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .jcpro-tool__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    line-height: 1.6;
+  }
+
+  .jcpro-tool__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .jcpro-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .jcpro-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-field input,
+  .jcpro-field select {
+    min-height: 40px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: #ffffff;
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.875rem;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+
+  .jcpro-field input:focus,
+  .jcpro-field select:focus {
+    outline: 2px solid var(--jcpro-teal, #1e5c6b);
+    outline-offset: -1px;
+    border-color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-tool__status {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 0.85rem;
+  }
+
+  .jcpro-data-table th {
+    text-align: left;
+    padding: 0.6rem 0.65rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .jcpro-data-table td {
+    padding: 0.58rem 0.65rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-data-table a {
+    color: var(--jcpro-ink, #161b20);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-data-table a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-num-cell {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

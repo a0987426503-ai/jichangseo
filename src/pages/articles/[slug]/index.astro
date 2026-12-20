@@ -1,0 +1,488 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import FaqAccordion from '@/components/site/FaqAccordion.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import DataTag from '@/components/ui/DataTag.astro';
+import {
+  getAllGuides,
+  getBrandBySlug,
+  getPublishedArticles,
+  getSiteConfig
+} from '@/lib/data/ssot';
+import type { BrandRecord, GuideRecord, PublishedArticleRecord } from '@/types';
+
+export function getStaticPaths() {
+  const articles = getPublishedArticles();
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+interface Props {
+  article: PublishedArticleRecord;
+}
+
+const { article } = Astro.props;
+const site = getSiteConfig();
+const allGuides = getAllGuides();
+const allArticles = getPublishedArticles();
+
+const TYPE_LABEL: Record<PublishedArticleRecord['articleType'], string> = {
+  concept: '概念框架',
+  review: '品牌拆解',
+  comparison: '横向对比',
+  tutorial: '配置教程',
+  troubleshooting: '故障排查',
+  'risk-decision': '风险决策',
+  scenario: '场景方案'
+};
+
+const relatedBrands: BrandRecord[] = article.relatedBrandSlugs
+  .map((slug) => getBrandBySlug(slug))
+  .filter((b): b is BrandRecord => b !== undefined);
+
+const relatedGuides: GuideRecord[] = article.relatedGuideSlugs
+  .map((slug) => allGuides.find((g) => g.slug === slug))
+  .filter((g): g is GuideRecord => g !== undefined);
+
+const siblingArticles = allArticles
+  .filter((a) => a.slug !== article.slug)
+  .slice(0, 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.h1,
+  description: article.description,
+  keywords: article.primaryKeyword,
+  articleSection: article.category,
+  datePublished: article.datePublished,
+  dateModified: article.dateModified,
+  author: {
+    '@type': 'Organization',
+    name: site.name
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.origin
+  },
+  mainEntityOfPage: new URL(`/articles/${article.slug}/`, site.origin).toString()
+};
+---
+
+<BaseLayout
+  title={article.seoTitle}
+  description={article.description}
+  canonicalPath={`/articles/${article.slug}/`}
+  ogType="article"
+  activeNav="guides"
+  jsonLd={articleSchema}
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: '正式文章', href: '/articles/' },
+      { label: article.title }
+    ]}
+  />
+
+  <article class="jcpro-article">
+    <header class="jcpro-article__head">
+      <div class="jcpro-article__meta">
+        <DataTag label={article.category} tone="teal" />
+        <DataTag label={TYPE_LABEL[article.articleType] ?? article.articleType} tone="neutral" />
+        <span>编号：{article.id}</span>
+        <span>约 {article.readingMinutes} 分钟阅读</span>
+        <span>发布：{article.datePublished}</span>
+        <span>更新：{article.dateModified}</span>
+      </div>
+      <h1 class="jcpro-article__title">{article.h1}</h1>
+      <div class="jcpro-tldr">
+        <strong class="jcpro-tldr__label">核心结论</strong>
+        <p>{article.tldr}</p>
+      </div>
+      <p class="jcpro-source-note">{article.dataSourceNote}</p>
+    </header>
+
+    <nav class="jcpro-toc" aria-label="本篇目录">
+      <span class="jcpro-toc__label">章节索引</span>
+      <ol>
+        {article.sections.map((sec) => (
+          <li><a href={`#${sec.id}`}>{sec.heading}</a></li>
+        ))}
+        <li><a href="#sec-article-faq">常见问答（{article.faqs.length} 条）</a></li>
+      </ol>
+    </nav>
+
+    <div class="jcpro-article__body">
+      {article.sections.map((sec) => (
+        <section id={sec.id} class="jcpro-article-sec">
+          <h2>{sec.heading}</h2>
+          <p class="jcpro-answer-first">{sec.answerFirst}</p>
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {sec.bullets && sec.bullets.length > 0 && (
+            <ul>
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          {sec.table && (
+            <div class="jcpro-table-wrap">
+              <table class="jcpro-data-table">
+                <thead>
+                  <tr>
+                    {sec.table.headers.map((h) => (
+                      <th>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sec.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+
+    {(relatedBrands.length > 0 || relatedGuides.length > 0) && (
+      <section class="jcpro-related-grid" aria-label="延伸阅读与关联档案">
+        {relatedBrands.length > 0 && (
+          <div class="jcpro-related-box">
+            <h2>关联品牌档案</h2>
+            <ul>
+              {relatedBrands.map((b) => (
+                <li>
+                  <a href={`/brands/${b.slug}/`}>
+                    #{String(b.rank).padStart(2, '0')} {b.name} — {b.positioning}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {relatedGuides.length > 0 && (
+          <div class="jcpro-related-box">
+            <h2>相关基础指南</h2>
+            <ul>
+              {relatedGuides.map((g) => (
+                <li>
+                  <a href={`/guides/${g.slug}/`}>
+                    {g.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    )}
+
+    {article.faqs.length > 0 && (
+      <section id="sec-article-faq" class="jcpro-article-faq" aria-labelledby="sec-article-faq-title">
+        <SectionHeader index="FAQ" title="本篇常见问答" level="h2" />
+        <FaqAccordion items={article.faqs} emitJsonLd={true} />
+      </section>
+    )}
+
+    {siblingArticles.length > 0 && (
+      <section class="jcpro-sibling-box" aria-labelledby="sec-siblings">
+        <h2 id="sec-siblings">同批试生产延伸文章</h2>
+        <ul>
+          {siblingArticles.map((s) => (
+            <li>
+              <a href={`/articles/${s.slug}/`}>
+                <span class="jcpro-sib-id">{s.id}</span>
+                <span>{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="jcpro-article__foot">
+      <DisclosureNote variant="bar" />
+      <p class="jcpro-back">
+        <a href="/articles/">← 返回正式文章列表</a> · <a href="/guides/">基础指南库</a> · <a href="/tools/">选购工具箱</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-article {
+    max-width: 840px;
+  }
+
+  .jcpro-article__head {
+    margin-bottom: 1.5rem;
+  }
+
+  .jcpro-article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.7rem;
+    font-size: 0.8rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin-bottom: 0.75rem;
+  }
+
+  .jcpro-article__title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .jcpro-tldr {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-left: 4px solid var(--jcpro-accent, #b83a2d);
+    padding: 0.9rem 1.05rem;
+  }
+
+  .jcpro-tldr__label {
+    display: block;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-accent, #b83a2d);
+    margin-bottom: 0.3rem;
+  }
+
+  .jcpro-tldr p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+  }
+
+  .jcpro-source-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--jcpro-ink-muted, #4a5560);
+    border-left: 2px solid var(--jcpro-rule, #c9d1d6);
+    padding-left: 0.65rem;
+  }
+
+  .jcpro-toc {
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding: 0.85rem 1.05rem;
+    margin-bottom: 2rem;
+  }
+
+  .jcpro-toc__label {
+    display: block;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .jcpro-toc ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  .jcpro-toc a {
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .jcpro-toc a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+
+  .jcpro-article-sec {
+    margin-bottom: 2rem;
+  }
+
+  .jcpro-article-sec h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.26rem;
+    font-weight: 800;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-answer-first {
+    font-weight: 700;
+    color: var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+    border-left: 3px solid var(--jcpro-teal, #1e5c6b);
+    padding: 0.65rem 0.85rem;
+    margin: 0 0 0.9rem;
+    line-height: 1.68;
+  }
+
+  .jcpro-article-sec p {
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.78;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-article-sec ul {
+    margin: 0 0 0.9rem;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.93rem;
+    line-height: 1.68;
+  }
+
+  .jcpro-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+    margin: 1rem 0;
+  }
+
+  .jcpro-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+    font-size: 0.86rem;
+  }
+
+  .jcpro-data-table th {
+    text-align: left;
+    padding: 0.6rem 0.7rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-data-table td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  @media (min-width: 720px) {
+    .jcpro-related-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .jcpro-related-box {
+    padding: 1rem;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-related-box h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .jcpro-related-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+  }
+
+  .jcpro-related-box a {
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .jcpro-related-box a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+
+  .jcpro-article-faq {
+    margin-top: 2.25rem;
+  }
+
+  .jcpro-sibling-box {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: var(--jcpro-canvas, #eef1f2);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-sibling-box h2 {
+    margin: 0 0 0.65rem;
+    font-size: 0.96rem;
+    font-weight: 800;
+  }
+
+  .jcpro-sibling-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .jcpro-sibling-box a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .jcpro-sibling-box a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-sib-id {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-article__foot {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .jcpro-back {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .jcpro-back a {
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,310 @@
+---
+import { getSiteConfig } from '@/lib/data/ssot';
+
+interface Props {
+  activeNav?: 'rankings' | 'brands' | 'compare' | 'guides' | 'tools' | 'search' | 'none';
+}
+
+const { activeNav = 'none' } = Astro.props;
+const site = getSiteConfig();
+
+const navItems = [
+  { key: 'rankings', label: '排行榜', href: '/rankings/' },
+  { key: 'brands', label: '品牌档案', href: '/brands/' },
+  { key: 'compare', label: '套餐对比', href: '/compare/' },
+  { key: 'guides', label: '指南库', href: '/guides/' },
+  { key: 'tools', label: '工具箱', href: '/tools/' }
+] as const;
+---
+
+<header class="jcpro-header" data-pagefind-ignore="all">
+  <div class="jcpro-header__inner">
+    <a class="jcpro-brand" href="/" aria-label={`${site.name} 首页`}>
+      <img src="/brand/logo.svg" alt="" width="28" height="28" class="jcpro-brand__logo" />
+      <span class="jcpro-brand__name">{site.name}</span>
+    </a>
+
+    <nav class="jcpro-nav" aria-label="主导航">
+      <ul class="jcpro-nav__list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              class={`jcpro-nav__link${activeNav === item.key ? ' is-active' : ''}`}
+              href={item.href}
+              aria-current={activeNav === item.key ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="jcpro-header__actions">
+      <a
+        class={`jcpro-search-link${activeNav === 'search' ? ' is-active' : ''}`}
+        href="/search/"
+        aria-label="站内搜索"
+        aria-current={activeNav === 'search' ? 'page' : undefined}
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.8-3.8" />
+        </svg>
+        <span class="jcpro-search-link__label">搜索</span>
+      </a>
+
+      <button
+        type="button"
+        class="jcpro-menu-btn"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="jcpro-mobile-drawer"
+        data-menu-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="jcpro-mobile-drawer" class="jcpro-drawer" hidden data-menu-drawer data-pagefind-ignore="all">
+  <nav aria-label="移动端主导航">
+    <ul class="jcpro-drawer__list">
+      {navItems.map((item) => (
+        <li>
+          <a
+            class={`jcpro-drawer__link${activeNav === item.key ? ' is-active' : ''}`}
+            href={item.href}
+            aria-current={activeNav === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          class={`jcpro-drawer__link${activeNav === 'search' ? ' is-active' : ''}`}
+          href="/search/"
+          aria-current={activeNav === 'search' ? 'page' : undefined}
+        >
+          站内搜索
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('[data-menu-toggle]');
+    const drawer = document.querySelector('[data-menu-drawer]');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const next = !expanded;
+      btn.setAttribute('aria-expanded', String(next));
+      btn.setAttribute('aria-label', next ? '关闭导航菜单' : '打开导航菜单');
+      if (next) {
+        drawer.removeAttribute('hidden');
+      } else {
+        drawer.setAttribute('hidden', '');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', '打开导航菜单');
+        drawer.setAttribute('hidden', '');
+        btn.focus();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .jcpro-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--jcpro-header-bg, #e6eaeb);
+    border-bottom: 2px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-header__inner {
+    max-width: var(--jcpro-container, 1200px);
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-sizing: border-box;
+  }
+
+  .jcpro-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: var(--jcpro-ink, #161b20);
+    flex-shrink: 0;
+  }
+
+  .jcpro-brand__logo {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+
+  .jcpro-brand__name {
+    font-family: var(--jcpro-font-heading, system-ui, sans-serif);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .jcpro-nav {
+    display: none;
+  }
+
+  .jcpro-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .jcpro-nav__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    min-height: 40px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .jcpro-nav__link:hover,
+  .jcpro-nav__link.is-active {
+    color: var(--jcpro-accent, #b83a2d);
+    border-bottom-color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .jcpro-search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .jcpro-search-link:hover,
+  .jcpro-search-link.is-active {
+    border-color: var(--jcpro-ink, #161b20);
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-search-link__label {
+    display: none;
+  }
+
+  .jcpro-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-radius: 2px;
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+    cursor: pointer;
+  }
+
+  .jcpro-drawer {
+    background: var(--jcpro-surface, #fafbfc);
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-bottom: 2px solid var(--jcpro-ink, #161b20);
+    padding: 0.5rem clamp(1rem, 3vw, 2rem) 1rem;
+  }
+
+  .jcpro-drawer[hidden] {
+    display: none;
+  }
+
+  .jcpro-drawer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .jcpro-drawer__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    text-decoration: none;
+    color: var(--jcpro-ink, #161b20);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--jcpro-surface-muted, #e3e8ea);
+  }
+
+  .jcpro-drawer__link:hover,
+  .jcpro-drawer__link.is-active {
+    color: var(--jcpro-accent, #b83a2d);
+    border-left-color: var(--jcpro-accent, #b83a2d);
+    background: var(--jcpro-canvas, #eef1f2);
+  }
+
+  @media (min-width: 860px) {
+    .jcpro-nav {
+      display: block;
+    }
+
+    .jcpro-search-link__label {
+      display: inline;
+    }
+
+    .jcpro-menu-btn,
+    .jcpro-drawer {
+      display: none !important;
+    }
+  }
+</style>

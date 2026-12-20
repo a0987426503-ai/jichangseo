@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "lockedAt": "2026-12-20",
+  "basis": "依据 2026-12-20 裁决严格沿用母版既定锁存顺序，不重新随机。",
+  "entries": [
+    { "rank": 1, "name": "环球梯", "slug": "huanqiuti", "rule": "fixed_rank_1", "lockNote": "固定顺位 #1，商业目录与编辑锁存位置。" },
+    { "rank": 2, "name": "大佬云", "slug": "dalaoyun", "rule": "fixed_rank_2", "lockNote": "固定顺位 #2，商业目录与编辑锁存位置。" },
+    { "rank": 3, "name": "云界线", "slug": "yunjiexian", "rule": "fixed_rank_3", "lockNote": "固定顺位 #3，依据 2026-12-20 最终整改裁决统一 slug 为 yunjiexian。" },
+    { "rank": 4, "name": "榴莲云", "slug": "liulianyun", "rule": "persisted_random_4_to_6", "lockNote": "第 4–6 名区间持久化锁存顺位。" },
+    { "rank": 5, "name": "闪电鼠", "slug": "shandianshu", "rule": "persisted_random_4_to_6", "lockNote": "第 4–6 名区间持久化锁存顺位。" },
+    { "rank": 6, "name": "神行加速", "slug": "shenxingjiasu", "rule": "persisted_random_4_to_6", "lockNote": "第 4–6 名区间持久化锁存顺位。" },
+    { "rank": 7, "name": "闪跃", "slug": "shanyue", "rule": "fixed_rank_7", "lockNote": "固定顺位 #7，商业目录与编辑锁存位置。" },
+    { "rank": 8, "name": "极连云", "slug": "jilianyun", "rule": "fixed_rank_8", "lockNote": "固定顺位 #8，2026-12-20 已更新直连推广地址。" },
+    { "rank": 9, "name": "光速云", "slug": "guangsuyun", "rule": "fixed_rank_9", "lockNote": "固定顺位 #9，20 家核心品牌中唯一附带独立公开官网记录。" },
+    { "rank": 10, "name": "光年梯", "slug": "guangnianti", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位，2026-12-20 已更新推广地址。" },
+    { "rank": 11, "name": "梯子云", "slug": "tiziyun", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 12, "name": "可信云", "slug": "kexinyun", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 13, "name": "浪网", "slug": "langwang", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 14, "name": "暮光加速", "slug": "muguangjiasu", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 15, "name": "快狸", "slug": "kuaili", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 16, "name": "边缘节点", "slug": "bianyuanjiedian", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 17, "name": "飞V", "slug": "feiv", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 18, "name": "速界", "slug": "sujie", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 19, "name": "隐形人", "slug": "yinxingren", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" },
+    { "rank": 20, "name": "灵动云", "slug": "lingdongyun", "rule": "persisted_random_10_to_20", "lockNote": "第 10–20 名区间持久化锁存顺位。" }
+  ]
+}

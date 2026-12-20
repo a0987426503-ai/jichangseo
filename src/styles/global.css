@@ -1,0 +1,204 @@
+/* ==========================================================================
+   2027机场精选 Pro — Global Base & Reset
+   Note: Avoid hiding horizontal overflow globally to mask layout issues.
+   Root-cause overflow control via min-width: 0, max-width: 100%, wrap rules.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--jcpro-header-height) + 20px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--jcpro-canvas);
+  color: var(--jcpro-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--jcpro-font-body);
+  font-size: var(--jcpro-text-base);
+  line-height: 1.72;
+  color: var(--jcpro-ink);
+  background-color: var(--jcpro-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--jcpro-font-heading);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.025em;
+  color: var(--jcpro-ink);
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--jcpro-teal);
+}
+
+/* Embedded media never exceeds container width */
+img,
+picture,
+svg,
+video,
+canvas,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--jcpro-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+pre {
+  margin: 0;
+  padding: var(--jcpro-space-4);
+  background-color: var(--jcpro-surface-muted);
+  border: 1px solid var(--jcpro-rule);
+  border-radius: var(--jcpro-radius);
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: var(--jcpro-text-sm);
+  line-height: 1.6;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--jcpro-rule);
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--jcpro-teal);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip Link */
+.jcpro-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--jcpro-space-2);
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: var(--jcpro-ink);
+  color: var(--jcpro-surface);
+  font-size: var(--jcpro-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--jcpro-radius-sm);
+}
+
+.jcpro-skip-link:focus-visible {
+  left: var(--jcpro-space-2);
+}
+
+/* Utilities */
+.jcpro-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.jcpro-mono {
+  font-family: var(--jcpro-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.jcpro-num {
+  font-family: var(--jcpro-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

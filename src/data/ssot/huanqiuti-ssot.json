@@ -1,0 +1,19 @@
+{
+  "brandSlug": "huanqiuti",
+  "brandName": "环球梯",
+  "snapshotDate": "2026-12-20",
+  "activePlanCount": 10,
+  "cancelledRule": "历史低价入门月付档位已永久取消并从在售参考目录隔离，现行最低月付参考档位为环球轻享（¥19/月，110GB）；最低年付参考档位为环球学生套餐（¥96/年，60GB/月按月重置全年累计 720GB）；最低不限时参考档位为环球备用包（¥39/30GB）。",
+  "activePlanIds": [
+    "hqt-annual-student",
+    "hqt-m-110",
+    "hqt-m-280",
+    "hqt-m-420",
+    "hqt-m-600",
+    "hqt-m-1200",
+    "hqt-ot-30",
+    "hqt-ot-80",
+    "hqt-ot-400",
+    "hqt-ot-1000"
+  ]
+}

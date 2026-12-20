@@ -1,0 +1,108 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import { getRankingLock, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const lock = getRankingLock();
+---
+
+<BaseLayout
+  title={`资料整理方法与排序口径 — ${site.name}`}
+  description={`公开说明 ${site.name} 的排序锁机制、套餐数据口径、单 GB 换算公式以及缺失字段的公开表达规则。`}
+  canonicalPath="/methodology/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '资料整理方法' }]} />
+
+  <article class="jcpro-prose">
+    <h1>资料整理方法与排序口径</h1>
+    <p class="jcpro-lead">
+      为了让读者清楚区分“业务排序”“归档资料”与“实时价格”，本页公开本站的核心数据规则与换算口径。
+    </p>
+
+    <h2>1. 排行榜排序说明</h2>
+    <p>
+      当前站点默认排序依据锁定配置文件（版本：<code>{lock.version}</code>，锁定日期：<code>{lock.lockedAt}</code>）执行：{lock.basis}。该顺序<strong>并非</strong>独立测速排名，也不承诺各品牌在任意时间段的延迟或可用率表现。
+    </p>
+    <p>
+      在 <a href="/rankings/">排行榜页面</a> 中，用户可按付款周期与传输协议筛选，或切换为“参考最低月付升序”辅助比价视图；切换视图时会同步显示明显提示。
+    </p>
+
+    <h2>2. 参考价格与单 GB 换算口径</h2>
+    <ul>
+      <li><strong>月付参考套餐：</strong>按“套餐价格 ÷ 标注单月流量（GB）”计算名义单 GB 成本。</li>
+      <li><strong>年付参考套餐：</strong>按“年付总价 ÷ 12 ÷ 标注单月流量（GB）”估算月均单 GB 成本，仅作横向粗略参考。</li>
+      <li><strong>不限时 / 一次性套餐：</strong>按“总价 ÷ 总流量（GB）”计算，不按月折算。</li>
+      <li>实际可用流量可能受节点倍率（如 1.5× / 2×）影响，请以服务商后台规则为准。</li>
+    </ul>
+
+    <h2>3. 缺失字段表达原则</h2>
+    <p>
+      对于公开渠道未披露的字段（如官方独立官网地址、未公布的优惠码或部分周期价格），本站统一标注为“未公开”或直接省略；未经过实际检测的性能指标统一标注为“未检测”，不做主观猜测。
+    </p>
+
+    <h2>4. 正式文章与试生产节奏</h2>
+    <p>
+      本站规划正式文章 200 篇（按 20 + 20 + 100 + 60 批次推进），首轮 10 篇原创性试生产门禁通过后方可继续发布。当前已发布正式文章数量与规划清单均在 <a href="/articles/">文章规划与目录</a> 如实披露。
+    </p>
+
+    <DisclosureNote variant="bar" />
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-prose {
+    max-width: 780px;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .jcpro-prose h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+  }
+
+  .jcpro-lead {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin: 0 0 1.25rem;
+  }
+
+  .jcpro-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-prose p,
+  .jcpro-prose li {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .jcpro-prose ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .jcpro-prose code {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.85em;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    padding: 0.1rem 0.3rem;
+  }
+
+  .jcpro-prose a {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 600;
+  }
+</style>

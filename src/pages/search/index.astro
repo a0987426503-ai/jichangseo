@@ -1,0 +1,310 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  title={`站内搜索 — ${site.name}`}
+  description={`检索 ${site.name} 的全部品牌档案、参考套餐、基础指南与常见问答。`}
+  canonicalPath="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+  activeNav="search"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} emitJsonLd={false} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">站内搜索</h1>
+    <p class="jcpro-page-lead">
+      输入品牌名、协议名（如 Trojan、Hysteria2）、客户端或关键词，即时检索已收录页面。
+    </p>
+  </header>
+
+  <section class="jcpro-search-box" aria-label="站内检索表单">
+    <form id="jcpro-search-form" class="jcpro-search-form" role="search">
+      <label for="jcpro-search-input" class="jcpro-sr-only">搜索关键词</label>
+      <input
+        id="jcpro-search-input"
+        type="search"
+        name="q"
+        placeholder="输入品牌名、协议或关键词，例如：环球梯 / IPLC / Clash"
+        autocomplete="off"
+      />
+      <button type="submit">搜索</button>
+    </form>
+
+    <p class="jcpro-search-status" id="jcpro-search-status" aria-live="polite">
+      正在准备本地检索索引…
+    </p>
+
+    <div class="jcpro-search-results" id="jcpro-search-results"></div>
+  </section>
+
+  <section class="jcpro-search-hints" aria-label="快捷入口">
+    <h2>常用入口</h2>
+    <ul>
+      <li><a href="/rankings/">完整机场排行榜</a></li>
+      <li><a href="/brands/">20 家品牌档案目录</a></li>
+      <li><a href="/compare/">套餐横向对比器</a></li>
+      <li><a href="/tools/">预算与单 GB 工具箱</a></li>
+      <li><a href="/guides/">基础选购指南库</a></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('jcpro-search-form');
+    const input = document.getElementById('jcpro-search-input');
+    const statusEl = document.getElementById('jcpro-search-status');
+    const resultsEl = document.getElementById('jcpro-search-results');
+    if (!form || !input || !statusEl || !resultsEl) return;
+
+    let pagefindApi = null;
+    let initFailed = false;
+
+    async function ensurePagefind() {
+      if (pagefindApi) return pagefindApi;
+      if (initFailed) return null;
+      try {
+        const modUrl = '/pagefind/pagefind.js';
+        const mod = await import(/* @vite-ignore */ modUrl);
+        if (typeof mod.init === 'function') {
+          await mod.init();
+        }
+        pagefindApi = mod;
+        return pagefindApi;
+      } catch {
+        initFailed = true;
+        return null;
+      }
+    }
+
+    function renderFallbackMessage() {
+      statusEl.textContent = '本地搜索索引暂未生成（请先执行构建与 Pagefind 索引命令）。您可通过下方快捷入口直接浏览。';
+    }
+
+    function stripTags(html) {
+      const div = document.createElement('div');
+      div.textContent = String(html || '').replace(/<\/?mark>/gi, '');
+      return div.textContent || '';
+    }
+
+    async function runSearch(query) {
+      const q = query.trim();
+      resultsEl.replaceChildren();
+      if (!q) {
+        statusEl.textContent = '请输入关键词开始检索。';
+        return;
+      }
+
+      statusEl.textContent = `正在检索 “${q}”…`;
+      const pf = await ensurePagefind();
+      if (!pf || typeof pf.search !== 'function') {
+        renderFallbackMessage();
+        return;
+      }
+
+      try {
+        const res = await pf.search(q);
+        const list = Array.isArray(res.results) ? res.results.slice(0, 20) : [];
+        if (list.length === 0) {
+          statusEl.textContent = `未找到与 “${q}” 匹配的页面，建议换用更简短的关键词。`;
+          return;
+        }
+        statusEl.textContent = `找到 ${res.results.length} 条相关结果${res.results.length > 20 ? '（展示前 20 条）' : ''}。`;
+
+        for (const item of list) {
+          const data = await item.data();
+          const card = document.createElement('article');
+          card.className = 'jcpro-res-item';
+
+          const h3 = document.createElement('h3');
+          const a = document.createElement('a');
+          a.href = data.url || '/';
+          a.textContent = (data.meta && data.meta.title) || data.url || '页面';
+          h3.appendChild(a);
+          card.appendChild(h3);
+
+          const urlP = document.createElement('p');
+          urlP.className = 'jcpro-res-url';
+          urlP.textContent = data.url || '';
+          card.appendChild(urlP);
+
+          if (data.excerpt) {
+            const p = document.createElement('p');
+            p.className = 'jcpro-res-excerpt';
+            p.textContent = stripTags(data.excerpt);
+            card.appendChild(p);
+          }
+
+          resultsEl.appendChild(card);
+        }
+      } catch {
+        statusEl.textContent = '检索过程出现异常，请稍后重试。';
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value;
+      const nextUrl = q.trim() ? `/search/?q=${encodeURIComponent(q.trim())}` : '/search/';
+      window.history.replaceState(null, '', nextUrl);
+      runSearch(q);
+    });
+
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q') || '';
+      const pf = await ensurePagefind();
+      if (!pf) {
+        renderFallbackMessage();
+        return;
+      }
+      if (initialQ) {
+        input.value = initialQ;
+        runSearch(initialQ);
+      } else {
+        statusEl.textContent = '检索索引已就绪，请输入关键词。';
+      }
+    })();
+  })();
+</script>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    line-height: 1.65;
+  }
+
+  .jcpro-search-box {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .jcpro-search-form {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .jcpro-search-form input {
+    flex: 1 1 240px;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-radius: 2px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-search-form button {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-radius: 2px;
+    background: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .jcpro-search-form button:hover {
+    background: var(--jcpro-accent, #b83a2d);
+    border-color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-search-status {
+    margin: 0.85rem 0 0;
+    font-size: 0.85rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-search-results {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .jcpro-search-results :global(.jcpro-res-item) {
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding-top: 0.75rem;
+  }
+
+  .jcpro-search-results :global(.jcpro-res-item h3) {
+    margin: 0 0 0.2rem;
+    font-size: 1rem;
+  }
+
+  .jcpro-search-results :global(.jcpro-res-item a) {
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-search-results :global(.jcpro-res-item a:hover) {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-search-results :global(.jcpro-res-url) {
+    margin: 0 0 0.25rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-search-results :global(.jcpro-res-excerpt) {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-search-hints {
+    padding: 1rem 1.25rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-search-hints h2 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .jcpro-search-hints ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.5rem;
+    font-size: 0.88rem;
+  }
+
+  .jcpro-search-hints a {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 600;
+  }
+</style>

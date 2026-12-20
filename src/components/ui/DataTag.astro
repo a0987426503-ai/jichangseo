@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  tone?: 'neutral' | 'teal' | 'accent';
+}
+
+const { label, tone = 'neutral' } = Astro.props;
+const toneClass =
+  tone === 'teal'
+    ? 'jcpro-tag--teal'
+    : tone === 'accent'
+      ? 'jcpro-tag--accent'
+      : 'jcpro-tag--neutral';
+---
+
+<span class={`jcpro-tag ${toneClass}`}>{label}</span>

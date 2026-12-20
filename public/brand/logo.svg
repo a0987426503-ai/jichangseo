@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="2027机场精选 Pro 标识">
+  <rect x="2" y="2" width="36" height="36" rx="2" fill="#FAFBFC" stroke="#161B20" stroke-width="2"/>
+  <path d="M2 12H5.5M2 28H5.5M34.5 12H38M34.5 28H38M12 2V5.5M28 2V5.5" stroke="#161B20" stroke-width="1.5"/>
+  <path d="M7.5 7.5H15V9.5H9.5V15H7.5V7.5Z" fill="#161B20"/>
+  <path d="M32.5 32.5H25V30.5H30.5V25H32.5V32.5Z" fill="#161B20"/>
+  <circle cx="30.5" cy="9.5" r="2.75" fill="#B83A2D"/>
+  <path d="M12.5 15.5V22.2C12.5 23.9 11.2 25 9.6 25" stroke="#161B20" stroke-width="1.8" stroke-linecap="square"/>
+  <path d="M22.2 17C21.4 16.1 20.3 15.5 19.1 15.5C17 15.5 15.6 17.3 15.6 20.2C15.6 23.1 17 25 19.1 25C20.3 25 21.4 24.4 22.2 23.5" stroke="#1E5C6B" stroke-width="1.8" stroke-linecap="square"/>
+  <path d="M25.2 25V15.5H27.9C29.4 15.5 30.5 16.5 30.5 18C30.5 19.5 29.4 20.5 27.9 20.5H25.2" stroke="#161B20" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

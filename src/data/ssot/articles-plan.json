@@ -1,0 +1,3518 @@
+[
+  {
+    "id": "ART-001",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "concept",
+    "title": "2027机场选型全景图：三段式成本模型与协议分层框架",
+    "slug": "2027-airport-selection-cost-model",
+    "primaryKeyword": "2027机场选型框架",
+    "searchIntent": "建立理性的机场挑选方法与预算分层标准",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjiexian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-002",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "review",
+    "title": "环球梯10档参考方案拆解：月付、年付与不限时包成本精算",
+    "slug": "huanqiuti-10-tier-plan-audit",
+    "primaryKeyword": "环球梯套餐解析",
+    "searchIntent": "核查环球梯10档现行参考套餐及账面单价",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "huanqiuti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-003",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "comparison",
+    "title": "2027主力月付横向拆解：¥18至¥25区间100GB–150GB怎么挑",
+    "slug": "monthly-18-to-25-cny-comparison",
+    "primaryKeyword": "18到25元月付机场对比",
+    "searchIntent": "横向比较主流入门月付价格与配额效率",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjiexian",
+      "guangsuyun",
+      "guangnianti",
+      "kexinyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-004",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "tutorial",
+    "title": "Clash Verge Rev 2027入门部署：Mihomo内核与规则分流实操",
+    "slug": "clash-verge-rev-mihomo-setup",
+    "primaryKeyword": "Clash Verge Rev配置教程",
+    "searchIntent": "完成Windows与macOS上Mihomo核心导入与规则设置",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-005",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "troubleshooting",
+    "title": "VLESS订阅导入报错与节点超时：六类高频故障根因定位",
+    "slug": "vless-subscription-timeout-diagnosis",
+    "primaryKeyword": "VLESS订阅导入报错排查",
+    "searchIntent": "解决客户端解析失败、时钟偏差与死循环拉取",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-006",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "risk-decision",
+    "title": "低价年付与不限时包的沉没风险账本：何时不该提前锁一年",
+    "slug": "annual-onetime-sunk-cost-risk",
+    "primaryKeyword": "年付与不限时风险评估",
+    "searchIntent": "学会量化长周期预付风险并设定试错上限",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "muguangjiasu",
+      "lingdongyun",
+      "kuaili",
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-007",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "comparison",
+    "title": "极连云与光速云入门档对照：双协议与独立官网差异解析",
+    "slug": "jilianyun-vs-guangsuyun-entry",
+    "primaryKeyword": "极连云对比光速云",
+    "searchIntent": "对比两家固定顺位品牌的协议与官网透明性",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-008",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "tutorial",
+    "title": "Shadowrocket小火箭iOS订阅管理：覆写规则与证书校验步骤",
+    "slug": "shadowrocket-ios-override-guide",
+    "primaryKeyword": "Shadowrocket订阅教程",
+    "searchIntent": "指导iPhone用户正确配置订阅更新与规则覆写",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "shandianshu",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-009",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "concept",
+    "title": "custom全年总量型与按月重置年付的区别：防误判计费指南",
+    "slug": "custom-annual-pool-vs-monthly-reset",
+    "primaryKeyword": "全年总量年付区别",
+    "searchIntent": "辨析70GB/年与60GB/月等易混淆的计费规则",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "muguangjiasu",
+      "lingdongyun",
+      "shanyue",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-010",
+    "batch": "TASK 02-01",
+    "shard": "B1-S01",
+    "trial10": true,
+    "articleType": "risk-decision",
+    "title": "零复用账号卫生手册：邮箱隔离、密码管理与订阅防泄漏",
+    "slug": "account-credential-hygiene-guide",
+    "primaryKeyword": "机场账号隐私安全指南",
+    "searchIntent": "降低第三方订阅账号被撞库与订阅链接外泄风险",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "yinxingren",
+      "kexinyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-011",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "review",
+    "title": "大佬云7档参考方案梳理：均衡梯度与不限时包衔接",
+    "slug": "dalaoyun-7-tier-plan-audit",
+    "primaryKeyword": "大佬云套餐解析",
+    "searchIntent": "大佬云套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "dalaoyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-012",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "十元以内试错选项对决：闪跃5GB与极连云60GB对比",
+    "slug": "under-10-cny-trial-plans-compare",
+    "primaryKeyword": "十元以内机场对比",
+    "searchIntent": "十元以内机场对比对应的结构化选型分析",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "shanyue",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-013",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "¥89至¥98主流年付档横评：按月重置容量全账本",
+    "slug": "annual-89-to-98-cny-ledger",
+    "primaryKeyword": "89到98元年付机场对比",
+    "searchIntent": "89到98元年付机场对比的深度解读与对比",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun",
+      "sujie",
+      "guangnianti",
+      "bianyuanjiedian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-014",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "全站一次性不限时流量包横评：30GB至1000GB单价表",
+    "slug": "all-onetime-traffic-packs-compare",
+    "primaryKeyword": "不限时流量包机场对比",
+    "searchIntent": "不限时流量包机场对比的深度解读与对比",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun",
+      "langwang",
+      "feiv",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-015",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "学生党低预算选型指南：从¥8到¥96年付怎么花更值",
+    "slug": "student-low-budget-selection-2027",
+    "primaryKeyword": "学生党低预算机场选型",
+    "searchIntent": "围绕学生党低预算机场选型提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "shanyue",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-016",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "远程开发与代码镜像同步场景：高并发与规则排除要点",
+    "slug": "developer-git-docker-proxy-guide",
+    "primaryKeyword": "开发者机场选型指南",
+    "searchIntent": "围绕开发者机场选型指南提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "liulianyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-017",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "v2rayNG安卓端后台保活设置：避免息屏断流排查",
+    "slug": "v2rayng-android-keepalive-guide",
+    "primaryKeyword": "v2rayNG后台保活教程",
+    "searchIntent": "v2rayNG后台保活教程的深度解读与对比",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "shandianshu",
+      "tiziyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-018",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "切换Wi-Fi与5G移动网后连接中断的客户端调优",
+    "slug": "wifi-5g-handoff-disconnect-fix",
+    "primaryKeyword": "切换网络代理断开",
+    "searchIntent": "围绕切换网络代理断开给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-019",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "Windows系统代理与TUN模式切换时机详解",
+    "slug": "windows-system-proxy-vs-tun",
+    "primaryKeyword": "Windows系统代理与TUN区别",
+    "searchIntent": "系统解释Windows系统代理与TUN区别的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-020",
+    "batch": "TASK 02-01",
+    "shard": "B1-S02",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "在线订阅转换器的信息暴露路径与零泄露替代做法",
+    "slug": "online-subscription-converter-risk",
+    "primaryKeyword": "订阅转换器安全风险",
+    "searchIntent": "围绕订阅转换器安全风险给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-021",
+    "batch": "TASK 02-02",
+    "shard": "B2-S01",
+    "trial10": false,
+    "articleType": "review",
+    "title": "梯子云4档方案分析：¥89保活年付与120GB不限时",
+    "slug": "tiziyun-4-tier-plan-audit",
+    "primaryKeyword": "梯子云套餐解析",
+    "searchIntent": "梯子云套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-022",
+    "batch": "TASK 02-02",
+    "shard": "B2-S01",
+    "trial10": false,
+    "articleType": "review",
+    "title": "浪网4档中高端方案评估：BGP多线与双协议定位",
+    "slug": "langwang-4-tier-plan-audit",
+    "primaryKeyword": "浪网套餐解析",
+    "searchIntent": "浪网套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-023",
+    "batch": "TASK 02-02",
+    "shard": "B2-S01",
+    "trial10": false,
+    "articleType": "review",
+    "title": "暮光加速4档方案拆解：重点辨析70GB全年总量档",
+    "slug": "muguangjiasu-4-tier-plan-audit",
+    "primaryKeyword": "暮光加速套餐解析",
+    "searchIntent": "暮光加速套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "muguangjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-024",
+    "batch": "TASK 02-02",
+    "shard": "B2-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "300GB至420GB中高频月付对比：谁的单价更克制",
+    "slug": "mid-high-300-420gb-monthly-compare",
+    "primaryKeyword": "300GB月付机场推荐对比",
+    "searchIntent": "300GB月付机场推荐对比的深度解读与对比",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "liulianyun",
+      "feiv",
+      "muguangjiasu",
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-025",
+    "batch": "TASK 02-02",
+    "shard": "B2-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "500GB至1200GB重度月付矩阵：大容量浪费临界点",
+    "slug": "heavy-500-1200gb-monthly-compare",
+    "primaryKeyword": "大流量机场套餐对比",
+    "searchIntent": "大流量机场套餐对比的深度解读与对比",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "liulianyun",
+      "shandianshu",
+      "shenxingjiasu",
+      "shanyue",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-026",
+    "batch": "TASK 02-02",
+    "shard": "B2-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "三家Trojan+VLESS双协议品牌横评：极连云、浪网与灵动云",
+    "slug": "dual-protocol-brands-comparison",
+    "primaryKeyword": "双协议机场对比",
+    "searchIntent": "双协议机场对比的深度解读与对比",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "langwang",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-027",
+    "batch": "TASK 02-02",
+    "shard": "B2-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "v2rayN桌面端2027配置指南：Xray核心切换与路由规则",
+    "slug": "v2rayn-desktop-routing-guide",
+    "primaryKeyword": "v2rayN配置教程",
+    "searchIntent": "v2rayN配置教程的深度解读与对比",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-028",
+    "batch": "TASK 02-02",
+    "shard": "B2-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "Stash在macOS与iOS上的YAML配置同步与排错",
+    "slug": "stash-yaml-sync-guide",
+    "primaryKeyword": "Stash配置同步教程",
+    "searchIntent": "Stash配置同步教程的深度解读与对比",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "yunjiexian",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-029",
+    "batch": "TASK 02-02",
+    "shard": "B2-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "sing-box与Hiddify双端入门：JSON格式适配要点",
+    "slug": "singbox-hiddify-json-guide",
+    "primaryKeyword": "sing-box和Hiddify教程",
+    "searchIntent": "sing-box和Hiddify教程的深度解读与对比",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "yinxingren",
+      "muguangjiasu",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-030",
+    "batch": "TASK 02-02",
+    "shard": "B2-S02",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "轻度文字查资料用户方案：月耗30GB以内如何避开浪费",
+    "slug": "light-reading-under-30gb-guide",
+    "primaryKeyword": "轻度使用机场推荐",
+    "searchIntent": "围绕轻度使用机场推荐提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "shanyue",
+      "jilianyun",
+      "huanqiuti",
+      "kuaili"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-031",
+    "batch": "TASK 02-02",
+    "shard": "B2-S03",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "多设备家庭共享需求：账号条款核查与月流量估算",
+    "slug": "family-multi-device-quota-calc",
+    "primaryKeyword": "多设备机场流量估算",
+    "searchIntent": "围绕多设备机场流量估算提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "liulianyun",
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-032",
+    "batch": "TASK 02-02",
+    "shard": "B2-S03",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "高码率视频流量消耗精算：1080p与4K每月需要多少GB",
+    "slug": "1080p-4k-streaming-quota-math",
+    "primaryKeyword": "4K视频每月消耗多少流量",
+    "searchIntent": "围绕4K视频每月消耗多少流量提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "liulianyun",
+      "shandianshu",
+      "shenxingjiasu",
+      "huanqiuti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-033",
+    "batch": "TASK 02-02",
+    "shard": "B2-S03",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "官网突然打不开怎么办：DNS污染、切换域与钓站甄别",
+    "slug": "official-domain-unreachable-check",
+    "primaryKeyword": "机场官网打不开排查",
+    "searchIntent": "围绕机场官网打不开排查给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-034",
+    "batch": "TASK 02-02",
+    "shard": "B2-S03",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "订阅链接返回403或404的六种常见原因与恢复",
+    "slug": "subscription-403-404-recovery",
+    "primaryKeyword": "机场订阅403和404排查",
+    "searchIntent": "围绕机场订阅403和404排查给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-035",
+    "batch": "TASK 02-02",
+    "shard": "B2-S03",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "浏览器扩展与系统级代理双重开启导致的循环超时",
+    "slug": "extension-vs-system-proxy-loop",
+    "primaryKeyword": "浏览器代理扩展冲突",
+    "searchIntent": "围绕浏览器代理扩展冲突给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-036",
+    "batch": "TASK 02-02",
+    "shard": "B2-S04",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "Android分应用代理设置：绕过网银与本地工具",
+    "slug": "android-per-app-proxy-rules",
+    "primaryKeyword": "Android分应用代理设置",
+    "searchIntent": "系统解释Android分应用代理设置的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-037",
+    "batch": "TASK 02-02",
+    "shard": "B2-S04",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "DNS泄漏检测方法与客户端加密DNS配置要点",
+    "slug": "dns-leak-check-and-hardening",
+    "primaryKeyword": "DNS泄漏检测与修复",
+    "searchIntent": "系统解释DNS泄漏检测与修复的技术原理与实操边界",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-038",
+    "batch": "TASK 02-02",
+    "shard": "B2-S04",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "主力月付搭配小额备用的四套预算组合模板",
+    "slug": "primary-backup-four-budget-combos",
+    "primaryKeyword": "机场主力备用搭配方案",
+    "searchIntent": "机场主力备用搭配方案的深度解读与对比",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "shanyue",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-039",
+    "batch": "TASK 02-02",
+    "shard": "B2-S04",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "如何识别虚假测速图：缺少运营商与时间口径的破绽",
+    "slug": "spot-misleading-speedtest-charts",
+    "primaryKeyword": "虚假机场测速识别",
+    "searchIntent": "围绕虚假机场测速识别给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-040",
+    "batch": "TASK 02-02",
+    "shard": "B2-S04",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "三年付、终身不限时与返现活动为何藏着高沉没风险",
+    "slug": "three-year-lifetime-plan-warning",
+    "primaryKeyword": "长期低价订阅风险",
+    "searchIntent": "围绕长期低价订阅风险给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-041",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比大佬云：全周期覆盖与均衡7档怎么选",
+    "slug": "huanqiuti-vs-dalaoyun-analysis",
+    "primaryKeyword": "环球梯对比大佬云",
+    "searchIntent": "从周期与成本视角比较环球梯与大佬云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-042",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比云界线：10档矩阵与双档极简对比",
+    "slug": "huanqiuti-vs-yunjiexian-analysis",
+    "primaryKeyword": "环球梯对比云界线",
+    "searchIntent": "从周期与成本视角比较环球梯与云界线适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "yunjiexian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-043",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比榴莲云：含不限时包与纯月付大流量权衡",
+    "slug": "huanqiuti-vs-liulianyun-analysis",
+    "primaryKeyword": "环球梯对比榴莲云",
+    "searchIntent": "从周期与成本视角比较环球梯与榴莲云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "liulianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-044",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比闪电鼠：轻享¥19与轻快¥22档位拆解",
+    "slug": "huanqiuti-vs-shandianshu-analysis",
+    "primaryKeyword": "环球梯对比闪电鼠",
+    "searchIntent": "从周期与成本视角比较环球梯与闪电鼠适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-045",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比神行加速：进阶420GB与尊享520GB账本",
+    "slug": "huanqiuti-vs-shenxingjiasu-analysis",
+    "primaryKeyword": "环球梯对比神行加速",
+    "searchIntent": "从周期与成本视角比较环球梯与神行加速适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-046",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比闪跃：不限时随行包对比全年1TB总量",
+    "slug": "huanqiuti-vs-shanyue-analysis",
+    "primaryKeyword": "环球梯对比闪跃",
+    "searchIntent": "从周期与成本视角比较环球梯与闪跃适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-047",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比极连云：单协议全栈与低价双协议对比",
+    "slug": "huanqiuti-vs-jilianyun-analysis",
+    "primaryKeyword": "环球梯对比极连云",
+    "searchIntent": "从周期与成本视角比较环球梯与极连云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-048",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比光速云：固定头名与独立官网品牌对照",
+    "slug": "huanqiuti-vs-guangsuyun-analysis",
+    "primaryKeyword": "环球梯对比光速云",
+    "searchIntent": "从周期与成本视角比较环球梯与光速云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-049",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比光年梯：¥96学生年付对比¥89入门年付",
+    "slug": "huanqiuti-vs-guangnianti-analysis",
+    "primaryKeyword": "环球梯对比光年梯",
+    "searchIntent": "从周期与成本视角比较环球梯与光年梯适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-050",
+    "batch": "TASK 02-03",
+    "shard": "B3-S01",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "环球梯对比梯子云：备用包30GB与不限时120GB比较",
+    "slug": "huanqiuti-vs-tiziyun-analysis",
+    "primaryKeyword": "环球梯对比梯子云",
+    "searchIntent": "从周期与成本视角比较环球梯与梯子云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-051",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比云界线：月付100GB衔接与极简150GB",
+    "slug": "dalaoyun-vs-yunjiexian-analysis",
+    "primaryKeyword": "大佬云对比云界线",
+    "searchIntent": "从周期与成本视角比较大佬云与云界线适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "yunjiexian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-052",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比榴莲云：大流量750GB与御云600GB算账",
+    "slug": "dalaoyun-vs-liulianyun-analysis",
+    "primaryKeyword": "大佬云对比榴莲云",
+    "searchIntent": "从周期与成本视角比较大佬云与榴莲云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "liulianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-053",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比闪电鼠：凌云300GB对比疾速250GB",
+    "slug": "dalaoyun-vs-shandianshu-analysis",
+    "primaryKeyword": "大佬云对比闪电鼠",
+    "searchIntent": "从周期与成本视角比较大佬云与闪电鼠适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-054",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比神行加速：中阶¥43与¥40月付效率差",
+    "slug": "dalaoyun-vs-shenxingjiasu-analysis",
+    "primaryKeyword": "大佬云对比神行加速",
+    "searchIntent": "从周期与成本视角比较大佬云与神行加速适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-055",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比闪跃：闲云78GB与Warp1TB怎么分流",
+    "slug": "dalaoyun-vs-shanyue-analysis",
+    "primaryKeyword": "大佬云对比闪跃",
+    "searchIntent": "从周期与成本视角比较大佬云与闪跃适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-056",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比极连云：低额试错¥9.9与均衡¥19.99",
+    "slug": "dalaoyun-vs-jilianyun-analysis",
+    "primaryKeyword": "大佬云对比极连云",
+    "searchIntent": "从周期与成本视角比较大佬云与极连云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-057",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "大佬云对比飞V：悠云160GB对比飞V130GB不限时",
+    "slug": "dalaoyun-vs-feiv-analysis",
+    "primaryKeyword": "大佬云对比飞V",
+    "searchIntent": "从周期与成本视角比较大佬云与飞V适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "dalaoyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-058",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "榴莲云对比闪电鼠：4-6名区段两家月付梯度细比",
+    "slug": "liulianyun-vs-shandianshu-analysis",
+    "primaryKeyword": "榴莲云对比闪电鼠",
+    "searchIntent": "从周期与成本视角比较榴莲云与闪电鼠适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "liulianyun",
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-059",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "榴莲云对比神行加速：260GB同价位¥40方案差异",
+    "slug": "liulianyun-vs-shenxingjiasu-analysis",
+    "primaryKeyword": "榴莲云对比神行加速",
+    "searchIntent": "从周期与成本视角比较榴莲云与神行加速适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "liulianyun",
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-060",
+    "batch": "TASK 02-03",
+    "shard": "B3-S02",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "闪电鼠对比神行加速：250GB与260GB边际成本分析",
+    "slug": "shandianshu-vs-shenxingjiasu-analysis",
+    "primaryKeyword": "闪电鼠对比神行加速",
+    "searchIntent": "从周期与成本视角比较闪电鼠与神行加速适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "shandianshu",
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-061",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "闪跃对比极连云：低现金门槛双雄：5GB对比60GB",
+    "slug": "shanyue-vs-jilianyun-analysis",
+    "primaryKeyword": "闪跃对比极连云",
+    "searchIntent": "从周期与成本视角比较闪跃与极连云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "shanyue",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-062",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "光速云对比光年梯：同为¥18起步的两家年付取舍",
+    "slug": "guangsuyun-vs-guangnianti-analysis",
+    "primaryKeyword": "光速云对比光年梯",
+    "searchIntent": "从周期与成本视角比较光速云与光年梯适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "guangsuyun",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-063",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "可信云对比速界：同为¥25/150GB的两家优惠码对比",
+    "slug": "kexinyun-vs-sujie-analysis",
+    "primaryKeyword": "可信云对比速界",
+    "searchIntent": "从周期与成本视角比较可信云与速界适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "kexinyun",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-064",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "浪网对比灵动云：BGP双协议与年付口径差异",
+    "slug": "langwang-vs-lingdongyun-analysis",
+    "primaryKeyword": "浪网对比灵动云",
+    "searchIntent": "从周期与成本视角比较浪网与灵动云适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "langwang",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-065",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "暮光加速对比隐形人：¥20/120GB对比¥24/144GB账面",
+    "slug": "muguangjiasu-vs-yinxingren-analysis",
+    "primaryKeyword": "暮光加速对比隐形人",
+    "searchIntent": "从周期与成本视角比较暮光加速与隐形人适用场景",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "muguangjiasu",
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-066",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "Clash Meta与Mihomo核心演进：2027用户迁移必读",
+    "slug": "clash-meta-to-mihomo-migration",
+    "primaryKeyword": "Clash Meta迁移Mihomo",
+    "searchIntent": "系统解释Clash Meta迁移Mihomo的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-067",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "FlClash跨平台体验整理：Flutter架构与配置导入",
+    "slug": "flclash-cross-platform-notes",
+    "primaryKeyword": "FlClash跨平台配置",
+    "searchIntent": "系统解释FlClash跨平台配置的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-068",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "Clash Mi移动端配置流程：轻量规则导入注意项",
+    "slug": "clash-mi-mobile-setup-notes",
+    "primaryKeyword": "Clash Mi移动端教程",
+    "searchIntent": "系统解释Clash Mi移动端教程的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-069",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "OpenClash软路由部署边界：内存占用与DNS防环路",
+    "slug": "openclash-router-deployment-notes",
+    "primaryKeyword": "OpenClash软路由部署",
+    "searchIntent": "系统解释OpenClash软路由部署的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-070",
+    "batch": "TASK 02-03",
+    "shard": "B3-S03",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "Karing多内核客户端功能定位与订阅格式要求",
+    "slug": "karing-client-compatibility-notes",
+    "primaryKeyword": "Karing客户端兼容",
+    "searchIntent": "系统解释Karing客户端兼容的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-071",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "review",
+    "title": "光速云3档档案与独立官网验证：入门及进阶差价",
+    "slug": "guangsuyun-3-tier-plan-audit",
+    "primaryKeyword": "光速云套餐解析",
+    "searchIntent": "光速云套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-072",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "macOS下代理端口残留修复与网络服务清理",
+    "slug": "macos-proxy-port-cleanup-guide",
+    "primaryKeyword": "macOS代理端口清理",
+    "searchIntent": "系统解释macOS代理端口清理的技术原理与实操边界",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-073",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "iOS多订阅切换与按需规则触发实用技巧",
+    "slug": "ios-multi-subscription-switching",
+    "primaryKeyword": "iOS多订阅切换",
+    "searchIntent": "系统解释iOS多订阅切换的技术原理与实操边界",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-074",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "review",
+    "title": "灵动云4档双协议档案：70GB全年总量与不限时包",
+    "slug": "lingdongyun-4-tier-plan-audit",
+    "primaryKeyword": "灵动云套餐解析",
+    "searchIntent": "灵动云套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-075",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "Fake-IP与Redir-Host模式工作原理对比",
+    "slug": "fake-ip-vs-redir-host-explained",
+    "primaryKeyword": "Fake-IP与Redir-Host区别",
+    "searchIntent": "系统解释Fake-IP与Redir-Host区别的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-076",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "review",
+    "title": "云界线双档极简档案：¥22月付与¥96年付决策分析",
+    "slug": "yunjiexian-dual-tier-audit",
+    "primaryKeyword": "云界线套餐解析",
+    "searchIntent": "云界线套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "yunjiexian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-077",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "GeoSite与GeoIP规则数据库自动更新排查",
+    "slug": "geosite-geoip-rule-update-fix",
+    "primaryKeyword": "GeoSite规则更新失败",
+    "searchIntent": "系统解释GeoSite规则更新失败的技术原理与实操边界",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-078",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "VLESS协议传输层参数演进与客户端要求",
+    "slug": "vless-transport-parameters-guide",
+    "primaryKeyword": "VLESS传输参数解读",
+    "searchIntent": "系统解释VLESS传输参数解读的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-079",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "Trojan协议TLS证书校验机制与时钟敏感原因",
+    "slug": "trojan-tls-clock-sensitivity",
+    "primaryKeyword": "Trojan TLS握手原理",
+    "searchIntent": "系统解释Trojan TLS握手原理的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-080",
+    "batch": "TASK 02-03",
+    "shard": "B3-S04",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "Hysteria 2在高丢包无线网下的优势与QoS限制",
+    "slug": "hysteria2-udp-qos-limitations",
+    "primaryKeyword": "Hysteria 2 QoS限速分析",
+    "searchIntent": "系统解释Hysteria 2 QoS限速分析的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-081",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "Shadowsocks AEAD加密与现代专线配合边界",
+    "slug": "shadowsocks-aead-line-pairing",
+    "primaryKeyword": "Shadowsocks AEAD适用场景",
+    "searchIntent": "系统解释Shadowsocks AEAD适用场景的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-082",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "IEPL二层专线与传统公网中转延迟路径差异",
+    "slug": "iepl-vs-public-relay-path",
+    "primaryKeyword": "IEPL与公网中转区别",
+    "searchIntent": "系统解释IEPL与公网中转区别的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-083",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "IPLC跨境租用线路概念澄清与常见营销夸大",
+    "slug": "iplc-marketing-myths-clarified",
+    "primaryKeyword": "IPLC专线真伪辨析",
+    "searchIntent": "系统解释IPLC专线真伪辨析的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-084",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "BGP多线入口如何改善跨运营商家庭宽带互通",
+    "slug": "bgp-multi-isp-entry-explained",
+    "primaryKeyword": "BGP多线入口作用",
+    "searchIntent": "系统解释BGP多线入口作用的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-085",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "流量倍率计算全解：0.5x、1x与2x真实折算表",
+    "slug": "traffic-multiplier-billing-math",
+    "primaryKeyword": "机场流量倍率怎么算",
+    "searchIntent": "系统解释机场流量倍率怎么算的技术原理与实操边界",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-086",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "网络抖动与丢包率对视频会议的实际影响阈值",
+    "slug": "jitter-packet-loss-meeting-impact",
+    "primaryKeyword": "网络抖动和丢包影响",
+    "searchIntent": "系统解释网络抖动和丢包影响的技术原理与实操边界",
+    "category": "性能知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-087",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "香港、日本、新加坡与美国节点地理路由常识",
+    "slug": "hk-jp-sg-us-node-routing-basics",
+    "primaryKeyword": "香港日本新加坡节点选择",
+    "searchIntent": "系统解释香港日本新加坡节点选择的技术原理与实操边界",
+    "category": "线路与协议",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-088",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "晚高峰拥塞成因解析：为何晚上8点体验容易变化",
+    "slug": "evening-peak-congestion-explained",
+    "primaryKeyword": "机场晚高峰慢原因",
+    "searchIntent": "系统解释机场晚高峰慢原因的技术原理与实操边界",
+    "category": "性能知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-089",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "原生IP、广播IP与共享出口风险识别方法",
+    "slug": "native-vs-broadcast-ip-explained",
+    "primaryKeyword": "原生IP与共享IP区别",
+    "searchIntent": "系统解释原生IP与共享IP区别的技术原理与实操边界",
+    "category": "性能知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-090",
+    "batch": "TASK 02-03",
+    "shard": "B3-S05",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "本地局域网IPv6冲突引发连接超时的诊断路径",
+    "slug": "ipv6-conflict-timeout-diagnosis",
+    "primaryKeyword": "IPv6导致代理超时",
+    "searchIntent": "系统解释IPv6导致代理超时的技术原理与实操边界",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-091",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "review",
+    "title": "闪电鼠4档方案精算：轻快、疾速与雷霆档位边界",
+    "slug": "shandianshu-4-tier-plan-audit",
+    "primaryKeyword": "闪电鼠套餐解析",
+    "searchIntent": "闪电鼠套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-092",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "review",
+    "title": "可信云双档结构梳理：¥25月付与kxy80优惠核验",
+    "slug": "kexinyun-2-tier-plan-audit",
+    "primaryKeyword": "可信云套餐解析",
+    "searchIntent": "可信云套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "kexinyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-093",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "中度办公人群预算表：100GB–150GB月付综合筛查",
+    "slug": "office-100-150gb-budget-sheet",
+    "primaryKeyword": "办公机场100到150GB",
+    "searchIntent": "围绕办公机场100到150GB提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjiexian",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-094",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "review",
+    "title": "神行加速4档档案解读：尝鲜、基础与尊享容量对照",
+    "slug": "shenxingjiasu-4-tier-plan-audit",
+    "primaryKeyword": "神行加速套餐解析",
+    "searchIntent": "神行加速套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-095",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "review",
+    "title": "快狸单档年付深度解读：30~50GB下限保守折算",
+    "slug": "kuaili-single-annual-audit",
+    "primaryKeyword": "快狸套餐解析",
+    "searchIntent": "快狸套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "kuaili"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-096",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "短期出境与出差备用策略：小额不限时包选购思路",
+    "slug": "short-trip-backup-onetime-guide",
+    "primaryKeyword": "出差备用不限时机场",
+    "searchIntent": "围绕出差备用不限时机场提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-097",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "review",
+    "title": "边缘节点双档档案解析：120GB月付与45GB年付取舍",
+    "slug": "bianyuanjiedian-2-tier-audit",
+    "primaryKeyword": "边缘节点套餐解析",
+    "searchIntent": "边缘节点套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "bianyuanjiedian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-098",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "AI对话工具访问稳定性常识：为何IP信誉与风控规则多变",
+    "slug": "ai-tools-ip-risk-notes-2027",
+    "primaryKeyword": "AI工具网络风控常识",
+    "searchIntent": "围绕AI工具网络风控常识提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-099",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "跨境电商独立操作与多账号安全边界：不要轻信共享IP",
+    "slug": "crossborder-ecommerce-ip-hygiene",
+    "primaryKeyword": "跨境电商网络隔离常识",
+    "searchIntent": "围绕跨境电商网络隔离常识提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "langwang",
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-100",
+    "batch": "TASK 02-03",
+    "shard": "B3-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "学术科研检索场景选型：低成本全年保活与文献同步",
+    "slug": "academic-research-annual-guide",
+    "primaryKeyword": "科研查文献机场选择",
+    "searchIntent": "围绕科研查文献机场选择提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "sujie",
+      "tiziyun",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-101",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "重度下载用户怎么避免月底触顶：阶梯档位升级触发线",
+    "slug": "heavy-download-tier-upgrade-rule",
+    "primaryKeyword": "重度大流量机场升级",
+    "searchIntent": "围绕重度大流量机场升级提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "liulianyun",
+      "feiv",
+      "dalaoyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-102",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "低频季抛型用户账本：一年用三次到底买什么周期",
+    "slug": "occasional-user-cycle-ledger",
+    "primaryKeyword": "低频使用选哪种套餐",
+    "searchIntent": "围绕低频使用选哪种套餐提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "shanyue",
+      "tiziyun",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-103",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "手机单端通勤用户指南：流量估算与后台省电平衡",
+    "slug": "mobile-commuter-quota-battery",
+    "primaryKeyword": "手机端机场套餐推荐",
+    "searchIntent": "围绕手机端机场套餐推荐提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "guangnianti",
+      "shanyue",
+      "yunjiexian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-104",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "电脑桌面重度用户配置思路：规则分流节约一半无效流量",
+    "slug": "desktop-heavy-user-rule-savings",
+    "primaryKeyword": "桌面端分流省流量",
+    "searchIntent": "围绕桌面端分流省流量提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-105",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "VPN与机场代理的本质区别：加密隧道、协议与适用边界",
+    "slug": "vpn-vs-airport-proxy-differences",
+    "primaryKeyword": "VPN与机场代理区别",
+    "searchIntent": "围绕VPN与机场代理区别提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-106",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "付费商业VPN与订阅制机场价格结构横向对照",
+    "slug": "commercial-vpn-vs-airport-pricing",
+    "primaryKeyword": "VPN与机场价格对比",
+    "searchIntent": "围绕VPN与机场价格对比提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-107",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "免费VPN与公开免费节点池的隐私与安全隐患解析",
+    "slug": "free-vpn-free-nodes-risk-analysis",
+    "primaryKeyword": "免费VPN与免费机场风险",
+    "searchIntent": "围绕免费VPN与免费机场风险提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-108",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "游戏加速器和通用代理工具的功能分工：UDP与专线路由",
+    "slug": "game-accelerator-vs-general-proxy",
+    "primaryKeyword": "游戏加速器与代理区别",
+    "searchIntent": "围绕游戏加速器与代理区别提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-109",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "如何在电信宽带环境下完成候选机场首月自测记录",
+    "slug": "telecom-isp-self-test-template",
+    "primaryKeyword": "电信宽带机场自测方法",
+    "searchIntent": "围绕电信宽带机场自测方法提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-110",
+    "batch": "TASK 02-03",
+    "shard": "B3-S07",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "联通宽带用户自测关注点：跨网入口与晚间波动观测",
+    "slug": "unicom-isp-self-test-template",
+    "primaryKeyword": "联通宽带机场自测方法",
+    "searchIntent": "围绕联通宽带机场自测方法提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "yunjiexian",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-111",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "移动宽带环境下代理连接排查：NAT类型与端口适应",
+    "slug": "mobile-isp-nat-self-test-guide",
+    "primaryKeyword": "移动宽带代理连接排查",
+    "searchIntent": "围绕移动宽带代理连接排查提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "muguangjiasu",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-112",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "双协议候选机场实用价值：老设备与复杂网络的退路",
+    "slug": "dual-protocol-fallback-value",
+    "primaryKeyword": "双协议机场实用场景",
+    "searchIntent": "围绕双协议机场实用场景提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "langwang",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-113",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "优惠码大小写与首单规则避坑清单：14组归档码汇总",
+    "slug": "coupon-code-rules-13-brands-audit",
+    "primaryKeyword": "机场优惠码使用避坑",
+    "searchIntent": "围绕机场优惠码使用避坑提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjiexian",
+      "liulianyun",
+      "shandianshu",
+      "shenxingjiasu",
+      "shanyue",
+      "jilianyun",
+      "guangsuyun",
+      "guangnianti",
+      "kexinyun",
+      "kuaili",
+      "bianyuanjiedian",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-114",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "无公开优惠码的6家品牌怎么评估净价性价比",
+    "slug": "no-coupon-6-brands-value-audit",
+    "primaryKeyword": "无优惠码机场性价比评估",
+    "searchIntent": "围绕无优惠码机场性价比评估提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "tiziyun",
+      "langwang",
+      "muguangjiasu",
+      "feiv",
+      "yinxingren",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-115",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "首次选购决策树：用五个是非问题五分钟缩小到两家",
+    "slug": "five-question-decision-tree-2027",
+    "primaryKeyword": "机场选购决策树",
+    "searchIntent": "围绕机场选购决策树提供可执行的预算与选型步骤",
+    "category": "场景方案",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun",
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-116",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "review",
+    "title": "飞V4档方案评估：进阶380GB单价倒挂现象拆解",
+    "slug": "feiv-4-tier-plan-audit",
+    "primaryKeyword": "飞V套餐解析",
+    "searchIntent": "飞V套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-117",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "review",
+    "title": "速界双档精算报告：¥90年付70GB的账面优势与边界",
+    "slug": "sujie-2-tier-plan-audit",
+    "primaryKeyword": "速界套餐解析",
+    "searchIntent": "速界套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-118",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "订阅更新正常但节点全部显示超时的快速分步诊断",
+    "slug": "nodes-all-timeout-step-check",
+    "primaryKeyword": "机场节点全部超时",
+    "searchIntent": "围绕机场节点全部超时给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-119",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "客户端启动闪退或端口被占用时的本地恢复手册",
+    "slug": "client-crash-port-conflict-fix",
+    "primaryKeyword": "代理客户端闪退端口占用",
+    "searchIntent": "围绕代理客户端闪退端口占用给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-120",
+    "batch": "TASK 02-03",
+    "shard": "B3-S08",
+    "trial10": false,
+    "articleType": "review",
+    "title": "极连云3档纯月付分析：Trojan+VLESS双协议价值",
+    "slug": "jilianyun-3-tier-plan-audit",
+    "primaryKeyword": "极连云套餐解析",
+    "searchIntent": "极连云套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-121",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "review",
+    "title": "榴莲云5档参考套餐拆解：140GB至750GB递减账本",
+    "slug": "liulianyun-5-tier-plan-audit",
+    "primaryKeyword": "榴莲云套餐解析",
+    "searchIntent": "榴莲云套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "liulianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-122",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "跑路预警信号的克制研判：区分短期故障与实质停运",
+    "slug": "service-disruption-vs-shutdown",
+    "primaryKeyword": "机场停运与跑路预警",
+    "searchIntent": "围绕机场停运与跑路预警给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-123",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "review",
+    "title": "闪跃6档方案深度盘点：微光Mini与跃迁1TB弹性机制",
+    "slug": "shanyue-6-tier-plan-audit",
+    "primaryKeyword": "闪跃套餐解析",
+    "searchIntent": "闪跃套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-124",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "review",
+    "title": "光年梯3档参考方案解析：¥89年付与最新入口核对",
+    "slug": "guangnianti-3-tier-plan-audit",
+    "primaryKeyword": "光年梯套餐解析",
+    "searchIntent": "光年梯套餐解析对应的结构化选型分析",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-125",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "仿冒客户端安装包识别：校验发布源与数字签名习惯",
+    "slug": "fake-proxy-client-installer-check",
+    "primaryKeyword": "仿冒代理客户端识别",
+    "searchIntent": "围绕仿冒代理客户端识别给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-126",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "机场退款条款缺失时如何设计最低损失预算防线",
+    "slug": "refund-policy-missing-budget-cap",
+    "primaryKeyword": "机场退款风险应对",
+    "searchIntent": "围绕机场退款风险应对给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-127",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "服务条款变更监测：关注倍率调整与到期清零说明",
+    "slug": "tos-multiplier-change-monitoring",
+    "primaryKeyword": "机场条款变更注意点",
+    "searchIntent": "围绕机场条款变更注意点给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-128",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "从单一品牌迁移至新品牌的无缝切换与数据清理清单",
+    "slug": "clean-migration-between-providers",
+    "primaryKeyword": "更换机场平滑迁移教程",
+    "searchIntent": "围绕更换机场平滑迁移教程给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-129",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "个人订阅被意外分享或流量异常飙升的止损步骤",
+    "slug": "traffic-spike-subscription-reset",
+    "primaryKeyword": "机场流量异常消耗排查",
+    "searchIntent": "围绕机场流量异常消耗排查给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-130",
+    "batch": "TASK 02-03",
+    "shard": "B3-S09",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "如何建立个人机场档案表：记录价格、倍率与到期日",
+    "slug": "personal-subscription-ledger-sheet",
+    "primaryKeyword": "机场订阅台账管理",
+    "searchIntent": "围绕机场订阅台账管理给出可核验的排查与判断准则",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-131",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "review",
+    "title": "隐形人4档方案拆解：144GB与黄金360GB倍数关系",
+    "slug": "yinxingren-4-tier-plan-audit",
+    "primaryKeyword": "隐形人套餐解析",
+    "searchIntent": "隐形人套餐解析的深度解读与对比",
+    "category": "品牌档案",
+    "relatedBrandSlugs": [
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-132",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "公司内网与家庭NAS用户在TUN模式下的路由排除表",
+    "slug": "lan-nas-tun-bypass-config",
+    "primaryKeyword": "TUN模式跳过局域网",
+    "searchIntent": "围绕TUN模式跳过局域网给出可核验的排查与判断准则",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-133",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "公共Wi-Fi场景下开启代理后的TLS与局域网安全常识",
+    "slug": "public-wifi-proxy-tls-safety",
+    "primaryKeyword": "公共Wi-Fi代理安全",
+    "searchIntent": "围绕公共Wi-Fi代理安全给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-134",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "如何看待网络评测里的「匿名用户评价」与水军话术",
+    "slug": "evaluating-anonymous-reviews-bias",
+    "primaryKeyword": "机场评价可信度辨析",
+    "searchIntent": "围绕机场评价可信度辨析给出可核验的排查与判断准则",
+    "category": "风险管理",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-135",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "推广链接参数与无参官网共存时的透明核对规则",
+    "slug": "affiliate-params-vs-official-url",
+    "primaryKeyword": "机场推广链接与官网区别",
+    "searchIntent": "围绕机场推广链接与官网区别给出可核验的排查与判断准则",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-136",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "2026-12归档快照边界说明：为何绝不承诺实时结账价",
+    "slug": "snapshot-boundary-vs-live-price",
+    "primaryKeyword": "归档参考价与实时价差异",
+    "searchIntent": "围绕归档参考价与实时价差异给出可核验的排查与判断准则",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-137",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "如何用单GB计算器识别「大容量降价」背后的心理锚定",
+    "slug": "price-anchoring-in-large-tiers",
+    "primaryKeyword": "大流量套餐价格锚定",
+    "searchIntent": "围绕大流量套餐价格锚定给出可核验的排查与判断准则",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-138",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "年付到期前30天复盘表：是否续费的五个客观检查项",
+    "slug": "annual-renewal-30-day-checklist",
+    "primaryKeyword": "机场年付续费检查清单",
+    "searchIntent": "围绕机场年付续费检查清单给出可核验的排查与判断准则",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-139",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "为什么品牌名含「云」「专线」「可信」不构成质量保证",
+    "slug": "brand-naming-vs-real-capability",
+    "primaryKeyword": "机场品牌命名误区",
+    "searchIntent": "围绕机场品牌命名误区给出可核验的排查与判断准则",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-140",
+    "batch": "TASK 02-03",
+    "shard": "B3-S10",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "遇到无法解决的技术异常时如何安全打包脱敏排障日志",
+    "slug": "redact-sensitive-proxy-debug-log",
+    "primaryKeyword": "代理排障日志脱敏方法",
+    "searchIntent": "围绕代理排障日志脱敏方法给出可核验的排查与判断准则",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-141",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "环球梯客户端导入与结账核验操作手册（2027）",
+    "slug": "huanqiuti-setup-and-checkout-guide",
+    "primaryKeyword": "环球梯导入与购买核验",
+    "searchIntent": "指导读者核对环球梯的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "huanqiuti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-142",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "大佬云客户端导入与结账核验操作手册（2027）",
+    "slug": "dalaoyun-setup-and-checkout-guide",
+    "primaryKeyword": "大佬云导入与购买核验",
+    "searchIntent": "指导读者核对大佬云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "dalaoyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-143",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "云界线客户端导入与结账核验操作手册（2027）",
+    "slug": "yunjiexian-setup-and-checkout-guide",
+    "primaryKeyword": "云界线导入与购买核验",
+    "searchIntent": "指导读者核对云界线的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "yunjiexian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-144",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "榴莲云客户端导入与结账核验操作手册（2027）",
+    "slug": "liulianyun-setup-and-checkout-guide",
+    "primaryKeyword": "榴莲云导入与购买核验",
+    "searchIntent": "指导读者核对榴莲云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "liulianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-145",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "闪电鼠客户端导入与结账核验操作手册（2027）",
+    "slug": "shandianshu-setup-and-checkout-guide",
+    "primaryKeyword": "闪电鼠导入与购买核验",
+    "searchIntent": "指导读者核对闪电鼠的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-146",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "神行加速客户端导入与结账核验操作手册（2027）",
+    "slug": "shenxingjiasu-setup-and-checkout-guide",
+    "primaryKeyword": "神行加速导入与购买核验",
+    "searchIntent": "指导读者核对神行加速的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "shenxingjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-147",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "闪跃客户端导入与结账核验操作手册（2027）",
+    "slug": "shanyue-setup-and-checkout-guide",
+    "primaryKeyword": "闪跃导入与购买核验",
+    "searchIntent": "指导读者核对闪跃的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "shanyue"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-148",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "极连云客户端导入与结账核验操作手册（2027）",
+    "slug": "jilianyun-setup-and-checkout-guide",
+    "primaryKeyword": "极连云导入与购买核验",
+    "searchIntent": "指导读者核对极连云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-149",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "光速云客户端导入与结账核验操作手册（2027）",
+    "slug": "guangsuyun-setup-and-checkout-guide",
+    "primaryKeyword": "光速云导入与购买核验",
+    "searchIntent": "指导读者核对光速云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-150",
+    "batch": "TASK 02-04",
+    "shard": "B4-S01",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "光年梯客户端导入与结账核验操作手册（2027）",
+    "slug": "guangnianti-setup-and-checkout-guide",
+    "primaryKeyword": "光年梯导入与购买核验",
+    "searchIntent": "指导读者核对光年梯的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-151",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "梯子云客户端导入与结账核验操作手册（2027）",
+    "slug": "tiziyun-setup-and-checkout-guide",
+    "primaryKeyword": "梯子云导入与购买核验",
+    "searchIntent": "指导读者核对梯子云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-152",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "可信云客户端导入与结账核验操作手册（2027）",
+    "slug": "kexinyun-setup-and-checkout-guide",
+    "primaryKeyword": "可信云导入与购买核验",
+    "searchIntent": "指导读者核对可信云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "kexinyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-153",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "浪网客户端导入与结账核验操作手册（2027）",
+    "slug": "langwang-setup-and-checkout-guide",
+    "primaryKeyword": "浪网导入与购买核验",
+    "searchIntent": "指导读者核对浪网的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-154",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "暮光加速客户端导入与结账核验操作手册（2027）",
+    "slug": "muguangjiasu-setup-and-checkout-guide",
+    "primaryKeyword": "暮光加速导入与购买核验",
+    "searchIntent": "指导读者核对暮光加速的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "muguangjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-155",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "快狸客户端导入与结账核验操作手册（2027）",
+    "slug": "kuaili-setup-and-checkout-guide",
+    "primaryKeyword": "快狸导入与购买核验",
+    "searchIntent": "指导读者核对快狸的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "kuaili"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-156",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "边缘节点客户端导入与结账核验操作手册（2027）",
+    "slug": "bianyuanjiedian-setup-and-checkout-guide",
+    "primaryKeyword": "边缘节点导入与购买核验",
+    "searchIntent": "指导读者核对边缘节点的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "bianyuanjiedian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-157",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "飞V客户端导入与结账核验操作手册（2027）",
+    "slug": "feiv-setup-and-checkout-guide",
+    "primaryKeyword": "飞V导入与购买核验",
+    "searchIntent": "指导读者核对飞V的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-158",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "速界客户端导入与结账核验操作手册（2027）",
+    "slug": "sujie-setup-and-checkout-guide",
+    "primaryKeyword": "速界导入与购买核验",
+    "searchIntent": "指导读者核对速界的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-159",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "隐形人客户端导入与结账核验操作手册（2027）",
+    "slug": "yinxingren-setup-and-checkout-guide",
+    "primaryKeyword": "隐形人导入与购买核验",
+    "searchIntent": "指导读者核对隐形人的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-160",
+    "batch": "TASK 02-04",
+    "shard": "B4-S02",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "灵动云客户端导入与结账核验操作手册（2027）",
+    "slug": "lingdongyun-setup-and-checkout-guide",
+    "primaryKeyword": "灵动云导入与购买核验",
+    "searchIntent": "指导读者核对灵动云的协议适配、入口参数与优惠码",
+    "category": "品牌实操",
+    "relatedBrandSlugs": [
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-161",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "云界线对比闪电鼠：同为¥22起步：150GB与120GB取舍",
+    "slug": "yunjiexian-vs-shandianshu-budget-check",
+    "primaryKeyword": "云界线与闪电鼠怎么选",
+    "searchIntent": "比较云界线与闪电鼠的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "yunjiexian",
+      "shandianshu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-162",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "云界线对比光速云：极简双档对比含官网三档",
+    "slug": "yunjiexian-vs-guangsuyun-budget-check",
+    "primaryKeyword": "云界线与光速云怎么选",
+    "searchIntent": "比较云界线与光速云的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "yunjiexian",
+      "guangsuyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-163",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "云界线对比光年梯：¥96/60GB年付对比¥89/50GB",
+    "slug": "yunjiexian-vs-guangnianti-budget-check",
+    "primaryKeyword": "云界线与光年梯怎么选",
+    "searchIntent": "比较云界线与光年梯的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "yunjiexian",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-164",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "云界线对比边缘节点：双档150GB对比120GB单价差",
+    "slug": "yunjiexian-vs-bianyuanjiedian-budget-check",
+    "primaryKeyword": "云界线与边缘节点怎么选",
+    "searchIntent": "比较云界线与边缘节点的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "yunjiexian",
+      "bianyuanjiedian"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-165",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "云界线对比速界：极简双档两家的年付账本",
+    "slug": "yunjiexian-vs-sujie-budget-check",
+    "primaryKeyword": "云界线与速界怎么选",
+    "searchIntent": "比较云界线与速界的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "yunjiexian",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-166",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "榴莲云对比飞V：大流量750GB与800GB档位分析",
+    "slug": "liulianyun-vs-feiv-budget-check",
+    "primaryKeyword": "榴莲云与飞V怎么选",
+    "searchIntent": "比较榴莲云与飞V的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "liulianyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-167",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "榴莲云对比隐形人：尊享420GB对比黄金360GB",
+    "slug": "liulianyun-vs-yinxingren-budget-check",
+    "primaryKeyword": "榴莲云与隐形人怎么选",
+    "searchIntent": "比较榴莲云与隐形人的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "liulianyun",
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-168",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "闪电鼠对比暮光加速：轻快120GB对比月付120GB",
+    "slug": "shandianshu-vs-muguangjiasu-budget-check",
+    "primaryKeyword": "闪电鼠与暮光加速怎么选",
+    "searchIntent": "比较闪电鼠与暮光加速的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "shandianshu",
+      "muguangjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-169",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "神行加速对比暮光加速：¥40档260GB对比300GB账面",
+    "slug": "shenxingjiasu-vs-muguangjiasu-budget-check",
+    "primaryKeyword": "神行加速与暮光加速怎么选",
+    "searchIntent": "比较神行加速与暮光加速的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "shenxingjiasu",
+      "muguangjiasu"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-170",
+    "batch": "TASK 02-04",
+    "shard": "B4-S03",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "闪跃对比梯子云：1TB全年总量对比120GB不限时",
+    "slug": "shanyue-vs-tiziyun-budget-check",
+    "primaryKeyword": "闪跃与梯子云怎么选",
+    "searchIntent": "比较闪跃与梯子云的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "shanyue",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-171",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "闪跃对比光年梯：¥96年付与¥89年付弹性边界",
+    "slug": "shanyue-vs-guangnianti-budget-check",
+    "primaryKeyword": "闪跃与光年梯怎么选",
+    "searchIntent": "比较闪跃与光年梯的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "shanyue",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-172",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "极连云对比浪网：低门槛双协议对比中高端双协议",
+    "slug": "jilianyun-vs-langwang-budget-check",
+    "primaryKeyword": "极连云与浪网怎么选",
+    "searchIntent": "比较极连云与浪网的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "langwang"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-173",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "极连云对比灵动云：纯月付双协议对比全年总量双协议",
+    "slug": "jilianyun-vs-lingdongyun-budget-check",
+    "primaryKeyword": "极连云与灵动云怎么选",
+    "searchIntent": "比较极连云与灵动云的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "lingdongyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-174",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "极连云对比光年梯：¥18月付100GB对比110GB细节",
+    "slug": "jilianyun-vs-guangnianti-budget-check",
+    "primaryKeyword": "极连云与光年梯怎么选",
+    "searchIntent": "比较极连云与光年梯的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "jilianyun",
+      "guangnianti"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-175",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "光速云对比梯子云：有公开官网品牌对比无码四档",
+    "slug": "guangsuyun-vs-tiziyun-budget-check",
+    "primaryKeyword": "光速云与梯子云怎么选",
+    "searchIntent": "比较光速云与梯子云的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "guangsuyun",
+      "tiziyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-176",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "光速云对比速界：¥96年付60GB对比¥90年付70GB",
+    "slug": "guangsuyun-vs-sujie-budget-check",
+    "primaryKeyword": "光速云与速界怎么选",
+    "searchIntent": "比较光速云与速界的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "guangsuyun",
+      "sujie"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-177",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "梯子云对比可信云：同样¥25月付：125GB与150GB",
+    "slug": "tiziyun-vs-kexinyun-budget-check",
+    "primaryKeyword": "梯子云与可信云怎么选",
+    "searchIntent": "比较梯子云与可信云的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "tiziyun",
+      "kexinyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-178",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "梯子云对比飞V：120GB不限时对比130GB不限时",
+    "slug": "tiziyun-vs-feiv-budget-check",
+    "primaryKeyword": "梯子云与飞V怎么选",
+    "searchIntent": "比较梯子云与飞V的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "tiziyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-179",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "可信云对比飞V：双档极简对比大流量扩展",
+    "slug": "kexinyun-vs-feiv-budget-check",
+    "primaryKeyword": "可信云与飞V怎么选",
+    "searchIntent": "比较可信云与飞V的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "kexinyun",
+      "feiv"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-180",
+    "batch": "TASK 02-04",
+    "shard": "B4-S04",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "浪网对比隐形人：80GB/月年付两家差价¥10怎么选",
+    "slug": "langwang-vs-yinxingren-budget-check",
+    "primaryKeyword": "浪网与隐形人怎么选",
+    "searchIntent": "比较浪网与隐形人的价格、周期与协议差异",
+    "category": "品牌对比",
+    "relatedBrandSlugs": [
+      "langwang",
+      "yinxingren"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-181",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "2027机场核心目录年度价格分布图谱：78档区间透视",
+    "slug": "2027-78-plans-price-distribution",
+    "primaryKeyword": "2027机场价格区间分析",
+    "searchIntent": "围绕2027机场价格区间分析提供可复核的方法论与对照数据",
+    "category": "数据分析",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-182",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "15元历史停售档为何不得再纳入现售价格统计",
+    "slug": "why-cancelled-15-cny-excluded",
+    "primaryKeyword": "已取消低价套餐隔离规则",
+    "searchIntent": "围绕已取消低价套餐隔离规则提供可复核的方法论与对照数据",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-183",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "从0.107到1.60元每GB：20家品牌账面单价极端值解释",
+    "slug": "unit-gb-cost-outliers-explained",
+    "primaryKeyword": "机场单GB成本极值解析",
+    "searchIntent": "围绕机场单GB成本极值解析提供可复核的方法论与对照数据",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-184",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "为什么同为¥96年付60GB的品牌仍须逐家对比优惠码与协议",
+    "slug": "why-96-cny-annual-tiers-differ",
+    "primaryKeyword": "96元年付机场差异对比",
+    "searchIntent": "围绕96元年付机场差异对比提供可复核的方法论与对照数据",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-185",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "按月重置年付与全年总量包混合搭配的实战算例",
+    "slug": "mixed-annual-pool-budget-example",
+    "primaryKeyword": "混合年付预算搭配算例",
+    "searchIntent": "围绕混合年付预算搭配算例提供可复核的方法论与对照数据",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-186",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "高容量月付（600GB+）在个人场景下的真实使用门槛",
+    "slug": "600gb-plus-monthly-real-threshold",
+    "primaryKeyword": "600GB以上月付实用吗",
+    "searchIntent": "围绕600GB以上月付实用吗提供可复核的方法论与对照数据",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-187",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "tutorial",
+    "title": "小额不限时包（30GB–100GB）应急储备全对比",
+    "slug": "small-onetime-30-100gb-reserve",
+    "primaryKeyword": "小额不限时流量包对比",
+    "searchIntent": "围绕小额不限时流量包对比提供可复核的方法论与对照数据",
+    "category": "套餐比较",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-188",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "大额不限时包（150GB–1000GB）资金回收周期精算",
+    "slug": "large-onetime-payback-math",
+    "primaryKeyword": "大额不限时包回本计算",
+    "searchIntent": "围绕大额不限时包回本计算提供可复核的方法论与对照数据",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-189",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "多操作系统用户统一维护订阅配置文件的目录习惯",
+    "slug": "cross-os-config-folder-workflow",
+    "primaryKeyword": "多设备订阅配置管理",
+    "searchIntent": "围绕多设备订阅配置管理提供可复核的方法论与对照数据",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-190",
+    "batch": "TASK 02-04",
+    "shard": "B4-S05",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "使用规则集分流优化视频与静态资源流量的基础原则",
+    "slug": "rule-set-traffic-saving-basics",
+    "primaryKeyword": "分流规则省流量原则",
+    "searchIntent": "围绕分流规则省流量原则提供可复核的方法论与对照数据",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-191",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "客户端内核自动更新的风险控制：留一版稳定回退包",
+    "slug": "client-core-rollback-habit",
+    "primaryKeyword": "客户端升级回退技巧",
+    "searchIntent": "围绕客户端升级回退技巧提供可复核的方法论与对照数据",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-192",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "机场评测文章常见误导词典：把修辞翻译成可验证问题",
+    "slug": "marketing-buzzwords-decoded-2027",
+    "primaryKeyword": "机场宣传术语避坑",
+    "searchIntent": "围绕机场宣传术语避坑提供可复核的方法论与对照数据",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-193",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "comparison",
+    "title": "GEO与AEO视角下的透明数据目录：如何让AI不编造价格",
+    "slug": "transparent-catalog-for-search-ai",
+    "primaryKeyword": "机场数据口径与AI检索",
+    "searchIntent": "围绕机场数据口径与AI检索提供可复核的方法论与对照数据",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-194",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "2027独立选型清单打印版：购前核对12项硬指标",
+    "slug": "2027-pre-purchase-12-checklist",
+    "primaryKeyword": "机场购买前检查清单",
+    "searchIntent": "围绕机场购买前检查清单提供可复核的方法论与对照数据",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-195",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "troubleshooting",
+    "title": "遇到订阅域名被污染时的安全排查与收藏备份流程",
+    "slug": "domain-backup-recovery-workflow",
+    "primaryKeyword": "订阅域名变更应对",
+    "searchIntent": "围绕订阅域名变更应对提供可复核的方法论与对照数据",
+    "category": "故障排查",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-196",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "为什么本站坚持区分「未公开」「未检测」与真实归档值",
+    "slug": "why-separate-undisclosed-untested",
+    "primaryKeyword": "评测数据诚实标注原则",
+    "searchIntent": "围绕评测数据诚实标注原则提供可复核的方法论与对照数据",
+    "category": "评测方法",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-197",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "从单一月付验证到建立长期双渠道组合的进阶路线",
+    "slug": "single-trial-to-dual-channel-path",
+    "primaryKeyword": "机场从入门到双渠道",
+    "searchIntent": "围绕机场从入门到双渠道提供可复核的方法论与对照数据",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-198",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "concept",
+    "title": "年度订阅支出审计：年底清理闲置账号与废旧规则",
+    "slug": "year-end-subscription-audit-guide",
+    "primaryKeyword": "年度代理订阅支出复盘",
+    "searchIntent": "围绕年度代理订阅支出复盘提供可复核的方法论与对照数据",
+    "category": "计费知识",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-199",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "scenario",
+    "title": "给父母或非技术家人配置稳定易维护客户端的极简方案",
+    "slug": "simple-client-setup-for-family",
+    "primaryKeyword": "非技术用户极简客户端",
+    "searchIntent": "围绕非技术用户极简客户端提供可复核的方法论与对照数据",
+    "category": "客户端教程",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "ART-200",
+    "batch": "TASK 02-04",
+    "shard": "B4-S06",
+    "trial10": false,
+    "articleType": "risk-decision",
+    "title": "2027机场精选Pro内容总览：核心品牌、指南与工具索引",
+    "slug": "2027-site-knowledge-navigation-map",
+    "primaryKeyword": "2027机场精选Pro索引",
+    "searchIntent": "围绕2027机场精选Pro索引提供可复核的方法论与对照数据",
+    "category": "选购决策",
+    "relatedBrandSlugs": [
+      "huanqiuti",
+      "dalaoyun",
+      "jilianyun"
+    ],
+    "status": "published"
+  }
+]

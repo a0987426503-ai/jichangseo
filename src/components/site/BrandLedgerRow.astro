@@ -1,0 +1,203 @@
+---
+import type { BrandRecord } from '@/types';
+import DataTag from '@/components/ui/DataTag.astro';
+
+interface Props {
+  brand: BrandRecord;
+  showAffiliateLink?: boolean;
+  showLineType?: boolean;
+}
+
+const { brand, showAffiliateLink = false, showLineType = true } = Astro.props;
+const rankLabel = String(brand.rank).padStart(2, '0');
+const isRankOne = brand.rank === 1;
+
+const minPriceLabel =
+  brand.startingMonthlyCny !== null
+    ? `¥${brand.startingMonthlyCny}/月`
+    : brand.startingAnnualCny !== null
+      ? `¥${brand.startingAnnualCny}/年`
+      : brand.startingOnetimeCny !== null
+        ? `¥${brand.startingOnetimeCny} 买断`
+        : '未公开';
+
+const cycleTokens: string[] = [];
+if (brand.startingMonthlyCny !== null) cycleTokens.push('monthly');
+if (brand.startingAnnualCny !== null) cycleTokens.push('annual');
+if (brand.startingOnetimeCny !== null) cycleTokens.push('onetime');
+---
+
+<tr
+  class={`jcpro-ledger-row${isRankOne ? ' is-rank-one' : ''}`}
+  data-brand-row
+  data-rank={String(brand.rank)}
+  data-min-monthly={brand.startingMonthlyCny !== null ? String(brand.startingMonthlyCny) : '999999'}
+  data-cycles={cycleTokens.join(',')}
+  data-protocols={brand.protocols.join(',')}
+>
+  <td class="jcpro-ledger-row__rank">
+    <span class={`jcpro-rank-num${isRankOne ? ' is-first' : ''}`}>{rankLabel}</span>
+  </td>
+  <td class="jcpro-ledger-row__brand">
+    <a class="jcpro-ledger-row__name" href={`/brands/${brand.slug}/`}>{brand.name}</a>
+    <span class="jcpro-ledger-row__positioning">{brand.positioning}</span>
+  </td>
+  {showLineType && (
+    <td class="jcpro-ledger-row__line">
+      <span class="jcpro-ledger-row__line-text">{brand.lineType}</span>
+      <span class="jcpro-ledger-row__protocols">
+        {brand.protocols.slice(0, 3).map((proto) => (
+          <DataTag label={proto} tone="neutral" />
+        ))}
+      </span>
+    </td>
+  )}
+  <td class="jcpro-ledger-row__price">
+    <span class="jcpro-mono-val">{minPriceLabel}</span>
+    {brand.couponCode && (
+      <span class="jcpro-ledger-row__coupon">优惠码 {brand.couponCode}</span>
+    )}
+  </td>
+  <td class="jcpro-ledger-row__plans">
+    <span class="jcpro-mono-val">{brand.planCount} 档</span>
+  </td>
+  <td class="jcpro-ledger-row__actions">
+    <a class="jcpro-row-link" href={`/brands/${brand.slug}/`}>档案</a>
+    {showAffiliateLink && (
+      <a
+        class="jcpro-row-ext"
+        href={brand.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+      >
+        访问
+      </a>
+    )}
+  </td>
+</tr>
+
+<style>
+  .jcpro-ledger-row td {
+    padding: 0.78rem 0.65rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    vertical-align: middle;
+    background: var(--jcpro-surface, #fafbfc);
+    font-size: 0.875rem;
+  }
+
+  .jcpro-ledger-row:hover td {
+    background: #f1f4f5;
+  }
+
+  .jcpro-ledger-row__rank {
+    width: 3.2rem;
+    white-space: nowrap;
+  }
+
+  .jcpro-rank-num {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--jcpro-ink-muted, #4a5560);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-rank-num.is-first {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-ledger-row__brand {
+    min-width: 11rem;
+  }
+
+  .jcpro-ledger-row__name {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+  }
+
+  .jcpro-ledger-row__name:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-ledger-row__positioning {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-ledger-row__line-text {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--jcpro-ink, #161b20);
+    margin-bottom: 0.25rem;
+  }
+
+  .jcpro-ledger-row__protocols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .jcpro-ledger-row__price,
+  .jcpro-ledger-row__plans {
+    white-space: nowrap;
+  }
+
+  .jcpro-mono-val {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-ledger-row__coupon {
+    display: block;
+    margin-top: 0.18rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-ledger-row__actions {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .jcpro-row-link,
+  .jcpro-row-ext {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 0.55rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-row-link:hover {
+    border-color: var(--jcpro-ink, #161b20);
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-row-ext {
+    margin-left: 0.35rem;
+    border-color: var(--jcpro-teal, #1e5c6b);
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-row-ext:hover {
+    background: var(--jcpro-teal, #1e5c6b);
+    color: #ffffff;
+  }
+</style>

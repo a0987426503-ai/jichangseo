@@ -1,0 +1,191 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import DataTag from '@/components/ui/DataTag.astro';
+import { getAllBrands, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const brands = getAllBrands();
+---
+
+<BaseLayout
+  title={`品牌档案目录（${brands.length} 家）— ${site.name}`}
+  description={`集中索引 ${brands.length} 家已归档机场品牌，查看定位、协议、套餐档数与独立详情档案入口。`}
+  canonicalPath="/brands/"
+  activeNav="brands"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '品牌档案' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">机场品牌档案目录（{brands.length} 家）</h1>
+    <p class="jcpro-page-lead">
+      每家品牌均设有独立档案页，记录排序口径、公开线路与协议信息、参考套餐、常见问答及商业披露说明。
+    </p>
+  </header>
+
+  <DisclosureNote variant="ranking" />
+
+  <div class="jcpro-brand-grid">
+    {brands.map((b) => {
+      const minPrice =
+        b.startingMonthlyCny !== null
+          ? `¥${b.startingMonthlyCny}/月起`
+          : b.startingAnnualCny !== null
+            ? `¥${b.startingAnnualCny}/年起`
+            : b.startingOnetimeCny !== null
+              ? `¥${b.startingOnetimeCny} 买断起`
+              : '未公开';
+      return (
+        <article class="jcpro-brand-card">
+          <div class="jcpro-brand-card__top">
+            <span class={`jcpro-brand-card__rank${b.rank === 1 ? ' is-first' : ''}`}>
+              {String(b.rank).padStart(2, '0')}
+            </span>
+            <span class="jcpro-brand-card__price">{minPrice}</span>
+          </div>
+          <h2 class="jcpro-brand-card__title">
+            <a href={`/brands/${b.slug}/`}>{b.name}</a>
+          </h2>
+          <p class="jcpro-brand-card__pos">{b.positioning}</p>
+          <p class="jcpro-brand-card__line">{b.lineType}</p>
+          <div class="jcpro-brand-card__tags">
+            {b.protocols.slice(0, 3).map((proto) => (
+              <DataTag label={proto} tone="neutral" />
+            ))}
+          </div>
+          <div class="jcpro-brand-card__foot">
+            <span class="jcpro-brand-card__count">归档 {b.planCount} 档</span>
+            <a class="jcpro-brand-card__more" href={`/brands/${b.slug}/`}>阅读档案 →</a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 72ch;
+  }
+
+  .jcpro-brand-grid {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .jcpro-brand-card {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .jcpro-brand-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-brand-card__rank {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-brand-card__rank.is-first {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-brand-card__price {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-brand-card__title {
+    margin: 0.1rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .jcpro-brand-card__title a {
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+  }
+
+  .jcpro-brand-card__title a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-brand-card__pos {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-brand-card__line {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-brand-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.15rem;
+  }
+
+  .jcpro-brand-card__foot {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8125rem;
+  }
+
+  .jcpro-brand-card__count {
+    font-family: var(--jcpro-font-mono, monospace);
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-brand-card__more {
+    font-weight: 700;
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+  }
+
+  .jcpro-brand-card__more:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+</style>

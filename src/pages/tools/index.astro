@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import BudgetMatcher from '@/components/tools/BudgetMatcher.astro';
+import UnitCostCalculator from '@/components/tools/UnitCostCalculator.astro';
+import ClientCompatLookup from '@/components/tools/ClientCompatLookup.astro';
+import { getDerivedSiteStats, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const stats = getDerivedSiteStats();
+---
+
+<BaseLayout
+  title={`选购决策工具箱 — ${site.name}`}
+  description={`纯前端零依赖决策工具：按预算筛选 ${stats.referencePlansCount} 档参考套餐、换算单 GB 成本、查询客户端与协议兼容性。`}
+  canonicalPath="/tools/"
+  activeNav="tools"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '工具箱' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">选购决策工具箱</h1>
+    <p class="jcpro-page-lead">
+      所有计算与筛选均在浏览器本地完成，不上传任何输入信息。
+    </p>
+    <nav class="jcpro-tool-nav" aria-label="工具直达">
+      <a href="#budget-matcher">01 预算筛选器</a>
+      <a href="#unit-cost-calc">02 单 GB 换算器</a>
+      <a href="#client-lookup">03 客户端兼容速查</a>
+      <a href="/compare/#brand-comparator">04 品牌横向对比 →</a>
+    </nav>
+  </header>
+
+  <div class="jcpro-tools-stack">
+    <BudgetMatcher />
+    <UnitCostCalculator />
+    <ClientCompatLookup />
+  </div>
+</BaseLayout>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0 0 1rem;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-tool-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .jcpro-tool-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  .jcpro-tool-nav a:hover {
+    background: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+  }
+
+  .jcpro-tools-stack {
+    display: grid;
+    gap: 1.75rem;
+  }
+</style>

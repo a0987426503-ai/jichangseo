@@ -1,0 +1,245 @@
+---
+import { getClients } from '@/lib/data/ssot';
+
+const clients = getClients();
+const platformSet = new Set<string>();
+const protocolSet = new Set<string>();
+for (const c of clients) {
+  for (const p of c.platforms) platformSet.add(p);
+  for (const pr of c.protocols) protocolSet.add(pr);
+}
+const platforms = Array.from(platformSet);
+const protocols = Array.from(protocolSet);
+
+const payload = JSON.stringify(clients).replace(/</g, '\\u003c');
+---
+
+<section class="jcpro-tool" id="client-lookup" aria-labelledby="tool-client-title">
+  <div class="jcpro-tool__head">
+    <h2 id="tool-client-title" class="jcpro-tool__title">03 客户端兼容性速查</h2>
+    <p class="jcpro-tool__desc">
+      按操作系统平台与协议筛选常见 {clients.length} 款客户端，查看内核、订阅格式与配置要点。
+    </p>
+  </div>
+
+  <div class="jcpro-tool__controls">
+    <div class="jcpro-field">
+      <label for="cl-platform">操作系统平台</label>
+      <select id="cl-platform">
+        <option value="all">全部平台</option>
+        {platforms.map((plat) => (
+          <option value={plat}>{plat}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="jcpro-field">
+      <label for="cl-protocol">需要支持的协议</label>
+      <select id="cl-protocol">
+        <option value="all">全部协议</option>
+        {protocols.map((proto) => (
+          <option value={proto}>{proto}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <p class="jcpro-tool__status" id="cl-status" aria-live="polite"></p>
+  <div class="jcpro-client-grid" id="cl-list"></div>
+
+  <script is:inline type="application/json" id="cl-data" set:html={payload} />
+</section>
+
+<script is:inline>
+  (() => {
+    const dataEl = document.getElementById('cl-data');
+    const platEl = document.getElementById('cl-platform');
+    const protoEl = document.getElementById('cl-protocol');
+    const listEl = document.getElementById('cl-list');
+    const statusEl = document.getElementById('cl-status');
+    if (!dataEl || !platEl || !protoEl || !listEl || !statusEl) return;
+
+    let clients = [];
+    try {
+      clients = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      statusEl.textContent = '客户端数据加载失败。';
+      return;
+    }
+
+    function render() {
+      const plat = platEl.value;
+      const proto = protoEl.value;
+
+      const filtered = clients.filter((c) => {
+        if (plat !== 'all' && !c.platforms.includes(plat)) return false;
+        if (proto !== 'all' && !c.protocols.includes(proto)) return false;
+        return true;
+      });
+
+      listEl.replaceChildren();
+      statusEl.textContent = `匹配 ${filtered.length} 款客户端。`;
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.textContent = '当前平台与协议组合下暂无匹配客户端，请放宽筛选条件。';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      for (const c of filtered) {
+        const card = document.createElement('article');
+        card.className = 'jcpro-client-card';
+
+        const h3 = document.createElement('h3');
+        h3.className = 'jcpro-client-card__title';
+        h3.textContent = c.name;
+        card.appendChild(h3);
+
+        const meta = document.createElement('p');
+        meta.className = 'jcpro-client-card__meta';
+        meta.textContent = `平台：${c.platforms.join(' / ')} ｜ 内核：${c.core}`;
+        card.appendChild(meta);
+
+        const sum = document.createElement('p');
+        sum.className = 'jcpro-client-card__summary';
+        sum.textContent = c.summary;
+        card.appendChild(sum);
+
+        const fmt = document.createElement('p');
+        fmt.className = 'jcpro-client-card__detail';
+        fmt.textContent = `格式：${c.configFormat} ｜ 授权：${c.licenseNote}`;
+        card.appendChild(fmt);
+
+        const protos = document.createElement('p');
+        protos.className = 'jcpro-client-card__detail';
+        protos.textContent = `协议支持：${c.protocols.join(' · ')}`;
+        card.appendChild(protos);
+
+        if (Array.isArray(c.setupTips) && c.setupTips.length > 0) {
+          const ul = document.createElement('ul');
+          ul.className = 'jcpro-client-card__tips';
+          for (const tip of c.setupTips.slice(0, 3)) {
+            const li = document.createElement('li');
+            li.textContent = tip;
+            ul.appendChild(li);
+          }
+          card.appendChild(ul);
+        }
+
+        listEl.appendChild(card);
+      }
+    }
+
+    platEl.addEventListener('change', render);
+    protoEl.addEventListener('change', render);
+    render();
+  })();
+</script>
+
+<style>
+  .jcpro-tool {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.25rem;
+  }
+
+  .jcpro-tool__head {
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-tool__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .jcpro-tool__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    line-height: 1.6;
+  }
+
+  .jcpro-tool__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .jcpro-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .jcpro-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .jcpro-field select {
+    min-height: 40px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: #ffffff;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-tool__status {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-client-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .jcpro-client-grid :global(.jcpro-client-card) {
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    background: var(--jcpro-canvas, #eef1f2);
+    padding: 0.9rem;
+  }
+
+  .jcpro-client-grid :global(.jcpro-client-card__title) {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .jcpro-client-grid :global(.jcpro-client-card__meta) {
+    margin: 0 0 0.45rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-client-grid :global(.jcpro-client-card__summary) {
+    margin: 0 0 0.45rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .jcpro-client-grid :global(.jcpro-client-card__detail) {
+    margin: 0 0 0.3rem;
+    font-size: 0.8rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-client-grid :global(.jcpro-client-card__tips) {
+    margin: 0.45rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--jcpro-ink, #161b20);
+  }
+</style>

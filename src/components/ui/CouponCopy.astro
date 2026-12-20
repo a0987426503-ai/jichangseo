@@ -1,0 +1,140 @@
+---
+interface Props {
+  code: string;
+  label?: string;
+}
+
+const { code, label = '优惠码' } = Astro.props;
+---
+
+<div class="jcpro-coupon" data-jcpro-coupon>
+  <span class="jcpro-coupon-label">{label}</span>
+  <code class="jcpro-coupon-code" data-jcpro-coupon-code>{code}</code>
+  <button
+    type="button"
+    class="jcpro-coupon-btn"
+    data-jcpro-coupon-btn
+    data-coupon-code={code}
+    aria-label={`复制${label} ${code}`}
+  >
+    复制
+  </button>
+  <span
+    class="jcpro-coupon-status"
+    data-jcpro-coupon-status
+    role="status"
+    aria-live="polite"
+  ></span>
+</div>
+
+<script is:inline>
+  (function () {
+    function selectCodeNode(node) {
+      if (!node || typeof window.getSelection !== 'function') return;
+      try {
+        var selection = window.getSelection();
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      } catch (_err) {
+        // Ignore selection errors in restricted environments
+      }
+    }
+
+    function fallbackExecCopy(text) {
+      var input = document.createElement('textarea');
+      input.value = text;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.top = '-9999px';
+      input.style.left = '-9999px';
+      document.body.appendChild(input);
+      var ok = false;
+      try {
+        input.select();
+        input.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy') === true;
+      } catch (_err) {
+        ok = false;
+      } finally {
+        document.body.removeChild(input);
+      }
+      return ok;
+    }
+
+    function initCoupons() {
+      var roots = document.querySelectorAll('[data-jcpro-coupon]');
+      for (var i = 0; i < roots.length; i++) {
+        var root = roots[i];
+        if (root.dataset.jcproBound === 'true') continue;
+        root.dataset.jcproBound = 'true';
+
+        var btn = root.querySelector('[data-jcpro-coupon-btn]');
+        var codeEl = root.querySelector('[data-jcpro-coupon-code]');
+        var statusEl = root.querySelector('[data-jcpro-coupon-status]');
+        if (!btn || !statusEl) continue;
+
+        btn.addEventListener('click', (function (button, codeNode, statusNode) {
+          var timerId = null;
+          return function () {
+            var code = button.getAttribute('data-coupon-code') || '';
+            if (!code) return;
+
+            if (timerId) {
+              clearTimeout(timerId);
+              timerId = null;
+            }
+
+            function reportSuccess() {
+              button.classList.remove('is-error');
+              button.classList.add('is-copied');
+              button.textContent = '已复制';
+              statusNode.classList.remove('is-error');
+              statusNode.textContent = '已复制到剪贴板';
+              timerId = setTimeout(function () {
+                button.classList.remove('is-copied');
+                button.textContent = '复制';
+                statusNode.textContent = '';
+              }, 2400);
+            }
+
+            function reportFailure() {
+              selectCodeNode(codeNode);
+              button.classList.remove('is-copied');
+              button.classList.add('is-error');
+              button.textContent = '手动复制';
+              statusNode.classList.add('is-error');
+              statusNode.textContent = '自动复制失败，已选中优惠码，请手动复制';
+            }
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(code).then(
+                function () {
+                  reportSuccess();
+                },
+                function () {
+                  if (fallbackExecCopy(code)) {
+                    reportSuccess();
+                  } else {
+                    reportFailure();
+                  }
+                }
+              );
+            } else if (fallbackExecCopy(code)) {
+              reportSuccess();
+            } else {
+              reportFailure();
+            }
+          };
+        })(btn, codeEl, statusEl));
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCoupons);
+    } else {
+      initCoupons();
+    }
+  })();
+</script>

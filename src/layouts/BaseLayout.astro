@@ -1,0 +1,159 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@/styles/components.css';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  pagefindIgnore?: boolean;
+  activeNav?: 'rankings' | 'brands' | 'compare' | 'guides' | 'tools' | 'search' | 'none';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const site = getSiteConfig();
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  noindex = false,
+  pagefindIgnore = false,
+  activeNav = 'none',
+  jsonLd
+} = Astro.props;
+
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath =
+  rawPath === '/'
+    ? '/'
+    : rawPath.endsWith('.html')
+      ? rawPath
+      : rawPath.endsWith('/')
+        ? rawPath
+        : `${rawPath}/`;
+const canonicalUrl = new URL(normalizedPath, site.origin).toString();
+const ogImageUrl = new URL('/brand/og-default.svg', site.origin).toString();
+const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const orgSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.origin,
+  logo: new URL('/brand/logo.svg', site.origin).toString(),
+  sameAs: [site.telegramUrl]
+};
+const websiteSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.origin,
+  inLanguage: 'zh-CN',
+  description: site.description,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${site.origin}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string'
+  }
+};
+const schemas = normalizedPath === '/' ? [orgSchema, websiteSchema, ...extraSchemas] : extraSchemas;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#E6EAEB" />
+    {schemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="jcpro-body">
+    <a class="jcpro-skip-link" href="#main-content">跳至正文</a>
+    <SiteHeader activeNav={activeNav} />
+    <main
+      id="main-content"
+      class="jcpro-main"
+      {...(!pagefindIgnore ? { 'data-pagefind-body': '' } : { 'data-pagefind-ignore': 'all' })}
+    >
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style is:global>
+  .jcpro-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1000;
+    background: var(--jcpro-ink, #161b20);
+    color: var(--jcpro-surface, #fafbfc);
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .jcpro-skip-link:focus {
+    left: 0.75rem;
+    top: 0.75rem;
+  }
+
+  .jcpro-body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--jcpro-canvas, #eef1f2);
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: var(--jcpro-container, 1200px);
+    margin: 0 auto;
+    padding: 1.75rem clamp(1rem, 3vw, 2rem) 3.5rem;
+    box-sizing: border-box;
+  }
+
+  .jcpro-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

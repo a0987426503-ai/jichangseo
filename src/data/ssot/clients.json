@@ -1,0 +1,122 @@
+[
+  {
+    "id": "clash-verge-rev",
+    "name": "Clash Verge Rev",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "core": "Mihomo (Clash.Meta)",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "YAML (Clash Meta / Mihomo 订阅)",
+    "licenseNote": "开源桌面客户端，社区维护",
+    "summary": "桌面端主流 GUI 客户端，内置 Mihomo 内核，支持脚本覆写、TUN 虚拟网卡与细粒度策略组管理。",
+    "setupTips": [
+      "导入订阅前确认服务端提供 Mihomo 兼容 YAML，避免旧版 Clash 内核字段报错。",
+      "启用 TUN 模式时先确认系统无冲突 VPN 或残留虚拟网卡，防止 DNS 抢占。",
+      "为避免覆盖自定义规则，将个人直连域名写入全局扩展脚本而非直接改写订阅原文。"
+    ]
+  },
+  {
+    "id": "mihomo",
+    "name": "Mihomo",
+    "platforms": ["Windows", "macOS", "Linux", "OpenWrt", "Android"],
+    "core": "Mihomo (原 Clash.Meta)",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "YAML",
+    "licenseNote": "开源代理内核，多端 GUI 与路由器共用",
+    "summary": "当前多协议订阅生态的事实标准内核，原生兼容 VLESS Reality、Hysteria 2 与 Rule Provider。",
+    "setupTips": [
+      "在路由器或命令行部署时，优先将 GeoSite/GeoIP 更新频率设为每周一次，减少内存抖动。",
+      "多订阅合并可使用 proxy-providers 自动拉取并设定独立健康检查间隔。",
+      "排查分流异常时，打开外部控制面板的连接视图即可查看命中的精确规则与出口策略。"
+    ]
+  },
+  {
+    "id": "shadowrocket",
+    "name": "Shadowrocket",
+    "platforms": ["iOS", "iPadOS", "macOS (Apple Silicon)"],
+    "core": "闭源自研内核",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "通用订阅链接 / Base64 / 模块规则",
+    "licenseNote": "App Store 付费工具（需非国区 Apple ID）",
+    "summary": "苹果移动端普及率最高的轻量级客户端，订阅兼容性广，支持按需连接与独立规则模块。",
+    "setupTips": [
+      "更新订阅失败时可切换配置中的代理更新开关，并核对系统时间误差不超过一分钟。",
+      "若品牌同时下发 VLESS 与 Trojan 节点，建议先确认应用已更新至支持对应传输参数的版本。",
+      "移动网络与 Wi-Fi 频繁切换时，开启按需连接可减少休眠唤醒时的断流现象。"
+    ]
+  },
+  {
+    "id": "stash",
+    "name": "Stash",
+    "platforms": ["iOS", "iPadOS", "macOS", "tvOS"],
+    "core": "Clash/Mihomo 规则兼容自研内核",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "YAML (Stash / Clash Meta 兼容)",
+    "licenseNote": "App Store 付费工具（需非国区 Apple ID）",
+    "summary": "面向苹果生态的 YAML 规则型客户端，界面强调策略组可视化与覆写文件复用，适合桌面移动同构配置。",
+    "setupTips": [
+      "复用桌面端 Mihomo 配置时，使用覆写（Override）统一管理图标与自定义分流，便于跨设备同步。",
+      "在 iCloud 同步前排除含敏感 token 的本地缓存，避免多端冲突覆盖最新订阅。",
+      "遇到 QUIC/Hysteria 2 端口受限时，可在配置覆写中单独切换 TCP 备用策略组。"
+    ]
+  },
+  {
+    "id": "v2rayn",
+    "name": "v2rayN",
+    "platforms": ["Windows", "Linux", "macOS (实验性)"],
+    "core": "Xray / sing-box（可切换）",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "通用 Base64 / VLESS URI / sing-box JSON",
+    "licenseNote": "开源桌面客户端，Windows 生态成熟",
+    "summary": "Windows 平台老牌多内核调度器，原生紧跟 Xray-core 与 sing-box 协议更新，资源占用克制。",
+    "setupTips": [
+      "新协议节点无法握手时，先单独检查 Xray 或 sing-box 核心版本是否为较新发行版。",
+      "使用系统代理模式即可覆盖大多数浏览器，仅在需要接管终端或游戏流量时启用 TUN。",
+      "切换不同品牌订阅建议建立独立订阅分组，方便批量测活与清理失效条目。"
+    ]
+  },
+  {
+    "id": "v2rayng",
+    "name": "v2rayNG",
+    "platforms": ["Android", "Android TV"],
+    "core": "Xray-core",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "通用 Base64 / 节点 URI",
+    "licenseNote": "开源 Android 客户端",
+    "summary": "Android 端轻量级主力工具，安装体积小、兼容老旧机型，与 Xray 系列新参数同步迅速。",
+    "setupTips": [
+      "在国产 Android 系统中需把 v2rayNG 加入电池优化白名单并锁定后台，避免锁屏杀进程。",
+      "开启分应用代理可仅让特定海外应用走节点，降低本地银行与高频办公 App 误伤。",
+      "订阅更新前确认开启了合适的路由规则集，避免国内域名全部回源海外出口。"
+    ]
+  },
+  {
+    "id": "sing-box",
+    "name": "sing-box",
+    "platforms": ["Windows", "macOS", "Linux", "Android", "iOS", "tvOS"],
+    "core": "sing-box 统一内核",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "JSON (sing-box Schema)",
+    "licenseNote": "开源通用代理平台",
+    "summary": "面向多平台的现代统一代理内核，结构严谨、内存效率突出，适合进阶用户精细化编排 DNS 与路由。",
+    "setupTips": [
+      "不同大版本间 JSON 配置字段偶有弃用，升级内核前务必在官方文档核对迁移提示。",
+      "尽量使用服务端提供的原生 sing-box 订阅链接，手工转换 YAML 容易丢失 Sniff 或 DNS 细节。",
+      "启用 fakeip 或严格 DNS 分流时，务必在本地局域网段配置直连规则以防内网设备失联。"
+    ]
+  },
+  {
+    "id": "hiddify",
+    "name": "Hiddify",
+    "platforms": ["Windows", "macOS", "Linux", "Android", "iOS"],
+    "core": "sing-box",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria 2"],
+    "configFormat": "通用订阅链接 / sing-box JSON / Clash 订阅",
+    "licenseNote": "开源跨平台 GUI 客户端",
+    "summary": "基于 sing-box 的零门槛跨平台图形客户端，界面简洁，适合希望在手机和电脑间保持一致操作体验的新手。",
+    "setupTips": [
+      "首次导入多协议订阅后，先将区域规则设为中国区预设，可自动完成基础国内外分流。",
+      "若遇到某些旧版 YAML 无法解析，优先向服务商面板切换通用链接或 sing-box 格式。",
+      "在公司或校园网络下可将连接模式由 TUN 改为系统代理，减少防火墙与权限弹窗干扰。"
+    ]
+  }
+]

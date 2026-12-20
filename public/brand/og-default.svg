@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="2027机场精选 Pro — 机场档案 · 套餐对比 · 选购指南">
+  <!-- Background Canvas -->
+  <rect width="1200" height="630" fill="#EEF1F2"/>
+
+  <!-- Subtle Technical Grid Lines -->
+  <g stroke="#DCE3E6" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="630"/>
+    <line x1="1120" y1="0" x2="1120" y2="630"/>
+    <line x1="0" y1="70" x2="1200" y2="70"/>
+    <line x1="0" y1="560" x2="1200" y2="560"/>
+    <line x1="840" y1="70" x2="840" y2="560"/>
+  </g>
+
+  <!-- Main Editorial Plate -->
+  <rect x="80" y="70" width="1040" height="490" fill="#FAFBFC" stroke="#161B20" stroke-width="3"/>
+
+  <!-- Top Index Bar -->
+  <rect x="80" y="70" width="1040" height="58" fill="#E6EAEB" stroke="#161B20" stroke-width="2"/>
+  <rect x="80" y="128" width="1040" height="4" fill="#161B20"/>
+
+  <!-- Corner Registration Marks -->
+  <path d="M52 58H68V42M1148 58H1132V42M52 572H68V588M1148 572H1132V588" stroke="#161B20" stroke-width="2"/>
+
+  <!-- Datum Dot & Code in Top Bar -->
+  <circle cx="118" cy="99" r="7" fill="#B83A2D"/>
+  <text x="140" y="106" fill="#161B20" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="1.5">INDEX MANUAL · EDITION 2027</text>
+  <text x="1084" y="106" text-anchor="end" fill="#4A5560" font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace" font-size="17" font-weight="600">2027jichangseo.pro</text>
+
+  <!-- Left Architectural Mark Block -->
+  <g transform="translate(128, 198)">
+    <rect x="0" y="0" width="76" height="76" rx="3" fill="#EEF1F2" stroke="#161B20" stroke-width="3"/>
+    <path d="M12 12H28V16H16V28H12V12Z" fill="#161B20"/>
+    <path d="M64 64H48V60H60V48H64V64Z" fill="#161B20"/>
+    <rect x="25" y="25" width="26" height="26" stroke="#1E5C6B" stroke-width="4"/>
+    <circle cx="58" cy="18" r="6" fill="#B83A2D"/>
+  </g>
+
+  <!-- Primary Title -->
+  <text x="128" y="360" fill="#161B20" font-family="HarmonyOS Sans SC, MiSans, PingFang SC, Microsoft YaHei UI, sans-serif" font-size="68" font-weight="800" letter-spacing="-1">2027机场精选 Pro</text>
+
+  <!-- Subtitle Rule & Copy -->
+  <line x1="128" y1="398" x2="760" y2="398" stroke="#B83A2D" stroke-width="4"/>
+  <text x="128" y="452" fill="#1E5C6B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" letter-spacing="1.5">机场档案 · 套餐对比 · 选购指南</text>
+  <text x="128" y="504" fill="#4A5560" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="20">统一口径排名账本 · 公开参数对比 · 客观选型决策参考</text>
+
+  <!-- Right Spec Index Column -->
+  <line x1="840" y1="132" x2="840" y2="560" stroke="#161B20" stroke-width="2"/>
+  <rect x="842" y="132" width="276" height="426" fill="#E3E8EA"/>
+
+  <g font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace">
+    <text x="876" y="196" fill="#B83A2D" font-size="18" font-weight="700">01</text>
+    <text x="916" y="196" fill="#161B20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">统一排行榜</text>
+    <line x1="876" y1="224" x2="1084" y2="224" stroke="#C9D1D6" stroke-width="2"/>
+
+    <text x="876" y="274" fill="#B83A2D" font-size="18" font-weight="700">02</text>
+    <text x="916" y="274" fill="#161B20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">品牌公开档案</text>
+    <line x1="876" y1="302" x2="1084" y2="302" stroke="#C9D1D6" stroke-width="2"/>
+
+    <text x="876" y="352" fill="#B83A2D" font-size="18" font-weight="700">03</text>
+    <text x="916" y="352" fill="#161B20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">周期套餐对比</text>
+    <line x1="876" y1="380" x2="1084" y2="380" stroke="#C9D1D6" stroke-width="2"/>
+
+    <text x="876" y="430" fill="#B83A2D" font-size="18" font-weight="700">04</text>
+    <text x="916" y="430" fill="#161B20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">选型计算工具</text>
+    <line x1="876" y1="458" x2="1084" y2="458" stroke="#C9D1D6" stroke-width="2"/>
+
+    <text x="876" y="514" fill="#4A5560" font-size="14" font-weight="600">REF: JCPRO-OG-2027</text>
+  </g>
+</svg>

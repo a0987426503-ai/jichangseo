@@ -1,0 +1,625 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import FaqAccordion from '@/components/site/FaqAccordion.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import DataTag from '@/components/ui/DataTag.astro';
+import CouponCopy from '@/components/ui/CouponCopy.astro';
+import {
+  getAllBrands,
+  getBrandFaqs,
+  getHuanqiutiSsot,
+  getPlansByBrandSlug,
+  getSiteConfig
+} from '@/lib/data/ssot';
+import type { BrandRecord } from '@/types';
+
+export function getStaticPaths() {
+  const brands = getAllBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const site = getSiteConfig();
+const allBrands = getAllBrands();
+const plans =
+  brand.slug === 'huanqiuti'
+    ? getHuanqiutiSsot().plans.filter((p) => p.status === 'active_reference')
+    : getPlansByBrandSlug(brand.slug).filter((p) => p.status === 'active_reference');
+const brandFaqs = getBrandFaqs(brand.slug);
+
+const ruleLabelMap: Record<BrandRecord['rankingRule'], string> = {
+  fixed_rank_1: '固定排序第 1',
+  fixed_rank_2: '固定排序第 2',
+  fixed_rank_3: '固定排序第 3',
+  persisted_random_4_to_6: '锁定区间第 4–6',
+  fixed_rank_7: '固定排序第 7',
+  fixed_rank_8: '固定排序第 8',
+  fixed_rank_9: '固定排序第 9',
+  persisted_random_10_to_20: '锁定区间第 10–20'
+};
+
+const cycleLabelMap = {
+  monthly: '月付',
+  annual: '年付',
+  onetime: '不限时 / 一次性',
+  custom: '其他周期'
+} as const;
+
+const idx = allBrands.findIndex((b) => b.slug === brand.slug);
+const prevBrand = idx > 0 ? allBrands[idx - 1] : undefined;
+const nextBrand = idx >= 0 && idx < allBrands.length - 1 ? allBrands[idx + 1] : undefined;
+
+const priceSummary =
+  brand.startingMonthlyCny !== null
+    ? `月付参考起步 ¥${brand.startingMonthlyCny}`
+    : brand.startingAnnualCny !== null
+      ? `年付参考起步 ¥${brand.startingAnnualCny}`
+      : brand.startingOnetimeCny !== null
+        ? `不限时参考起步 ¥${brand.startingOnetimeCny}`
+        : '价格未公开';
+
+const monthlyPlans = plans.filter((p) => p.cycle === 'monthly');
+const annualPlans = plans.filter((p) => p.cycle === 'annual');
+const onetimePlans = plans.filter((p) => p.cycle === 'onetime');
+const customPlans = plans.filter((p) => p.cycle === 'custom');
+const unitRates = plans
+  .map((p) => {
+    const totalGb = p.cycle === 'annual' ? p.quotaGb * 12 : p.quotaGb;
+    return { name: p.name, cycle: p.cycle, price: p.priceCny, rate: p.priceCny / totalGb, totalGb };
+  })
+  .sort((a, b) => a.rate - b.rate);
+const lowestUnit = unitRates[0];
+const highestUnit = unitRates[unitRates.length - 1];
+const cycleBreakdown = [
+  monthlyPlans.length ? `月付 ${monthlyPlans.length} 档` : null,
+  annualPlans.length ? `按月重置年付 ${annualPlans.length} 档` : null,
+  onetimePlans.length ? `买断包 ${onetimePlans.length} 档` : null,
+  customPlans.length ? `全年总量型 ${customPlans.length} 档` : null
+]
+  .filter(Boolean)
+  .join('、');
+const unitInsight = lowestUnit && highestUnit
+  ? `${brand.name}当前收录 ${plans.length} 档（${cycleBreakdown}）。若按标称容量折算账面成本，最低区间出现在「${lowestUnit.name}」（约 ¥${lowestUnit.rate.toFixed(3)}/GB），最高档位「${highestUnit.name}」约 ¥${highestUnit.rate.toFixed(3)}/GB；真实开销仍取决于个人月均利用率与节点计费倍率。`
+  : '';
+
+const minMonthlyPlan = [...monthlyPlans].sort((a, b) => a.priceCny - b.priceCny)[0];
+const maxMonthlyPlan = [...monthlyPlans].sort((a, b) => b.quotaGb - a.quotaGb)[0];
+const firstAnnualPlan = [...annualPlans].sort((a, b) => a.priceCny - b.priceCny)[0];
+const firstOnetimePlan = [...onetimePlans].sort((a, b) => a.priceCny - b.priceCny)[0];
+const decisionSentences: string[] = [];
+if (minMonthlyPlan && maxMonthlyPlan && minMonthlyPlan.id !== maxMonthlyPlan.id) {
+  const diffCash = (maxMonthlyPlan.priceCny - minMonthlyPlan.priceCny).toFixed(2).replace(/\.00$/, '');
+  const diffGb = maxMonthlyPlan.quotaGb - minMonthlyPlan.quotaGb;
+  decisionSentences.push(
+    `如果只看月付跨度，从「${minMonthlyPlan.name}」（¥${minMonthlyPlan.priceCny}）升到「${maxMonthlyPlan.name}」（¥${maxMonthlyPlan.priceCny}），月支出多出 ¥${diffCash}，对应新增 ${diffGb}GB 配额，增量每 GB 仅约 ¥${((maxMonthlyPlan.priceCny - minMonthlyPlan.priceCny) / diffGb).toFixed(3)}。`
+  );
+}
+if (minMonthlyPlan && firstAnnualPlan) {
+  const monthsToBreakEven = (firstAnnualPlan.priceCny / minMonthlyPlan.priceCny).toFixed(1);
+  decisionSentences.push(
+    `若连续订阅，按「${minMonthlyPlan.name}」单价折算，大约 ${monthsToBreakEven} 个月的现金支出便等同于「${firstAnnualPlan.name}」（¥${firstAnnualPlan.priceCny}）一整年预付款；但须先核清每月配额能否覆盖日常峰值。`
+  );
+}
+if (minMonthlyPlan && firstOnetimePlan) {
+  decisionSentences.push(
+    `以备线角度看，「${firstOnetimePlan.name}」（¥${firstOnetimePlan.priceCny} / ${firstOnetimePlan.quotaGb}GB）一次买断跨月留存，适合作为停用主力后的临时救急池；若每月都能用满常规月付，就不必为留存特性额外支付溢价。`
+  );
+}
+if (!minMonthlyPlan && firstAnnualPlan) {
+  decisionSentences.push(
+    `当前底稿里${brand.name}未见按月结算选项，最低试错门槛即年付「${firstAnnualPlan.name}」（¥${firstAnnualPlan.priceCny}），决策前宜先衡量全年预付风险，再决定是否配一条低额月付副线。`
+  );
+}
+if (customPlans.length > 0) {
+  decisionSentences.push(
+    `特别提醒：该档案包含「${customPlans[0]!.name}」（全年共 ${customPlans[0]!.quotaGb}GB 总池，不按月重置），千万别把全年总额误读成单月可用容量。`
+  );
+}
+decisionSentences.push(
+  `从客户端生态匹配看，${brand.name}档案记录的传输层为 ${brand.protocols.join(' 与 ')}，建议桌面与移动终端优先选用内置较新核心的现役软件，并避开已停止更新的老版代理内核。`
+);
+const decisionParagraph = decisionSentences.join(' ');
+---
+
+<BaseLayout
+  title={`${brand.name} 品牌档案与套餐参考（#${String(brand.rank).padStart(2, '0')}）— ${site.name}`}
+  description={`${brand.name}：${brand.positioning}。查看排序规则、线路协议、${plans.length} 档参考套餐、优惠信息、常见问答与商业推广披露。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  activeNav="brands"
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: '品牌档案', href: '/brands/' },
+      { label: brand.name }
+    ]}
+  />
+
+  <section class="jcpro-brand-hero">
+    <div class="jcpro-brand-hero__main">
+      <div class="jcpro-brand-hero__eyebrow">
+        <span class={`jcpro-rank-badge${brand.rank === 1 ? ' is-first' : ''}`}>
+          #{String(brand.rank).padStart(2, '0')}
+        </span>
+        <DataTag label={ruleLabelMap[brand.rankingRule]} tone="teal" />
+        <DataTag label={`快照 ${brand.dataSnapshotDate}`} tone="neutral" />
+      </div>
+
+      <h1 class="jcpro-brand-hero__title">{brand.name} 品牌档案</h1>
+      <p class="jcpro-brand-hero__pos">{brand.positioning}</p>
+      <p class="jcpro-brand-hero__summary">{brand.summary}</p>
+    </div>
+
+    <aside class="jcpro-brand-hero__box" aria-label="关键信息与直达入口">
+      <dl class="jcpro-kv">
+        <div>
+          <dt>参考起步</dt>
+          <dd class="jcpro-mono">{priceSummary}</dd>
+        </div>
+        <div>
+          <dt>归档套餐</dt>
+          <dd class="jcpro-mono">{plans.length} 档</dd>
+        </div>
+        <div>
+          <dt>线路架构</dt>
+          <dd>{brand.lineType}</dd>
+        </div>
+        <div>
+          <dt>邀请码</dt>
+          <dd class="jcpro-mono">{brand.inviteCode || '未公开'}</dd>
+        </div>
+      </dl>
+
+      {brand.couponCode && (
+        <div class="jcpro-coupon-box">
+          <CouponCopy code={brand.couponCode} label="优惠码" />
+          {brand.couponNote && <p class="jcpro-coupon-note">{brand.couponNote}</p>}
+        </div>
+      )}
+
+      <div class="jcpro-brand-cta">
+        <a
+          class="jcpro-cta-primary"
+          href={brand.affiliateUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+        >
+          前往 {brand.name}（推广链接）
+        </a>
+        {brand.officialUrl && (
+          <a
+            class="jcpro-cta-secondary"
+            href={brand.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            官网入口
+          </a>
+        )}
+      </div>
+
+      <p class="jcpro-cta-note">含推广链接，通过链接注册可能为本站带来佣金。</p>
+    </aside>
+  </section>
+
+  <DisclosureNote variant="bar" text={brand.publicDisclosure} />
+
+  <section class="jcpro-sec" aria-labelledby="sec-plans">
+    <SectionHeader
+      index="01"
+      title={`${brand.name} 档位与资费明细（${plans.length} 档）`}
+      subtitle="下列数值摘自站内快照，实际成交请核对商家结算单。"
+      level="h2"
+    />
+    {unitInsight && <p class="jcpro-brand-insight">{unitInsight}</p>}
+    {decisionParagraph && <p class="jcpro-brand-decision">{decisionParagraph}</p>}
+    <div class="jcpro-table-wrap">
+      <table class="jcpro-data-table">
+        <thead>
+          <tr>
+            <th>档位</th>
+            <th>类型</th>
+            <th>标价</th>
+            <th>配额</th>
+            <th>清零方式</th>
+            <th>口径备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          {plans.map((plan) => (
+            <tr>
+              <td>
+                <strong>{plan.name}</strong>
+                {plan.highlight && <span class="jcpro-plan-note">{plan.highlight}</span>}
+              </td>
+              <td>{cycleLabelMap[plan.cycle]}</td>
+              <td class="jcpro-mono">¥{plan.priceCny}</td>
+              <td class="jcpro-mono">{plan.quotaGb} GB</td>
+              <td>{plan.resetRule}</td>
+              <td>{plan.sourceNote.replace('2026-12 归档参考口径，结账页实显为准', '快照参考，实付为准')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="jcpro-sec" aria-labelledby="sec-profile">
+    <SectionHeader
+      index="02"
+      title="定位分析、线路与适用人群"
+      level="h2"
+    />
+    <div class="jcpro-info-grid">
+      <div class="jcpro-info-card">
+        <h3>主要特点</h3>
+        <ul>
+          {brand.strengths.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="jcpro-info-card">
+        <h3>选购前注意</h3>
+        <ul>
+          {brand.considerations.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="jcpro-info-card">
+        <h3>适合场景</h3>
+        <ul>
+          {brand.bestFor.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="jcpro-info-card">
+        <h3>协议与客户端说明</h3>
+        <p class="jcpro-info-text">{brand.protocolSummary}</p>
+        <div class="jcpro-tag-row">
+          {brand.protocols.map((p) => (
+            <DataTag label={p} tone="neutral" />
+          ))}
+        </div>
+        <p class="jcpro-info-sub">参考支持客户端：{brand.supportedClients.join(' / ')}</p>
+      </div>
+    </div>
+  </section>
+
+  {brandFaqs.length > 0 && (
+    <section class="jcpro-sec" aria-labelledby="sec-brand-faq">
+      <SectionHeader
+        index="03"
+        title={`${brand.name} 常见问答（${brandFaqs.length} 条）`}
+        subtitle="针对本品牌套餐周期、适用场景与使用注意点的独立说明。"
+        level="h2"
+      />
+      <FaqAccordion items={brandFaqs} emitJsonLd={true} />
+    </section>
+  )}
+
+  <section class="jcpro-sec jcpro-nav-strip" aria-label="延伸阅读与相邻品牌">
+    <div class="jcpro-adj-links">
+      {prevBrand ? (
+        <a href={`/brands/${prevBrand.slug}/`}>← 上一家：#{String(prevBrand.rank).padStart(2, '0')} {prevBrand.name}</a>
+      ) : (
+        <a href="/rankings/">← 返回排行榜</a>
+      )}
+      <a href="/compare/">打开横评工具</a>
+      {nextBrand ? (
+        <a href={`/brands/${nextBrand.slug}/`}>下个档案：#{String(nextBrand.rank).padStart(2, '0')} {nextBrand.name} →</a>
+      ) : (
+        <a href="/brands/">浏览全部品牌档案 →</a>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jcpro-brand-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .jcpro-brand-hero {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .jcpro-brand-hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .jcpro-rank-badge {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 0.12rem 0.45rem;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface-muted, #e3e8ea);
+  }
+
+  .jcpro-rank-badge.is-first {
+    color: #ffffff;
+    background: var(--jcpro-accent, #b83a2d);
+    border-color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-brand-hero__title {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .jcpro-brand-hero__pos {
+    margin: 0 0 0.7rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-brand-hero__summary {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-brand-hero__box {
+    border-top: 2px solid var(--jcpro-ink, #161b20);
+    padding-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 860px) {
+    .jcpro-brand-hero__box {
+      border-top: none;
+      border-left: 1px solid var(--jcpro-rule, #c9d1d6);
+      padding-top: 0;
+      padding-left: 1.5rem;
+    }
+  }
+
+  .jcpro-kv {
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .jcpro-kv > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    font-size: 0.875rem;
+  }
+
+  .jcpro-kv dt {
+    color: var(--jcpro-ink-muted, #4a5560);
+    white-space: nowrap;
+  }
+
+  .jcpro-kv dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .jcpro-mono {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-coupon-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-brand-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .jcpro-cta-primary,
+  .jcpro-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 1rem;
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-cta-primary {
+    background: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+    flex: 1 1 auto;
+  }
+
+  .jcpro-cta-primary:hover {
+    background: var(--jcpro-accent, #b83a2d);
+    border-color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-cta-secondary {
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-cta-secondary:hover {
+    background: var(--jcpro-surface-muted, #e3e8ea);
+  }
+
+  .jcpro-cta-note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-sec {
+    margin-top: 2.25rem;
+  }
+
+  .jcpro-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.86rem;
+  }
+
+  .jcpro-data-table th {
+    text-align: left;
+    padding: 0.65rem 0.7rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .jcpro-data-table td {
+    padding: 0.65rem 0.7rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    vertical-align: top;
+  }
+
+  .jcpro-plan-note {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-brand-insight {
+    margin: 0.65rem 0 0.85rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-left: 3px solid var(--jcpro-teal, #1e5c6b);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-brand-decision {
+    margin: 0 0 0.95rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .jcpro-info-card {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-top: 2px solid var(--jcpro-ink, #161b20);
+    padding: 1rem;
+  }
+
+  .jcpro-info-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 0.96rem;
+    font-weight: 800;
+  }
+
+  .jcpro-info-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.38rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .jcpro-info-text {
+    margin: 0 0 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .jcpro-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .jcpro-info-sub {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-nav-strip {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-adj-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .jcpro-adj-links a {
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+  }
+
+  .jcpro-adj-links a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,399 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import DataTag from '@/components/ui/DataTag.astro';
+import { getDerivedSiteStats, getPlannedArticles, getPublishedArticles, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const stats = getDerivedSiteStats();
+const planned = getPlannedArticles();
+const published = getPublishedArticles();
+const publishedMap = new Map(published.map((a) => [a.slug, a]));
+
+const TYPE_LABEL: Record<string, string> = {
+  concept: '概念框架',
+  review: '品牌拆解',
+  comparison: '横向对比',
+  tutorial: '配置教程',
+  troubleshooting: '故障排查',
+  'risk-decision': '风险决策',
+  scenario: '场景方案'
+};
+
+const remainingPlanned = stats.plannedArticlesCount - stats.publishedArticlesCount;
+
+const batchSummary = [
+  { id: 'TASK 02-01', count: stats.batchCounts.batch1, published: published.filter((a) => a.batch === 'TASK 02-01').length, note: '第一批基础评测与场景对比文章（20/20 已全部上线）' },
+  { id: 'TASK 02-02', count: stats.batchCounts.batch2, published: published.filter((a) => a.batch === 'TASK 02-02').length, note: '第二批品牌拆解、大容量横评、客户端与排障风控（20/20 已全部上线）' },
+  { id: 'TASK 02-03', count: stats.batchCounts.batch3, published: published.filter((a) => a.batch === 'TASK 02-03').length, note: '第三批品牌横评、协议深挖、长尾场景与排障专题（100/100 已全部上线）' },
+  { id: 'TASK 02-04', count: stats.batchCounts.batch4, published: published.filter((a) => a.batch === 'TASK 02-04').length, note: '第四批品牌实操、双品牌对比、年度数据图谱与总索引（60/60 已全部上线）' }
+];
+const previewItems = planned.slice(0, 200);
+---
+
+<BaseLayout
+  title={`正式文章库（已发布 ${stats.publishedArticlesCount} 篇 / 规划 ${stats.plannedArticlesCount} 篇）— ${site.name}`}
+  description={`浏览 ${site.name} 已上线的 ${stats.publishedArticlesCount} 篇首轮原创试生产正式文章（含 ${stats.articleFaqCount} 条独立问答），并查看 20+20+100+60 共 ${stats.plannedArticlesCount} 篇批次排期。`}
+  canonicalPath="/articles/"
+  activeNav="guides"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '文章规划与目录' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">正式文章库与发布排期</h1>
+    <p class="jcpro-page-lead">
+      正式文章规划总量 <strong>{stats.plannedArticlesCount} 篇</strong>（按批次 20 + 20 + 100 + 60 推进）。当前已完成<strong>全部 {stats.publishedArticlesCount} / {stats.plannedArticlesCount} 篇正式文章</strong>（累计文章专属 FAQ {stats.articleFaqCount} 条，全站 FAQ {stats.uniqueFaqTotal} 条），全部四批均已上线真实静态页面。
+    </p>
+  </header>
+
+  <section class="jcpro-status-box" aria-label="当前发布状态与替代阅读">
+    <div class="jcpro-status-grid">
+      <div class="jcpro-stat">
+        <span class="jcpro-stat__label">规划总量</span>
+        <strong class="jcpro-stat__val">{stats.plannedArticlesCount} 篇</strong>
+      </div>
+      <div class="jcpro-stat">
+        <span class="jcpro-stat__label">已发布正式文章</span>
+        <strong class="jcpro-stat__val is-accent">{stats.publishedArticlesCount} 篇</strong>
+      </div>
+      <div class="jcpro-stat">
+        <span class="jcpro-stat__label">已上线基础指南</span>
+        <strong class="jcpro-stat__val">{stats.foundationGuidesCount} 篇</strong>
+      </div>
+      <div class="jcpro-stat">
+        <span class="jcpro-stat__label">待排产文章</span>
+        <strong class="jcpro-stat__val">{remainingPlanned} 篇</strong>
+      </div>
+    </div>
+    <div class="jcpro-status-cta">
+      <a class="jcpro-btn jcpro-btn--primary" href="#sec-published">浏览已发布的 {stats.publishedArticlesCount} 篇文章</a>
+      <a class="jcpro-btn jcpro-btn--secondary" href="/guides/">阅读 {stats.foundationGuidesCount} 篇基础指南</a>
+      <a class="jcpro-btn jcpro-btn--secondary" href="/brands/">浏览 {stats.coreBrandsCount} 家品牌档案</a>
+    </div>
+  </section>
+
+  {published.length > 0 && (
+    <section id="sec-published" class="jcpro-sec" aria-labelledby="sec-published-title">
+      <SectionHeader
+        index="01"
+        title={`已发布正式文章（全部 ${published.length} 篇）`}
+        subtitle="每篇均附 4 个实质性正文章节与 10 条独立问答，数据引用本站 2026-12 归档快照参考口径。"
+        level="h2"
+      />
+      <div class="jcpro-pub-grid">
+        {published.map((art) => (
+          <article class="jcpro-pub-card">
+            <div class="jcpro-pub-card__meta">
+              <span class="jcpro-mono jcpro-pub-id">{art.id}</span>
+              <DataTag label={art.category} tone="teal" />
+              <DataTag label={TYPE_LABEL[art.articleType] ?? art.articleType} tone="neutral" />
+            </div>
+            <h3 class="jcpro-pub-card__title">
+              <a href={`/articles/${art.slug}/`}>{art.title}</a>
+            </h3>
+            <p class="jcpro-pub-card__desc">{art.description}</p>
+            <div class="jcpro-pub-card__foot">
+              <span>{art.datePublished} · 约 {art.readingMinutes} 分钟 · {art.faqs.length} 条 FAQ</span>
+              <a href={`/articles/${art.slug}/`}>阅读全文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="jcpro-sec" aria-labelledby="sec-batches">
+    <SectionHeader index="02" title="批次排期总览（20 + 20 + 100 + 60）" level="h2" />
+    <div class="jcpro-table-wrap">
+      <table class="jcpro-data-table">
+        <thead>
+          <tr>
+            <th>批次编号</th>
+            <th>规划篇数</th>
+            <th>已发布</th>
+            <th>阶段定位</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {batchSummary.map((b) => (
+            <tr>
+              <td class="jcpro-mono">{b.id}</td>
+              <td class="jcpro-mono">{b.count} 篇</td>
+              <td class="jcpro-mono">{b.published} 篇</td>
+              <td>{b.note}</td>
+              <td>{b.published >= b.count ? <DataTag label="已完成" tone="teal" /> : (b.published > 0 ? <DataTag label="推进中" tone="accent" /> : <DataTag label="规划中" tone="neutral" />)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {previewItems.length > 0 && (
+    <section class="jcpro-sec" aria-labelledby="sec-preview">
+      <SectionHeader
+        index="03"
+        title="全部 200 篇选题与上线目录（ART-001 至 ART-200）"
+        subtitle="第一批 20 题、第二批 20 题、第三批 100 题与第四批 60 题已全部完成原创生产并上线真实页面。"
+        level="h2"
+      />
+      <div class="jcpro-table-wrap">
+        <table class="jcpro-data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>文章标题</th>
+              <th>栏目</th>
+              <th>试生产</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {previewItems.map((item, idx) => {
+              const pub = publishedMap.get(item.slug);
+              return (
+                <tr>
+                  <td class="jcpro-mono">{String(idx + 1).padStart(2, '0')}</td>
+                  <td>{pub ? <a class="jcpro-tbl-link" href={`/articles/${pub.slug}/`}>{item.title}</a> : item.title}</td>
+                  <td>{item.category}</td>
+                  <td>{item.trial10 ? <DataTag label="首轮 10 篇" tone="accent" /> : '—'}</td>
+                  <td>{pub ? <DataTag label="已发布" tone="teal" /> : <DataTag label="待排产" tone="neutral" />}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 72ch;
+  }
+
+  .jcpro-status-box {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .jcpro-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-stat {
+    padding: 0.75rem;
+    background: var(--jcpro-canvas, #eef1f2);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-stat__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin-bottom: 0.25rem;
+  }
+
+  .jcpro-stat__val {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-stat__val.is-accent {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-status-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .jcpro-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border-radius: 2px;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .jcpro-btn--primary {
+    background: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+  }
+
+  .jcpro-btn--primary:hover {
+    background: var(--jcpro-accent, #b83a2d);
+    border-color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-btn--secondary {
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-btn--secondary:hover {
+    background: var(--jcpro-surface-muted, #e3e8ea);
+  }
+
+  .jcpro-sec {
+    margin-top: 2rem;
+  }
+
+  .jcpro-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 0.86rem;
+  }
+
+  .jcpro-data-table th {
+    text-align: left;
+    padding: 0.65rem 0.7rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .jcpro-data-table td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-mono {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .jcpro-pub-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0.85rem;
+  }
+
+  @media (min-width: 780px) {
+    .jcpro-pub-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .jcpro-pub-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.05rem;
+    gap: 0.55rem;
+  }
+
+  .jcpro-pub-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+  }
+
+  .jcpro-pub-id {
+    color: var(--jcpro-accent, #b83a2d);
+    font-weight: 700;
+  }
+
+  .jcpro-pub-card__title {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.42;
+    font-weight: 800;
+  }
+
+  .jcpro-pub-card__title a {
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+  }
+
+  .jcpro-pub-card__title a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-pub-card__desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.62;
+    color: var(--jcpro-ink-muted, #4a5560);
+    flex: 1;
+  }
+
+  .jcpro-pub-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-pub-card__foot a {
+    font-weight: 700;
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+  }
+
+  .jcpro-pub-card__foot a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-tbl-link {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .jcpro-tbl-link:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+</style>

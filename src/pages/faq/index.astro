@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import FaqAccordion from '@/components/site/FaqAccordion.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import { getFaqCenterItems, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const faqs = getFaqCenterItems();
+const categorySet = new Set<string>();
+for (const item of faqs) {
+  categorySet.add(item.category ?? '通用');
+}
+const categories = Array.from(categorySet);
+---
+
+<BaseLayout
+  title={`常见问答中心（${faqs.length} 条）— ${site.name}`}
+  description={`集中解答关于机场榜单规则、套餐周期换算、客户端使用、线路协议与商业披露的 ${faqs.length} 条独立常见问题。`}
+  canonicalPath="/faq/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '常见问答' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">常见问答中心（{faqs.length} 条）</h1>
+    <p class="jcpro-page-lead">
+      按主题快速筛选常见疑问；若想查看某个品牌的专属说明，可进入对应品牌档案页底部。
+    </p>
+  </header>
+
+  {categories.length > 1 && (
+    <div class="jcpro-faq-tabs" role="tablist" aria-label="问答分类筛选">
+      <button type="button" class="jcpro-faq-tab is-active" data-cat-btn="all" role="tab" aria-selected="true">
+        全部（{faqs.length}）
+      </button>
+      {categories.map((cat) => (
+        <button type="button" class="jcpro-faq-tab" data-cat-btn={cat} role="tab" aria-selected="false">
+          {cat}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div id="faq-center-wrap">
+    <FaqAccordion items={faqs} emitJsonLd={true} openFirst={true} />
+  </div>
+
+  <div class="jcpro-faq-foot">
+    <DisclosureNote variant="bar" />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-cat-btn]'));
+    const items = Array.from(document.querySelectorAll('#faq-center-wrap [data-faq-category]'));
+    if (buttons.length === 0 || items.length === 0) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-cat-btn') || 'all';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        items.forEach((el) => {
+          const cat = el.getAttribute('data-faq-category') || '通用';
+          el.hidden = target !== 'all' && cat !== target;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 72ch;
+  }
+
+  .jcpro-faq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-faq-tab {
+    min-height: 36px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .jcpro-faq-tab:hover {
+    border-color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-faq-tab.is-active {
+    background: var(--jcpro-ink, #161b20);
+    border-color: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+  }
+
+  .jcpro-faq-foot {
+    margin-top: 2rem;
+  }
+</style>

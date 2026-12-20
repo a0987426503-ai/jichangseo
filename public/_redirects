@@ -1,0 +1,3 @@
+# Cloudflare Pages 规范重定向规则（2027机场精选 Pro）
+# 无循环重定向，不设立任何 /go/ 推广中转跳转。
+/sitemap.xml  /sitemap-index.xml  301

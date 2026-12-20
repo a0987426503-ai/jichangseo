@@ -1,0 +1,93 @@
+---
+import { getSiteConfig } from '@/lib/data/ssot';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  emitJsonLd?: boolean;
+}
+
+const { items, emitJsonLd = true } = Astro.props;
+const site = getSiteConfig();
+
+const breadcrumbSchema = emitJsonLd
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.label,
+        ...(item.href ? { item: new URL(item.href, site.origin).toString() } : {})
+      }))
+    }
+  : null;
+---
+
+<nav class="jcpro-breadcrumb" aria-label="面包屑导航" data-pagefind-ignore="all">
+  <ol class="jcpro-breadcrumb__list">
+    {items.map((item, idx) => {
+      const isLast = idx === items.length - 1;
+      return (
+        <li class="jcpro-breadcrumb__item">
+          {!isLast && item.href ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span aria-current={isLast ? 'page' : undefined}>{item.label}</span>
+          )}
+          {!isLast && <span class="jcpro-breadcrumb__sep" aria-hidden="true">/</span>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+{breadcrumbSchema && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}
+
+<style>
+  .jcpro-breadcrumb {
+    margin-bottom: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-breadcrumb__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .jcpro-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .jcpro-breadcrumb a {
+    color: var(--jcpro-ink-muted, #4a5560);
+    text-decoration: none;
+  }
+
+  .jcpro-breadcrumb a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+
+  .jcpro-breadcrumb [aria-current='page'] {
+    color: var(--jcpro-ink, #161b20);
+    font-weight: 600;
+  }
+
+  .jcpro-breadcrumb__sep {
+    color: var(--jcpro-rule, #c9d1d6);
+  }
+</style>

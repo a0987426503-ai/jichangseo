@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  title={`页面未找到（404）— ${site.name}`}
+  description="请求的页面不存在或路径已变更，请返回首页或使用站内搜索。"
+  canonicalPath="/404.html"
+  noindex={true}
+  pagefindIgnore={true}
+  activeNav="none"
+>
+  <section class="jcpro-404">
+    <p class="jcpro-404__code">404</p>
+    <h1 class="jcpro-404__title">未找到请求的页面</h1>
+    <p class="jcpro-404__desc">
+      当前链接可能已移动、拼写有误，或对应内容尚未上线。请返回首页或前往以下主要入口。
+    </p>
+    <div class="jcpro-404__actions">
+      <a class="jcpro-btn jcpro-btn--primary" href="/">返回首页</a>
+      <a class="jcpro-btn jcpro-btn--secondary" href="/rankings/">查看排行榜</a>
+      <a class="jcpro-btn jcpro-btn--secondary" href="/search/">站内搜索</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jcpro-404 {
+    max-width: 620px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    text-align: left;
+  }
+
+  .jcpro-404__code {
+    margin: 0 0 0.4rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--jcpro-accent, #b83a2d);
+    line-height: 1;
+  }
+
+  .jcpro-404__title {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .jcpro-404__desc {
+    margin: 0 0 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-404__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .jcpro-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .jcpro-btn--primary {
+    background: var(--jcpro-ink, #161b20);
+    color: #ffffff;
+  }
+
+  .jcpro-btn--secondary {
+    background: var(--jcpro-surface, #fafbfc);
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-btn:hover {
+    border-color: var(--jcpro-accent, #b83a2d);
+    color: #ffffff;
+    background: var(--jcpro-accent, #b83a2d);
+  }
+</style>

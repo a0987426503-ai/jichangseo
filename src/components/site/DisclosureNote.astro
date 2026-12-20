@@ -1,0 +1,87 @@
+---
+import { getSiteConfig } from '@/lib/data/ssot';
+
+interface Props {
+  variant?: 'bar' | 'compact' | 'ranking';
+  text?: string;
+}
+
+const { variant = 'bar', text } = Astro.props;
+const site = getSiteConfig();
+
+const message =
+  text ??
+  (variant === 'ranking'
+    ? site.rankingDisclosure
+    : variant === 'compact'
+      ? '含推广链接，通过链接注册可能为本站带来佣金。'
+      : `${site.rankingDisclosure} ${site.affiliateDisclosure}`);
+---
+
+<aside class={`jcpro-disclosure jcpro-disclosure--${variant}`} role="note">
+  <span class="jcpro-disclosure__mark" aria-hidden="true">说明</span>
+  <p class="jcpro-disclosure__text">
+    {message}
+    {variant === 'bar' && (
+      <>
+        {' '}
+        <a href="/methodology/">资料整理方法</a>
+        {' · '}
+        <a href="/disclosure/">商业推广披露</a>
+      </>
+    )}
+  </p>
+</aside>
+
+<style>
+  .jcpro-disclosure {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-left: 3px solid var(--jcpro-teal, #1e5c6b);
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-right: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-disclosure--compact {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.75rem;
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-disclosure--ranking {
+    border-left-color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-disclosure__mark {
+    flex-shrink: 0;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid currentColor;
+    color: var(--jcpro-ink, #161b20);
+    margin-top: 0.1rem;
+  }
+
+  .jcpro-disclosure__text {
+    margin: 0;
+  }
+
+  .jcpro-disclosure a {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-disclosure a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+</style>

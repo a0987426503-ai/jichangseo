@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import { getDerivedSiteStats, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const stats = getDerivedSiteStats();
+---
+
+<BaseLayout
+  title={`关于本站 — ${site.name}`}
+  description={`了解 ${site.name} 的站点定位、目录结构、资料更新口径与联系方式。`}
+  canonicalPath="/about/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '关于本站' }]} />
+
+  <article class="jcpro-prose">
+    <h1>关于 {site.name}</h1>
+    <p class="jcpro-lead">
+      {site.name}（{site.domain}）是一座面向中文用户的机场选购目录、品牌档案库与周期比对参考站，以清晰的表格与可核对的资料口径辅助决策。
+    </p>
+
+    <h2>我们提供什么</h2>
+    <ul>
+      <li><strong>统一台账式排行榜：</strong>集中收纳 {stats.coreBrandsCount} 家品牌与 {stats.referencePlansCount} 档参考套餐，公开说明排序规则。</li>
+      <li><strong>独立品牌档案：</strong>每家品牌均设有单独页面，展示定位、线路与协议说明、套餐参考与常见问答。</li>
+      <li><strong>基础指南与纯前端工具：</strong>提供 {stats.foundationGuidesCount} 篇基础选购与排障指南，以及预算筛选器、单 GB 换算器、客户端兼容速查与品牌横向对比器。</li>
+    </ul>
+
+    <h2>资料口径边界</h2>
+    <p>
+      站内价格、套餐流量、优惠码与线路说明均基于归档资料整理（当前快照：{site.snapshotPeriod}），并非实时测速监控，也不代表永久不变的服务承诺。无公开资料的字段统一标为“未公开”或直接省略；未实际检测的指标统一标为“未检测”。
+    </p>
+
+    <h2>联系与纠错</h2>
+    <p>
+      如发现链接失效、价格变更或档案表述需要修订，请通过 Telegram <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">{site.telegramHandle}</a> 与我们联系，详见 <a href="/contact/">联系方式</a>。
+    </p>
+
+    <DisclosureNote variant="bar" />
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-prose {
+    max-width: 780px;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .jcpro-prose h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+  }
+
+  .jcpro-lead {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin: 0 0 1.25rem;
+  }
+
+  .jcpro-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-prose p,
+  .jcpro-prose li {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .jcpro-prose ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .jcpro-prose a {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 600;
+  }
+</style>

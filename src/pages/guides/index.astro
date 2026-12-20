@@ -1,0 +1,214 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DataTag from '@/components/ui/DataTag.astro';
+import { getAllGuides, getProtocols, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const guides = getAllGuides();
+const protocols = getProtocols();
+---
+
+<BaseLayout
+  title={`基础选购与排障指南库（${guides.length} 篇）— ${site.name}`}
+  description={`覆盖榜单阅读口径、预算与周期换算、桌面与移动客户端手册、线路架构与协议入门、订阅排障及备用方案的 ${guides.length} 篇基础指南。`}
+  canonicalPath="/guides/"
+  activeNav="guides"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '指南库' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">基础选购与排障指南库（{guides.length} 篇）</h1>
+    <p class="jcpro-page-lead">
+      每篇基础指南采用“先给结论、再拆解方法”的编排，配套 FAQ 与相关品牌档案链接，适合选购前与配置时查阅。
+    </p>
+  </header>
+
+  <div class="jcpro-guide-list">
+    {guides.map((guide, i) => (
+      <article class="jcpro-guide-item">
+        <div class="jcpro-guide-item__num">{String(i + 1).padStart(2, '0')}</div>
+        <div class="jcpro-guide-item__body">
+          <div class="jcpro-guide-item__meta">
+            <DataTag label={guide.category} tone="teal" />
+            <span>约 {guide.readingMinutes} 分钟</span>
+            <span>更新：{guide.dateModified}</span>
+          </div>
+          <h2 class="jcpro-guide-item__title">
+            <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+          </h2>
+          <p class="jcpro-guide-item__tldr">{guide.tldr}</p>
+          <a class="jcpro-guide-item__link" href={`/guides/${guide.slug}/`}>阅读全文 →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="jcpro-proto-sec" aria-labelledby="sec-proto-overview">
+    <h2 id="sec-proto-overview" class="jcpro-proto-sec__title">线路架构与传输协议速览（{protocols.length} 项）</h2>
+    <div class="jcpro-proto-grid">
+      {protocols.map((p) => (
+        <article class="jcpro-proto-card">
+          <h3>{p.name}</h3>
+          <p class="jcpro-proto-card__cat">{p.category === 'line_architecture' ? '线路架构' : '传输协议'}</p>
+          <p class="jcpro-proto-card__desc">{p.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="jcpro-articles-banner">
+    <p>
+      若您首次接触此类目录，建议按以下顺序阅读：先用「预算与周期」厘清计费口径，再查阅「评测方法」了解固定顺位与未检测边界，最后结合手头设备打开「客户端指南」与「故障排查」备查。如需跟进后续正式文章规划与进度，可进入 <a href="/articles/">文章规划与目录</a>。
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 72ch;
+  }
+
+  .jcpro-guide-list {
+    border-top: 2px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-guide-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-guide-item__num {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--jcpro-accent, #b83a2d);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-guide-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin-bottom: 0.45rem;
+  }
+
+  .jcpro-guide-item__title {
+    margin: 0 0 0.45rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .jcpro-guide-item__title a {
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+  }
+
+  .jcpro-guide-item__title a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-guide-item__tldr {
+    margin: 0 0 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-guide-item__link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: none;
+  }
+
+  .jcpro-guide-item__link:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+  }
+
+  .jcpro-proto-sec {
+    margin-top: 2.5rem;
+  }
+
+  .jcpro-proto-sec__title {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-proto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .jcpro-proto-card {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding: 0.9rem;
+  }
+
+  .jcpro-proto-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+
+  .jcpro-proto-card__cat {
+    margin: 0 0 0.4rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-proto-card__desc {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-articles-banner {
+    margin-top: 2rem;
+    padding: 0.9rem 1rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-left: 3px solid var(--jcpro-ink, #161b20);
+    font-size: 0.88rem;
+  }
+
+  .jcpro-articles-banner p {
+    margin: 0;
+  }
+
+  .jcpro-articles-banner a {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 700;
+  }
+</style>

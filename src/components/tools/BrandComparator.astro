@@ -1,0 +1,316 @@
+---
+import { getAllBrands } from '@/lib/data/ssot';
+
+const brands = getAllBrands();
+const payload = JSON.stringify(
+  brands.map((b) => ({
+    rank: b.rank,
+    name: b.name,
+    slug: b.slug,
+    rankingRule: b.rankingRule,
+    lineType: b.lineType,
+    protocols: b.protocols,
+    startingMonthlyCny: b.startingMonthlyCny,
+    startingAnnualCny: b.startingAnnualCny,
+    startingOnetimeCny: b.startingOnetimeCny,
+    couponCode: b.couponCode,
+    couponNote: b.couponNote,
+    planCount: b.planCount,
+    positioning: b.positioning,
+    affiliateUrl: b.affiliateUrl,
+    officialUrl: b.officialUrl
+  }))
+).replace(/</g, '\\u003c');
+
+const defaultA = brands[0]?.slug ?? '';
+const defaultB = brands[1]?.slug ?? '';
+const defaultC = brands[2]?.slug ?? '';
+---
+
+<section class="jcpro-tool" id="brand-comparator" aria-labelledby="tool-compare-title">
+  <div class="jcpro-tool__head">
+    <h2 id="tool-compare-title" class="jcpro-tool__title">品牌横向对比器（任选 2–3 家）</h2>
+    <p class="jcpro-tool__desc">
+      选择最多 3 家已收录品牌，按同一维度对照序号口径、起步参考价、优惠码、线路协议与套餐数量。
+    </p>
+  </div>
+
+  <div class="jcpro-tool__controls">
+    <div class="jcpro-field">
+      <label for="bc-slot-1">对比槽位 1</label>
+      <select id="bc-slot-1">
+        {brands.map((b) => (
+          <option value={b.slug} selected={b.slug === defaultA}>
+            {b.name}
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="jcpro-field">
+      <label for="bc-slot-2">对比槽位 2</label>
+      <select id="bc-slot-2">
+        {brands.map((b) => (
+          <option value={b.slug} selected={b.slug === defaultB}>
+            {b.name}
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="jcpro-field">
+      <label for="bc-slot-3">对比槽位 3（可选）</label>
+      <select id="bc-slot-3">
+        <option value="">不对比第 3 家</option>
+        {brands.map((b) => (
+          <option value={b.slug} selected={b.slug === defaultC}>
+            {b.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <p class="jcpro-tool__note">注：直达链接含推广链接，通过链接注册可能为本站带来佣金。</p>
+
+  <div class="jcpro-table-wrap">
+    <table class="jcpro-data-table" id="bc-table">
+      <thead id="bc-thead"></thead>
+      <tbody id="bc-tbody"></tbody>
+    </table>
+  </div>
+
+  <script is:inline type="application/json" id="bc-data" set:html={payload} />
+</section>
+
+<script is:inline>
+  (() => {
+    const dataEl = document.getElementById('bc-data');
+    const s1 = document.getElementById('bc-slot-1');
+    const s2 = document.getElementById('bc-slot-2');
+    const s3 = document.getElementById('bc-slot-3');
+    const thead = document.getElementById('bc-thead');
+    const tbody = document.getElementById('bc-tbody');
+    if (!dataEl || !s1 || !s2 || !s3 || !thead || !tbody) return;
+
+    let brands = [];
+    try {
+      brands = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      return;
+    }
+
+    const ruleMap = {
+      fixed_rank_1: '固定排序第 1',
+      fixed_rank_2: '固定排序第 2',
+      fixed_rank_3: '固定排序第 3',
+      persisted_random_4_to_6: '锁定区间第 4–6',
+      fixed_rank_7: '固定排序第 7',
+      fixed_rank_8: '固定排序第 8',
+      fixed_rank_9: '固定排序第 9',
+      persisted_random_10_to_20: '锁定区间第 10–20'
+    };
+
+    const bySlug = new Map(brands.map((b) => [b.slug, b]));
+
+    function priceText(v, suffix) {
+      return v !== null && v !== undefined ? `¥${v}${suffix}` : '未公开';
+    }
+
+    function render() {
+      const slugs = [s1.value, s2.value, s3.value].filter(Boolean);
+      const unique = [];
+      for (const slug of slugs) {
+        if (!unique.includes(slug) && bySlug.has(slug)) unique.push(slug);
+      }
+      const chosen = unique.map((slug) => bySlug.get(slug));
+
+      thead.replaceChildren();
+      const hr = document.createElement('tr');
+      const dimTh = document.createElement('th');
+      dimTh.textContent = '对比维度';
+      hr.appendChild(dimTh);
+      for (const b of chosen) {
+        const th = document.createElement('th');
+        th.textContent = `${String(b.rank).padStart(2, '0')} · ${b.name}`;
+        hr.appendChild(th);
+      }
+      thead.appendChild(hr);
+
+      const rows = [
+        { label: '排序规则', fn: (b) => ruleMap[b.rankingRule] || b.rankingRule },
+        { label: '核心定位', fn: (b) => b.positioning },
+        { label: '线路架构', fn: (b) => b.lineType },
+        { label: '协议说明', fn: (b) => b.protocols.join(' / ') || '未公开' },
+        { label: '月付参考起步', fn: (b) => priceText(b.startingMonthlyCny, '/月') },
+        { label: '年付参考起步', fn: (b) => priceText(b.startingAnnualCny, '/年') },
+        { label: '不限时参考起步', fn: (b) => priceText(b.startingOnetimeCny, '') },
+        { label: '归档套餐数', fn: (b) => `${b.planCount} 档` },
+        { label: '公开优惠码', fn: (b) => (b.couponCode ? `${b.couponCode}（${b.couponNote}）` : b.couponNote || '未公开') }
+      ];
+
+      tbody.replaceChildren();
+      for (const row of rows) {
+        const tr = document.createElement('tr');
+        const tdLabel = document.createElement('td');
+        tdLabel.className = 'jcpro-dim-cell';
+        tdLabel.textContent = row.label;
+        tr.appendChild(tdLabel);
+        for (const b of chosen) {
+          const td = document.createElement('td');
+          td.textContent = row.fn(b);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+
+      const actionTr = document.createElement('tr');
+      const actionLabel = document.createElement('td');
+      actionLabel.className = 'jcpro-dim-cell';
+      actionLabel.textContent = '详情与入口';
+      actionTr.appendChild(actionLabel);
+
+      for (const b of chosen) {
+        const td = document.createElement('td');
+        const detailLink = document.createElement('a');
+        detailLink.href = `/brands/${b.slug}/`;
+        detailLink.textContent = '查看档案';
+        td.appendChild(detailLink);
+
+        const sep = document.createTextNode(' · ');
+        td.appendChild(sep);
+
+        const affLink = document.createElement('a');
+        affLink.href = b.affiliateUrl;
+        affLink.target = '_blank';
+        affLink.rel = 'nofollow sponsored noopener noreferrer';
+        affLink.textContent = '推广链接';
+        td.appendChild(affLink);
+
+        if (b.officialUrl) {
+          td.appendChild(document.createTextNode(' · '));
+          const offLink = document.createElement('a');
+          offLink.href = b.officialUrl;
+          offLink.target = '_blank';
+          offLink.rel = 'noopener noreferrer';
+          offLink.textContent = '官网';
+          td.appendChild(offLink);
+        }
+
+        actionTr.appendChild(td);
+      }
+      tbody.appendChild(actionTr);
+    }
+
+    [s1, s2, s3].forEach((el) => el.addEventListener('change', render));
+    render();
+  })();
+</script>
+
+<style>
+  .jcpro-tool {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.25rem;
+  }
+
+  .jcpro-tool__head {
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-tool__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .jcpro-tool__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    line-height: 1.6;
+  }
+
+  .jcpro-tool__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .jcpro-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .jcpro-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .jcpro-field select {
+    min-height: 40px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: #ffffff;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-tool__note {
+    margin: 0 0 0.75rem;
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 0.86rem;
+  }
+
+  .jcpro-data-table th {
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+    font-weight: 800;
+  }
+
+  .jcpro-data-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .jcpro-data-table :global(.jcpro-dim-cell) {
+    font-weight: 700;
+    color: var(--jcpro-ink-muted, #4a5560);
+    white-space: nowrap;
+    width: 9.5rem;
+    background: var(--jcpro-canvas, #eef1f2);
+  }
+
+  .jcpro-data-table a {
+    color: var(--jcpro-teal, #1e5c6b);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-data-table a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  title={`使用条款 — ${site.name}`}
+  description={`${site.name} 的信息使用范围、内容更新声明与责任边界说明。`}
+  canonicalPath="/terms/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '使用条款' }]} />
+
+  <article class="jcpro-prose">
+    <h1>使用条款</h1>
+    <p class="jcpro-lead">
+      当您浏览 {site.name}（{site.domain}）或使用站内筛选与换算功能时，视为您已阅读并理解本站关于资料性质、价格时效、引用署名与合规边界的约定。
+    </p>
+
+    <h2>1. 编纂性质与非要约声明</h2>
+    <p>
+      本目录定位为独立的选型查阅手册，所有条目均围绕 20 家归档品牌的公开资费快照、周期结构、客户端兼容映射与选购风险拆解展开。站内呈现的排序号、对比表与账面单价均不构成销售要约、质量背书、退款担保或法律建议；我们既不代收任何订阅款项，也不介入服务商的账户交付与售后纠纷。
+    </p>
+
+    <h2>2. 价格快照与商家契约独立</h2>
+    <p>
+      第三方运营方随时可能调整活动周期、限制优惠码适用范围、修改流量倍率规则或更新访问域。若站内某条归档数字与您在目标结算页看见的实时报价存在出入，一律以商家当期公示的订单金额与服务协议为准。如发现失效入口或显著价差，欢迎经由联系页标注的 Telegram 渠道（{site.telegramHandle}）附截图反馈以便后续勘误。
+    </p>
+
+    <h2>3. 商业关系与链接属性透明度</h2>
+    <p>
+      目录内部分外链附带渠道邀请识别码，并通过浏览器直出至目标站点，不经站内跳转网关。此类点击若促成订单，本站可能取得合作分成，但不会抬高目标品牌公示的原价。所有推广性质外链均已声明对应属性，访客亦可自由挑选仅包含无参主域的入口（若该品牌已公开）。
+    </p>
+
+    <h2>4. 引用规范与禁止冒用</h2>
+    <p>
+      在非误导前提下，欢迎读者摘引本站的计费算式、排障顺序或选型框架，并请标注来源名称及具体网页地址。禁止将本站品牌名称、设计版式或目录表格用于冒充官方客服、招揽灰产充值、制作虚假担保截图或开展诱导性集资活动。
+    </p>
+
+    <h2>5. 守法使用前提</h2>
+    <p>
+      任何网络代理软件与订阅服务都应当在您所在地允许的法规框架内使用，并严格限定于学术资料查阅、跨境日常办公、开发依赖拉取及正规信息交流等合理场景。请勿借相关工具从事侵犯他人权益或违反平台服务契约的行为。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-prose {
+    max-width: 780px;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .jcpro-prose h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+  }
+
+  .jcpro-lead {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin: 0 0 1.25rem;
+  }
+
+  .jcpro-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-prose p {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+</style>

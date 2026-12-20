@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  title={`商业推广披露 — ${site.name}`}
+  description={`说明 ${site.name} 中推广链接的标识方式、佣金关系、官网链接区分规则以及理性选购提醒。`}
+  canonicalPath="/disclosure/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '商业推广披露' }]} />
+
+  <article class="jcpro-prose">
+    <h1>商业推广披露</h1>
+    <p class="jcpro-lead">{site.affiliateDisclosure}</p>
+
+    <h2>1. 推广链接识别与属性</h2>
+    <ul>
+      <li>本站所有品牌出站推广链接均直接展示完整目标地址，不使用站内隐蔽跳转路径。</li>
+      <li>出站推广链接统一附加 <code>rel="nofollow sponsored noopener noreferrer"</code> 属性，并在链接附近提供明确的文字披露。</li>
+      <li>推广链接不会增加用户在服务商处的常规标价；具体优惠与费用请以服务商结算页为准。</li>
+    </ul>
+
+    <h2>2. 推广链接与官网链接区分</h2>
+    <p>
+      只有当品牌具备已公开且可区分的独立官网域名时，本站才会单独标注“官网入口”；无独立公开官网的品牌不会将推广链接冒充为官网。
+    </p>
+
+    <h2>3. 排序与商业关系</h2>
+    <p>
+      {site.rankingDisclosure} 涉及付费推广合作或业务顺序安排的内容均在全站主要页面统一说明，方便读者结合自身预算、周期与设备需求独立判断。
+    </p>
+
+    <h2>4. 消费风险提示</h2>
+    <p>
+      跨区域网络服务受线路波动、节点维护与服务商经营变化影响，请优先考虑小周期或月付体验，理性评估自身需求，勿因单次优惠而盲目大额预付。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-prose {
+    max-width: 780px;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .jcpro-prose h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+  }
+
+  .jcpro-lead {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-left: 3px solid var(--jcpro-accent, #b83a2d);
+    padding: 0.75rem 0.9rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .jcpro-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-prose p,
+  .jcpro-prose li {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .jcpro-prose ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .jcpro-prose code {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.85em;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    padding: 0.1rem 0.3rem;
+  }
+</style>

@@ -1,0 +1,257 @@
+---
+import { getAllBrands, getDerivedSiteStats, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const topBrands = getAllBrands().slice(0, 9);
+const stats = getDerivedSiteStats();
+---
+
+<footer class="jcpro-footer" data-pagefind-ignore="all">
+  <div class="jcpro-footer__inner">
+    <div class="jcpro-footer__grid">
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-01">
+        <h2 id="footer-sec-01" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">01</span>
+          站点定位与披露
+        </h2>
+        <div class="jcpro-footer__identity">
+          <img src="/brand/logo.svg" alt="" width="24" height="24" />
+          <strong>{site.name}</strong>
+        </div>
+        <p class="jcpro-footer__domain">{site.domain}</p>
+        <p class="jcpro-footer__note">{site.affiliateDisclosure}</p>
+        <p class="jcpro-footer__note">{site.rankingDisclosure}</p>
+      </section>
+
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-02">
+        <h2 id="footer-sec-02" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">02</span>
+          综合排行榜
+        </h2>
+        <ul class="jcpro-footer__list">
+          {topBrands.map((brand) => (
+            <li>
+              <a href={`/brands/${brand.slug}/`}>
+                <span class="jcpro-footer__rank">{String(brand.rank).padStart(2, '0')}</span>
+                {brand.name}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/brands/">全部 {stats.coreBrandsCount} 家品牌档案</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-03">
+        <h2 id="footer-sec-03" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">03</span>
+          周期与预算选型
+        </h2>
+        <ul class="jcpro-footer__list">
+          <li><a href="/rankings/">完整榜单筛选</a></li>
+          <li><a href="/compare/">套餐横向对比</a></li>
+          <li><a href="/tools/">预算与成本工具</a></li>
+          <li><a href="/guides/budget-cycle-math-guide/">预算与周期换算指南</a></li>
+        </ul>
+      </section>
+
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-04">
+        <h2 id="footer-sec-04" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">04</span>
+          评测与指南
+        </h2>
+        <ul class="jcpro-footer__list">
+          <li><a href="/brands/">品牌档案索引</a></li>
+          <li><a href="/guides/">基础指南库</a></li>
+          <li><a href="/articles/">文章规划与目录</a></li>
+          <li><a href="/guides/ranking-and-evidence-reading-guide/">榜单与资料阅读指南</a></li>
+        </ul>
+      </section>
+
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-05">
+        <h2 id="footer-sec-05" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">05</span>
+          客户端与线路
+        </h2>
+        <ul class="jcpro-footer__list">
+          <li><a href="/guides/desktop-mobile-client-handbook/">桌面与移动客户端手册</a></li>
+          <li><a href="/guides/line-architecture-protocol-primer/">线路架构与协议入门</a></li>
+          <li><a href="/guides/subscription-troubleshooting-checklist/">订阅排障清单</a></li>
+          <li><a href="/guides/risk-hygiene-backup-plan/">风险防护与备用方案</a></li>
+        </ul>
+      </section>
+
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-06">
+        <h2 id="footer-sec-06" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">06</span>
+          决策工具与问答
+        </h2>
+        <ul class="jcpro-footer__list">
+          <li><a href="/tools/">选购决策工具箱</a></li>
+          <li><a href="/compare/">品牌对比表</a></li>
+          <li><a href="/faq/">常见问答中心</a></li>
+          <li><a href="/search/">站内检索</a></li>
+        </ul>
+      </section>
+
+      <section class="jcpro-footer__col" aria-labelledby="footer-sec-07">
+        <h2 id="footer-sec-07" class="jcpro-footer__title">
+          <span class="jcpro-footer__num">07</span>
+          站点信息与联系
+        </h2>
+        <ul class="jcpro-footer__list">
+          <li><a href="/about/">关于本站</a></li>
+          <li><a href="/methodology/">资料整理方法</a></li>
+          <li><a href="/disclosure/">商业推广披露</a></li>
+          <li><a href="/contact/">联系方式</a></li>
+          <li><a href="/privacy/">隐私说明</a></li>
+          <li><a href="/terms/">使用条款</a></li>
+          <li>
+            <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
+              Telegram {site.telegramHandle}
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="jcpro-footer__bottom">
+      <p>© 2026–2027 {site.name}（{site.domain}）</p>
+      <p>资料口径：{site.snapshotPeriod} · 含商业推广链接，请按实际需求理性决策。</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .jcpro-footer {
+    background: var(--jcpro-footer-bg, #dde3e6);
+    border-top: 3px solid var(--jcpro-ink, #161b20);
+    color: var(--jcpro-ink, #161b20);
+    margin-top: auto;
+  }
+
+  .jcpro-footer__inner {
+    max-width: var(--jcpro-container, 1200px);
+    margin: 0 auto;
+    padding: 2.5rem clamp(1rem, 3vw, 2rem) 2rem;
+    box-sizing: border-box;
+  }
+
+  .jcpro-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem 1.5rem;
+  }
+
+  @media (min-width: 600px) {
+    .jcpro-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .jcpro-footer__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .jcpro-footer__col:first-child {
+      grid-column: span 2;
+    }
+  }
+
+  .jcpro-footer__col {
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding-top: 0.875rem;
+  }
+
+  .jcpro-footer__title {
+    margin: 0 0 0.75rem;
+    font-family: var(--jcpro-font-heading, system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-footer__num {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-accent, #b83a2d);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jcpro-footer__identity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .jcpro-footer__domain {
+    margin: 0 0 0.625rem;
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.8125rem;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-footer__note {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 52ch;
+  }
+
+  .jcpro-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .jcpro-footer__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--jcpro-ink, #161b20);
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding: 0.125rem 0;
+  }
+
+  .jcpro-footer__list a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .jcpro-footer__rank {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    font-variant-numeric: tabular-nums;
+    min-width: 1.4em;
+  }
+
+  .jcpro-footer__bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--jcpro-rule, #c9d1d6);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.8125rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-footer__bottom p {
+    margin: 0;
+  }
+</style>

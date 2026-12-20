@@ -1,0 +1,39 @@
+---
+interface Props {
+  index?: string;
+  title: string;
+  subtitle?: string;
+  href?: string;
+  linkLabel?: string;
+  level?: 'h2' | 'h3';
+}
+
+const {
+  index,
+  title,
+  subtitle,
+  href,
+  linkLabel = '查看全部',
+  level = 'h2'
+} = Astro.props;
+
+const HeadingTag = level;
+---
+
+<header class="jcpro-section-head">
+  <div class="jcpro-section-head-main">
+    {index && (
+      <span class="jcpro-section-kicker">
+        <span class="jcpro-section-index">{index}</span>
+      </span>
+    )}
+    <HeadingTag class="jcpro-section-title">{title}</HeadingTag>
+    {subtitle && <p class="jcpro-section-subtitle">{subtitle}</p>}
+  </div>
+  {href && (
+    <a class="jcpro-section-link" href={href}>
+      <span>{linkLabel}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  )}
+</header>

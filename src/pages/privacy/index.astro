@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import { getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  title={`隐私说明 — ${site.name}`}
+  description={`${site.name} 的隐私处理原则：静态站点架构、本地浏览器计算与第三方外链提示。`}
+  canonicalPath="/privacy/"
+  activeNav="none"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '隐私说明' }]} />
+
+  <article class="jcpro-prose">
+    <h1>隐私说明</h1>
+    <p class="jcpro-lead">
+      {site.name} 坚持最小化数据接触原则。全站由预编译静态页面构成，没有用户账户体系、没有留言板、也不嵌入第三方广告追踪像素，因此我们不会索取或留存您的真实姓名、手机号、邮箱地址或付款凭据。
+    </p>
+
+    <h2>1. 浏览器端本地运算与检索</h2>
+    <p>
+      您在工具箱中输入的价格与流量数字、在横向对比器中勾选的品牌组合，以及在搜索框里键入的关键词，均完全在当前浏览器内存内处理。站内检索由客户端加载本地索引包并结合 WebAssembly 运行，查询字符串不会回传到任何自建数据库或外部画像服务。
+    </p>
+
+    <h2>2. 边缘网络与安全日志边界</h2>
+    <p>
+      当站点托管于现代静态分发网络后，基础设施运营商通常会依据自身合规要求保存短暂的基础访问记录（如请求时刻、来源网络地址与返回状态码），用途仅限于抵御异常流量攻击、排查资源故障与统计出口带宽消耗，本站无法借此识别具体自然人身份。
+    </p>
+
+    <h2>3. 安全响应头与本地存储</h2>
+    <p>
+      站点默认配置严格的内容安全策略（CSP），禁止内联不受控的外部脚本注入，也不依赖持久化追踪型 Cookie 记录跨站浏览轨迹。浏览器若缓存样式文件或搜索词典，仅用于加快二次打开速度，您可随时通过系统设置一键清除。
+    </p>
+
+    <h2>4. 跳出本站后的责任转移</h2>
+    <p>
+      当您通过目录外链前往各个服务商面板或打开 Telegram（{site.telegramHandle}）时，后续页面所采用的 Cookie 机制、注册表单与日志政策均归属对方站点独立管理。建议在外部平台填写信息前，养成单独使用别名邮箱与独立随机密码的安全习惯。
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .jcpro-prose {
+    max-width: 780px;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .jcpro-prose h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+  }
+
+  .jcpro-lead {
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin: 0 0 1.25rem;
+  }
+
+  .jcpro-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-prose p {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+</style>

@@ -1,0 +1,34 @@
+{
+  "name": "2027jichangseo-pro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2027机场精选 Pro — 独立机场推荐、品牌档案、套餐对比与选购决策站点（TASK 01）",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "typecheck": "tsc --noEmit",
+    "build": "astro build && pagefind --site dist",
+    "build:astro": "astro build",
+    "search:index": "pagefind --site dist",
+    "qa:ssot": "node scripts/verify-ssot.mjs",
+    "qa:all": "node scripts/run-all-qa.mjs",
+    "qa:originality": "node scripts/check-originality.mjs",
+    "qa:visual": "node scripts/check-template-diff.mjs",
+    "qa:browser": "node scripts/run-browser-qa.mjs",
+    "qa:secrets": "node scripts/scan-secrets.mjs",
+    "zip:deliver": "node scripts/package-zips.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "pagefind": "^1.4.0",
+    "typescript": "^5.9.0"
+  }
+}

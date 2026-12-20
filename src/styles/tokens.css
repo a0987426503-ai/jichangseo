@@ -1,0 +1,70 @@
+/* ==========================================================================
+   2027机场精选 Pro — Site DNA Design Tokens
+   Concept: Editorial Index Manual (Bauhaus × Nordic Industrial Catalog)
+   Namespace: --jcpro-*
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Cold Mineral Gray Paper & Architectural Ink */
+  --jcpro-canvas: #EEF1F2;
+  --jcpro-surface: #FAFBFC;
+  --jcpro-surface-muted: #E3E8EA;
+  --jcpro-ink: #161B20;
+  --jcpro-ink-muted: #4A5560;
+  --jcpro-rule: #C9D1D6;
+  --jcpro-rule-strong: #161B20;
+
+  /* Editorial Accent & Data Tone */
+  --jcpro-accent: #B83A2D;
+  --jcpro-accent-hover: #942B20;
+  --jcpro-accent-soft: #F5E5E3;
+  --jcpro-teal: #1E5C6B;
+  --jcpro-teal-hover: #164753;
+  --jcpro-teal-soft: #DCE8EB;
+
+  /* Chrome Surfaces (Non-white, non-dark header/footer) */
+  --jcpro-header-bg: #E6EAEB;
+  --jcpro-footer-bg: #DDE3E6;
+
+  /* Geometry & Layout */
+  --jcpro-radius: 3px;
+  --jcpro-radius-sm: 2px;
+  --jcpro-container: 1200px;
+  --jcpro-header-height: 64px;
+  --jcpro-touch-min: 40px;
+
+  /* Typography — Clean Industrial Sans & Tabular Mono */
+  --jcpro-font-heading: "OPPO Sans", "Sarasa Gothic SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --jcpro-font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --jcpro-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Type Scale */
+  --jcpro-text-xs: 0.75rem;      /* 12px */
+  --jcpro-text-sm: 0.875rem;     /* 14px */
+  --jcpro-text-base: 0.96875rem; /* 15.5px */
+  --jcpro-text-md: 1.0625rem;    /* 17px */
+  --jcpro-text-lg: 1.25rem;      /* 20px */
+  --jcpro-text-xl: 1.5rem;       /* 24px */
+  --jcpro-text-2xl: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+  --jcpro-text-3xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+
+  /* Spacing Scale */
+  --jcpro-space-1: 4px;
+  --jcpro-space-2: 8px;
+  --jcpro-space-3: 12px;
+  --jcpro-space-4: 16px;
+  --jcpro-space-5: 24px;
+  --jcpro-space-6: 32px;
+  --jcpro-space-7: 48px;
+  --jcpro-space-8: 64px;
+
+  /* Z-Index Layers */
+  --jcpro-z-base: 1;
+  --jcpro-z-sticky: 20;
+  --jcpro-z-header: 40;
+  --jcpro-z-drawer: 60;
+
+  /* Motion */
+  --jcpro-ease: cubic-bezier(0.2, 0, 0, 1);
+  --jcpro-duration: 160ms;
+}

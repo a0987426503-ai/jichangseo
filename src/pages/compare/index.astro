@@ -1,0 +1,198 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import BrandComparator from '@/components/tools/BrandComparator.astro';
+import { getAllBrands, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const brands = getAllBrands();
+---
+
+<BaseLayout
+  title={`套餐与品牌横向对比 — ${site.name}`}
+  description={`任选 2–3 家机场品牌并排对比起步价、周期、协议与优惠码，并附全部 ${brands.length} 家品牌周期价格总览表。`}
+  canonicalPath="/compare/"
+  activeNav="compare"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '套餐对比' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">套餐与品牌横向对比</h1>
+    <p class="jcpro-page-lead">
+      使用下方对比器自选 2–3 家品牌并排核对参数，或直接浏览全部 {brands.length} 家品牌的起步价周期总表。
+    </p>
+  </header>
+
+  <BrandComparator />
+
+  <section class="jcpro-sec" aria-labelledby="sec-all-prices">
+    <SectionHeader
+      index="02"
+      title={`全部 ${brands.length} 家品牌起步价总表`}
+      subtitle="按默认锁定顺序排列，未公开的周期统一标记“未公开”。"
+      level="h2"
+    />
+    <DisclosureNote variant="compact" />
+    <div class="jcpro-table-wrap">
+      <table class="jcpro-data-table">
+        <thead>
+          <tr>
+            <th>位次</th>
+            <th>品牌</th>
+            <th>按月入门</th>
+            <th>按年入门</th>
+            <th>买断包入门</th>
+            <th>公开码</th>
+            <th>跳转</th>
+          </tr>
+        </thead>
+        <tbody>
+          {brands.map((b) => (
+            <tr>
+              <td class="jcpro-mono">#{b.rank}</td>
+              <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+              <td class="jcpro-mono">{b.startingMonthlyCny !== null ? `¥${b.startingMonthlyCny}` : '未公开'}</td>
+              <td class="jcpro-mono">{b.startingAnnualCny !== null ? `¥${b.startingAnnualCny}` : '未公开'}</td>
+              <td class="jcpro-mono">{b.startingOnetimeCny !== null ? `¥${b.startingOnetimeCny}` : '未公开'}</td>
+              <td class="jcpro-mono">{b.couponCode ?? '未公开'}</td>
+              <td class="jcpro-actions">
+                <a href={`/brands/${b.slug}/`}>档案</a>
+                {' / '}
+                <a href={b.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">注册页</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="jcpro-sec jcpro-compare-guide" aria-labelledby="sec-compare-tips">
+    <SectionHeader
+      index="03"
+      title="横评阅读的四个实用校验点"
+      subtitle="避免仅凭某一栏数字最低就草率做决定。"
+      level="h2"
+    />
+    <div class="jcpro-tip-grid">
+      <article class="jcpro-tip-card">
+        <h3>先看周期性质再看总价</h3>
+        <p>同样标在九十至一百一十元区间，既有每月发放固定额度的按月重置年付，也有全年共享单一池子的弹性总量包。下单前点进对应品牌档案核查重置口径，防止把全年总额错读为月额度。</p>
+      </article>
+      <article class="jcpro-tip-card">
+        <h3>把流量余量折算进真实单价</h3>
+        <p>月付十元内档位看似门槛低，但若容量只有数 GB，则无法满足高清视频或大体积同步需求。先估计自己近两个月的常态峰值，再观察候选品牌在目标容量附近的边际升级价差。</p>
+      </article>
+      <article class="jcpro-tip-card">
+        <h3>对照优惠码与净价条件</h3>
+        <p>归档中的部分品牌记录了公开优惠码，另一些则保持净价无码。由于特惠活动包常不叠加额外折减，建议以结账页实时计算的实付总额作为唯一决策依据。</p>
+      </article>
+      <article class="jcpro-tip-card">
+        <h3>保留双协议或独立备用意识</h3>
+        <p>面对较旧设备或复杂家庭宽带环境，同时提供两类传输协议的品牌在切换容错上更灵活。重要远程协作场景下，与其把所有预算压在单一大额包，不如搭配一份小额独立备用。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 72ch;
+  }
+
+  .jcpro-sec {
+    margin-top: 2.5rem;
+  }
+
+  .jcpro-table-wrap {
+    margin-top: 0.75rem;
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.86rem;
+  }
+
+  .jcpro-data-table th {
+    text-align: left;
+    padding: 0.65rem 0.7rem;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .jcpro-data-table td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+  }
+
+  .jcpro-data-table a {
+    color: var(--jcpro-teal, #1e5c6b);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .jcpro-data-table a:hover {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-mono {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .jcpro-actions {
+    white-space: nowrap;
+  }
+
+  .jcpro-tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+    margin-top: 0.75rem;
+  }
+
+  .jcpro-tip-card {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding: 1rem;
+  }
+
+  .jcpro-tip-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .jcpro-tip-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+</style>

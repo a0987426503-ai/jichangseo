@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T19:55:00+08:00",
+  "project": {
+    "name": "2027机场精选 Pro",
+    "domain": "https://2027jichangseo.pro/",
+    "workspace": "d:\\公司赞助\\2027jichangseo.pro",
+    "workspaceState": "EMPTY_NEW_PROJECT",
+    "gitInitialized": false,
+    "internalOnlyNote": "治理文件，禁止进入 public/、dist/ 或部署产物"
+  },
+  "layeredStatus": {
+    "PLANNING_COMPLETE": "PASS",
+    "SOURCE_IMPLEMENTED": "IN_PROGRESS",
+    "SITE_ACCEPTANCE_PASS": "NOT_STARTED",
+    "PRODUCTION_DEPLOYED": "NOT_DEPLOYED"
+  },
+  "userRulings20261220": {
+    "ruling1_noBrandTopicNavOrFooterSection": true,
+    "ruling2_missingFieldDisplay": "真实展示 | 未公开 | 未检测 | 省略（严禁 待核实/未知/不确定）",
+    "ruling3_rankingOrder": "严格沿用母版第十二部分既定锁存顺序，不重新随机",
+    "ruling4_yunjiexianSlug": "yunjiexian",
+    "ruling4_note": "2026-12-20 最终整改裁决由 yunjixiexian 统一修正为 yunjiexian",
+    "ruling5_gitAuthorized": false
+  },
+  "masterInstruction": {
+    "source": "用户本轮粘贴《最高指令_20261220_完整网站实际交付与分层验收永久规则更新完整版.txt》全文",
+    "excludedProjectSpecificSections": [
+      "科学梯子2027专项增强规则（仅适用 kexuetizi2027.click）",
+      "历史项目只读归档：2027梯子推荐旧配置（禁止继承）"
+    ],
+    "enabledPermanentRules20261220": {
+      "homepageBrandRestraint": true,
+      "minimalistHeaderNoiseReduction": true,
+      "realSiteDeliveryLayeredAcceptance": true,
+      "originalityPreCheckAndAttributionLoop": true,
+      "trial10OriginalityGateBeforeBulk": true,
+      "updatedAffiliateUrlsJilianyunAndGuangnianti": true,
+      "historicalBaselineReuse": true,
+      "dataArithmeticAndFrontendVisibilityZeroError": true,
+      "userOwnsModelSelection": true,
+      "autoZipDelivery": true
+    },
+    "substantiveConflictsFlagged": [
+      "页脚「环球梯核心专题中心」(2026-12-17 C.2/第八部分§2.C) vs 禁止品牌专题入口(A-2/2026-12-20§3.2) -> 暂按更严格规则：不设品牌专题专区",
+      "禁用词「待核实/未知/不确定」(第六部分§5) vs 未知字段标注「未公开/未检测/待核实」(2026-12-20§4.5) -> 需用户裁决公开呈现口径",
+      "Git 用户独占禁止未授权 init/commit(第一部分§12.3/第十三部分§7.1) vs 默认允许本地 Git init/commit(第二十四部分§6.4) -> 暂按从严：未执行 git init",
+      "/go/<slug> 重定向网关(第二部分原始正文) vs 禁止重定向/中间 /go/ 包装(2026-12-20 极连云/光年梯新规) -> 暂按最新：直出完整 affiliateUrl",
+      "第4-6与10-20名随机持久化(第六部分§2) vs 第十二部分锁存顺序 -> 需用户确认沿用还是重新生成一次持久化",
+      "第十二部分 云界线 slug 拼写 yunjixiexian vs yunjiexianaff.com -> 建议确认为 yunjiexian",
+      "20家核心档案优惠码 null 与历史23家归档旧优惠码差异 -> 严格锁定20家核心档案，隔离23家历史归档"
+    ]
+  },
+  "environment": {
+    "os": "Windows",
+    "shell": "Windows PowerShell 5.1",
+    "node": "v24.21.0",
+    "npmCmd": "11.19.0",
+    "npmPs1Note": "ExecutionPolicy blocks npm.ps1; use npm.cmd",
+    "git": "2.56.0.windows.1",
+    "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "edgePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "agyFast": {
+    "pluginPath": "C:\\Users\\Administrator\\.gemini\\config\\plugins\\agy-fast",
+    "pluginVersion": "0.4.0",
+    "reinstallRequired": false,
+    "tools": {
+      "mcp_agy-fast_fast_batch_search": "REGISTERED_AND_TESTED_IN_SESSION",
+      "mcp_agy-fast_fast_quick_outline": "REGISTERED_IN_SESSION_NOT_CALLED_EMPTY_WORKSPACE",
+      "mcp_agy-fast_fast_read_slices": "REGISTERED_IN_SESSION_NOT_CALLED_EMPTY_WORKSPACE",
+      "mcp_agy-fast_fast_apply_edits": "REGISTERED_AND_TESTED_IN_SESSION",
+      "mcp_agy-fast_fast_run_checks": "REGISTERED_IN_SESSION_NOT_CALLED_EMPTY_WORKSPACE"
+    }
+  },
+  "historicalBaseline": {
+    "readOnlyStrict": true,
+    "reusedSource": "d:\\公司赞助\\tizipaihang2027.click\\qa\\baseline\\",
+    "generatedAtUtc": "2026-12-19T05:41:51.702Z to 2026-12-19T05:43:39.690Z",
+    "coveredSitesInBaseline": 41,
+    "coveredHtmlFiles": 6232,
+    "coveredParsedPages": 6211,
+    "coveredFaqPairsRendered": 26079,
+    "coveredFaqUniqueQuestions": 25094,
+    "coveredScreenshots": 82,
+    "baselineFilesSha256": {
+      "historical-inventory.json": {
+        "bytes": 16589,
+        "sha256": "E1E070024F88DFA93DE3A51A67DCCEB8524510B507A11AFD4BE147D6280242D1"
+      },
+      "historical-visual-baseline.json": {
+        "bytes": 299540,
+        "sha256": "D3F9EC8B5A5AAC1897B262DEF8FD1D0E04F282D0B7C22CF50536E3003F54CE29"
+      },
+      "historical-corpus.json": {
+        "bytes": 145302976,
+        "sha256": "977475F5C4715A6CFC08492C64C7665B6CB57E77717CAEC4D70FB22914BED5FB"
+      }
+    },
+    "actualSiblingDirs": 43,
+    "baselineSitesModifiedAfterCutoff": 0,
+    "deltaSitesRequiringIncrementalUpdate": [
+      {
+        "name": "tizipaihang2027.click",
+        "distHtml": 243,
+        "distLastWrite": "2026-12-20 15:43:19"
+      },
+      {
+        "name": "jichangss2027.top",
+        "distHtml": 244,
+        "distLastWrite": "2026-12-20 18:52:13"
+      }
+    ],
+    "projectedTotalSitesAfterDelta": 43,
+    "projectedTotalHtmlAfterDelta": 6719
+  },
+  "contactAndFooterRedlines": {
+    "telegramHandle": "@swbl1100",
+    "telegramUrl": "https://t.me/swbl1100",
+    "bannedTelegramHandles": ["@ace668811"],
+    "frontendRssAllowed": false,
+    "frontendSitemapAllowed": false,
+    "machineEndpointsRequired": [
+      "/robots.txt",
+      "/sitemap-index.xml",
+      "/rss.xml",
+      "/llms.txt",
+      "/llms-full.txt"
+    ],
+    "minFooterSections": 7
+  },
+  "qualityThresholds": {
+    "crossSiteContentOverlapMaxPercent": 5.0,
+    "crossSiteTemplateVisualSimilarityMaxPercent": 5.0,
+    "zeroToleranceDuplicates": ["title", "faq", "paragraph", "mechanicalSynonymSwap"],
+    "faqMinChineseChars": 50,
+    "faqDomJsonLdAlignment": "1:1",
+    "minViewportWidthPx": 320,
+    "maxHorizontalOverflowPx": 0,
+    "outboundRel": "nofollow sponsored noopener noreferrer",
+    "outboundTarget": "_blank",
+    "banHuanqiuti15CnyPlan": true
+  },
+  "contentPlan": {
+    "totalArticlesTarget": 200,
+    "batches": {
+      "batch1": 20,
+      "batch2": 20,
+      "batch3": 100,
+      "batch4": 60
+    },
+    "trialProductionArticlesIncludedInBatch1": 10,
+    "trialMinDistinctArticleTypes": 5,
+    "internalTechnicalShardSize": 10,
+    "totalShards": 20,
+    "faqPerArticle": 10,
+    "faqPerBrand": 10,
+    "arithmeticCheck": {
+      "articlesSum": "20+20+100+60=200",
+      "brandFaqs": "20*10=200",
+      "articleFaqs": "200*10=2000",
+      "brandPlusArticleFaqsMin": 2200,
+      "note": "首页及独立 /faq/ 页面问答另计，终验必须区分去重唯一数与页面渲染数"
+    }
+  },
+  "ssotSummary": {
+    "coreBrandsCount": 20,
+    "totalReferencePlansCount": 78,
+    "huanqiutiActivePlansCount": 10,
+    "otherBrandsPlansCount": 68,
+    "huanqiuti15CnyPlanStatus": "PERMANENTLY_BANNED_FROM_ACTIVE_DATA",
+    "snapshotCaliber": "2026-12 归档参考口径（以品牌结账页实显为准，非实时价格保证）",
+    "updatedUrls20261220": {
+      "jilianyun": "https://vipmjj01.jlyvipaff.com/#/?code=jwCMOvQO",
+      "guangnianti": "https://gnt001.gntvipaff.cc/#/?code=bB9oEFva"
+    },
+    "brands": [
+      { "rank": 1, "name": "环球梯", "slug": "huanqiuti", "rule": "fixed_rank_1", "officialUrl": null, "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0", "inviteCode": "j5VBUvw0", "couponCode": "HQ66", "line": "IEPL 物理专线", "protocol": "VLESS", "planCount": 10 },
+      { "rank": 2, "name": "大佬云", "slug": "dalaoyun", "rule": "fixed_rank_2", "officialUrl": null, "affiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa", "inviteCode": "Iz1GlCVa", "couponCode": "dly88", "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 7 },
+      { "rank": 3, "name": "云界线", "slug": "yunjiexian", "rule": "fixed_rank_3", "officialUrl": null, "affiliateUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc", "inviteCode": "6Y9vSMcc", "couponCode": "yjx888", "line": "IEPL 专线", "protocol": "VLESS", "planCount": 2 },
+      { "rank": 4, "name": "榴莲云", "slug": "liulianyun", "rule": "persisted_random_4_to_6", "officialUrl": null, "affiliateUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G", "inviteCode": "MsZP3u7G", "couponCode": "ll88", "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 5 },
+      { "rank": 5, "name": "闪电鼠", "slug": "shandianshu", "rule": "persisted_random_4_to_6", "officialUrl": null, "affiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=iDcKeUkn", "inviteCode": "iDcKeUkn", "couponCode": "sds88", "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 4 },
+      { "rank": 6, "name": "神行加速", "slug": "shenxingjiasu", "rule": "persisted_random_4_to_6", "officialUrl": null, "affiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc", "inviteCode": "6tQ7zHUc", "couponCode": "sx0077", "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 4 },
+      { "rank": 7, "name": "闪跃", "slug": "shanyue", "rule": "fixed_rank_7", "officialUrl": null, "affiliateUrl": "https://pps123.flashleapaff.com/#/?code=bXTk7wDp", "inviteCode": "bXTk7wDp", "couponCode": "shanyue", "line": "IEPL 专线", "protocol": "VLESS", "planCount": 6 },
+      { "rank": 8, "name": "极连云", "slug": "jilianyun", "rule": "fixed_rank_8", "officialUrl": null, "affiliateUrl": "https://vipmjj01.jlyvipaff.com/#/?code=jwCMOvQO", "inviteCode": "jwCMOvQO", "couponCode": "JLY888", "line": "IPLC / IEPL 专线", "protocol": "Trojan + VLESS", "planCount": 3, "urlUpdated20261220": true },
+      { "rank": 9, "name": "光速云", "slug": "guangsuyun", "rule": "fixed_rank_9", "officialUrl": "https://gscloud.icu/", "affiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90", "inviteCode": "E0h6nk90", "couponCode": "AMM", "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 3 },
+      { "rank": 10, "name": "光年梯", "slug": "guangnianti", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=bB9oEFva", "inviteCode": "bB9oEFva", "couponCode": "GNT80", "line": "IEPL 专线", "protocol": "VLESS", "planCount": 3, "urlUpdated20261220": true },
+      { "rank": 11, "name": "梯子云", "slug": "tiziyun", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB", "inviteCode": "Sp0UiVhB", "couponCode": null, "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 4 },
+      { "rank": 12, "name": "可信云", "slug": "kexinyun", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://everett7623.kosingaff.com/#/?code=sFKkfEYs", "inviteCode": "sFKkfEYs", "couponCode": "kxy80", "line": "IPLC / IEPL 专线", "protocol": "VLESS", "planCount": 2 },
+      { "rank": 13, "name": "浪网", "slug": "langwang", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH", "inviteCode": "eX0eW9FH", "couponCode": null, "line": "BGP 多线 / 专线出口", "protocol": "VLESS + Trojan", "planCount": 4 },
+      { "rank": 14, "name": "暮光加速", "slug": "muguangjiasu", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV", "inviteCode": "JSEqkYiV", "couponCode": null, "line": "IPLC / BGP 专线", "protocol": "VLESS", "planCount": 4 },
+      { "rank": 15, "name": "快狸", "slug": "kuaili", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F", "inviteCode": "e0cAmK7F", "couponCode": "kl888", "line": "IPLC / 专线", "protocol": "VLESS", "planCount": 1 },
+      { "rank": 16, "name": "边缘节点", "slug": "bianyuanjiedian", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=mLLL6h6F", "inviteCode": "mLLL6h6F", "couponCode": "xk808", "line": "IPLC / VLESS 专线", "protocol": "VLESS", "planCount": 2 },
+      { "rank": 17, "name": "飞V", "slug": "feiv", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB", "inviteCode": "gpjPGyNB", "couponCode": null, "line": "IEPL / BGP 专线", "protocol": "VLESS", "planCount": 4 },
+      { "rank": 18, "name": "速界", "slug": "sujie", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=kcoensXG", "inviteCode": "kcoensXG", "couponCode": "sujie888", "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 2 },
+      { "rank": 19, "name": "隐形人", "slug": "yinxingren", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7", "inviteCode": "eoNgb3g7", "couponCode": null, "line": "IEPL / IPLC 专线", "protocol": "VLESS", "planCount": 4 },
+      { "rank": 20, "name": "灵动云", "slug": "lingdongyun", "rule": "persisted_random_10_to_20", "officialUrl": null, "affiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH", "inviteCode": "RpGCuoDH", "couponCode": null, "line": "IEPL / IPLC 专线", "protocol": "VLESS + Trojan", "planCount": 4 }
+    ]
+  },
+  "siteDna": {
+    "concept": "精密导览图册 / 瑞式选购目录（Editorial Index Manual）",
+    "cssPrefix": "jcpro-",
+    "colors": {
+      "canvas": "#EEF1F2",
+      "surface": "#FAFBFC",
+      "surfaceMuted": "#E3E8EA",
+      "ink": "#161B20",
+      "inkMuted": "#4A5560",
+      "rule": "#C9D1D6",
+      "accent": "#B83A2D",
+      "accentHover": "#942B20",
+      "teal": "#1E5C6B",
+      "headerBg": "#E6EAEB",
+      "footerBg": "#DDE3E6"
+    },
+    "typography": {
+      "heading": "HarmonyOS Sans SC, MiSans, PingFang SC, Microsoft YaHei UI, system-ui, sans-serif",
+      "body": "PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans SC, system-ui, sans-serif",
+      "mono": "JetBrains Mono, Cascadia Mono, Consolas, ui-monospace, monospace"
+    }
+  },
+  "permissions": {
+    "cloudflareProjectOrDeploy": false,
+    "dnsOrNameserverOrSsl": false,
+    "domainBinding": false,
+    "githubRemoteOrPush": false,
+    "localGitInitOrCommit": false,
+    "gscOrBingSubmit": false,
+    "modifyHistoricalBlogs": false
+  }
+}

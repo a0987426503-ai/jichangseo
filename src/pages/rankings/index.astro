@@ -1,0 +1,246 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/site/Breadcrumb.astro';
+import DisclosureNote from '@/components/site/DisclosureNote.astro';
+import BrandLedgerRow from '@/components/site/BrandLedgerRow.astro';
+import { getAllBrands, getRankingLock, getSiteConfig } from '@/lib/data/ssot';
+
+const site = getSiteConfig();
+const brands = getAllBrands();
+const lock = getRankingLock();
+
+const protocolSet = new Set<string>();
+for (const b of brands) {
+  for (const p of b.protocols) protocolSet.add(p);
+}
+const protocols = Array.from(protocolSet);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.name} 完整机场排行榜`,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: brands.length,
+  itemListElement: brands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: new URL(`/brands/${b.slug}/`, site.origin).toString()
+  }))
+};
+---
+
+<BaseLayout
+  title={`机场排行榜（全部 ${brands.length} 家）— ${site.name}`}
+  description={`完整展示 ${brands.length} 家已归档机场品牌的统一排序台账，支持按付款周期与协议筛选，并可临时切换参考最低月付视图。`}
+  canonicalPath="/rankings/"
+  activeNav="rankings"
+  jsonLd={itemListSchema}
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '排行榜' }]} />
+
+  <header class="jcpro-page-head">
+    <h1 class="jcpro-page-title">2027 机场综合排行榜（全部 {brands.length} 家）</h1>
+    <p class="jcpro-page-lead">
+      默认采用锁定业务顺序（快照日期：{lock.lockedAt}），支持按付款周期与协议筛选；若切换价格排序，仅用于辅助比价，不代表默认业务锁定排名。
+    </p>
+  </header>
+
+  <DisclosureNote variant="ranking" />
+
+  <div class="jcpro-filter-bar" role="region" aria-label="排行榜筛选与排序">
+    <div class="jcpro-filter-field">
+      <label for="rk-cycle">付款周期</label>
+      <select id="rk-cycle">
+        <option value="all">全部周期</option>
+        <option value="monthly">提供月付</option>
+        <option value="annual">提供年付</option>
+        <option value="onetime">提供不限时</option>
+      </select>
+    </div>
+
+    <div class="jcpro-filter-field">
+      <label for="rk-protocol">传输协议</label>
+      <select id="rk-protocol">
+        <option value="all">全部协议</option>
+        {protocols.map((proto) => (
+          <option value={proto}>{proto}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="jcpro-filter-field">
+      <label for="rk-sort">排序视图</label>
+      <select id="rk-sort">
+        <option value="locked">默认锁定排序</option>
+        <option value="monthly_asc">参考最低月付升序（辅助视图）</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="jcpro-sort-notice" id="rk-notice" aria-live="polite">
+    当前显示全部 {brands.length} 家品牌（默认锁定业务顺序）。
+  </p>
+
+  <p class="jcpro-aff-hint">含推广链接，通过链接注册可能为本站带来佣金。点击“档案”可查看完整套餐与说明。</p>
+
+  <div class="jcpro-ledger-wrap">
+    <table class="jcpro-ledger-table">
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>品牌与定位</th>
+          <th>线路与协议</th>
+          <th>参考起步</th>
+          <th>归档档位</th>
+          <th class="jcpro-th-right">操作</th>
+        </tr>
+      </thead>
+      <tbody id="rk-tbody">
+        {brands.map((brand) => (
+          <BrandLedgerRow brand={brand} showAffiliateLink={true} showLineType={true} />
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const cycleEl = document.getElementById('rk-cycle');
+    const protoEl = document.getElementById('rk-protocol');
+    const sortEl = document.getElementById('rk-sort');
+    const tbody = document.getElementById('rk-tbody');
+    const notice = document.getElementById('rk-notice');
+    if (!cycleEl || !protoEl || !sortEl || !tbody || !notice) return;
+
+    const rows = Array.from(tbody.querySelectorAll('[data-brand-row]'));
+
+    function applyFilterAndSort() {
+      const cycle = cycleEl.value;
+      const proto = protoEl.value;
+      const sort = sortEl.value;
+
+      const sorted = [...rows].sort((a, b) => {
+        if (sort === 'monthly_asc') {
+          const pa = Number(a.getAttribute('data-min-monthly') || '999999');
+          const pb = Number(b.getAttribute('data-min-monthly') || '999999');
+          if (pa !== pb) return pa - pb;
+        }
+        return Number(a.getAttribute('data-rank') || '999') - Number(b.getAttribute('data-rank') || '999');
+      });
+
+      let visibleCount = 0;
+      for (const row of sorted) {
+        const cycles = (row.getAttribute('data-cycles') || '').split(',').filter(Boolean);
+        const protos = (row.getAttribute('data-protocols') || '').split(',').filter(Boolean);
+        const matchCycle = cycle === 'all' || cycles.includes(cycle);
+        const matchProto = proto === 'all' || protos.includes(proto);
+        const show = matchCycle && matchProto;
+        row.hidden = !show;
+        if (show) visibleCount += 1;
+        tbody.appendChild(row);
+      }
+
+      if (sort === 'monthly_asc') {
+        notice.textContent = `当前筛选匹配 ${visibleCount} 家。提示：现为“参考最低月付升序”辅助比价视图，非默认业务锁定排名。`;
+      } else {
+        notice.textContent = `当前筛选匹配 ${visibleCount} 家（默认锁定业务顺序）。`;
+      }
+    }
+
+    [cycleEl, protoEl, sortEl].forEach((el) => el.addEventListener('change', applyFilterAndSort));
+  })();
+</script>
+
+<style>
+  .jcpro-page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .jcpro-page-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .jcpro-page-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--jcpro-ink-muted, #4a5560);
+    max-width: 72ch;
+  }
+
+  .jcpro-filter-bar {
+    margin-top: 1.15rem;
+    padding: 1rem;
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .jcpro-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .jcpro-filter-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .jcpro-filter-field select {
+    min-height: 40px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: #ffffff;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-sort-notice {
+    margin: 0.85rem 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--jcpro-teal, #1e5c6b);
+  }
+
+  .jcpro-aff-hint {
+    margin: 0 0 0.65rem;
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+  }
+
+  .jcpro-ledger-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--jcpro-ink, #161b20);
+    background: var(--jcpro-surface, #fafbfc);
+  }
+
+  .jcpro-ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+  }
+
+  .jcpro-ledger-table thead th {
+    text-align: left;
+    padding: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--jcpro-surface-muted, #e3e8ea);
+    border-bottom: 1px solid var(--jcpro-ink, #161b20);
+    white-space: nowrap;
+  }
+
+  .jcpro-ledger-table thead th.jcpro-th-right {
+    text-align: right;
+  }
+</style>

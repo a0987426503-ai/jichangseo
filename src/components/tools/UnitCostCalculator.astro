@@ -1,0 +1,240 @@
+---
+---
+
+<section class="jcpro-tool" id="unit-cost-calc" aria-labelledby="tool-unit-title">
+  <div class="jcpro-tool__head">
+    <h2 id="tool-unit-title" class="jcpro-tool__title">02 单 GB 成本与月均换算器</h2>
+    <p class="jcpro-tool__desc">
+      输入任意套餐总价、周期月数与流量配额，实时换算月均费用、周期总流量与每 GB 参考成本，内置空值与除零校验。
+    </p>
+  </div>
+
+  <div class="jcpro-calc-grid">
+    <div class="jcpro-field">
+      <label for="uc-price">套餐总价（¥）</label>
+      <input id="uc-price" type="number" min="0.01" step="0.01" value="96" />
+    </div>
+    <div class="jcpro-field">
+      <label for="uc-months">覆盖月数（月）</label>
+      <input id="uc-months" type="number" min="1" step="1" value="12" />
+    </div>
+    <div class="jcpro-field">
+      <label for="uc-quota">流量配额（GB）</label>
+      <input id="uc-quota" type="number" min="1" step="1" value="60" />
+    </div>
+    <div class="jcpro-field">
+      <label for="uc-quota-mode">流量口径</label>
+      <select id="uc-quota-mode">
+        <option value="per_month">每月重置（输入为单月流量）</option>
+        <option value="total">整个周期总量（如不限时/一次性）</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="jcpro-calc-error" id="uc-error" role="alert" hidden></div>
+
+  <div class="jcpro-calc-results" aria-live="polite">
+    <div class="jcpro-metric">
+      <span class="jcpro-metric__label">月均支出</span>
+      <strong class="jcpro-metric__val" id="uc-out-monthly">¥8.00</strong>
+    </div>
+    <div class="jcpro-metric">
+      <span class="jcpro-metric__label">周期总流量</span>
+      <strong class="jcpro-metric__val" id="uc-out-total-gb">720 GB</strong>
+    </div>
+    <div class="jcpro-metric">
+      <span class="jcpro-metric__label">参考单 GB 成本</span>
+      <strong class="jcpro-metric__val is-accent" id="uc-out-unit">¥0.133/GB</strong>
+    </div>
+    <div class="jcpro-metric">
+      <span class="jcpro-metric__label">每 100GB 折算</span>
+      <strong class="jcpro-metric__val" id="uc-out-per100">¥13.33</strong>
+    </div>
+  </div>
+
+  <p class="jcpro-calc-hint">
+    提示：部分机场节点存在倍率差异（如 1.5× / 2×），实际可用流量需结合节点倍率折算，请勿仅凭名义单价做唯一判断。
+  </p>
+</section>
+
+<script is:inline>
+  (() => {
+    const priceEl = document.getElementById('uc-price');
+    const monthsEl = document.getElementById('uc-months');
+    const quotaEl = document.getElementById('uc-quota');
+    const modeEl = document.getElementById('uc-quota-mode');
+    const errEl = document.getElementById('uc-error');
+    const outMonthly = document.getElementById('uc-out-monthly');
+    const outTotalGb = document.getElementById('uc-out-total-gb');
+    const outUnit = document.getElementById('uc-out-unit');
+    const outPer100 = document.getElementById('uc-out-per100');
+    if (!priceEl || !monthsEl || !quotaEl || !modeEl || !errEl || !outMonthly || !outTotalGb || !outUnit || !outPer100) return;
+
+    function clearOutputs() {
+      outMonthly.textContent = '—';
+      outTotalGb.textContent = '—';
+      outUnit.textContent = '—';
+      outPer100.textContent = '—';
+    }
+
+    function update() {
+      const priceStr = priceEl.value.trim();
+      const monthsStr = monthsEl.value.trim();
+      const quotaStr = quotaEl.value.trim();
+
+      if (!priceStr || !monthsStr || !quotaStr) {
+        errEl.textContent = '请完整填写套餐总价、覆盖月数与流量配额。';
+        errEl.removeAttribute('hidden');
+        clearOutputs();
+        return;
+      }
+
+      const price = Number(priceStr);
+      const months = Number(monthsStr);
+      const quota = Number(quotaStr);
+
+      if (!Number.isFinite(price) || price <= 0) {
+        errEl.textContent = '套餐总价必须为大于 0 的数字。';
+        errEl.removeAttribute('hidden');
+        clearOutputs();
+        return;
+      }
+      if (!Number.isFinite(months) || months <= 0) {
+        errEl.textContent = '覆盖月数必须大于 0，不能为 0 或负数。';
+        errEl.removeAttribute('hidden');
+        clearOutputs();
+        return;
+      }
+      if (!Number.isFinite(quota) || quota <= 0) {
+        errEl.textContent = '流量配额必须大于 0 GB，避免除零误差。';
+        errEl.removeAttribute('hidden');
+        clearOutputs();
+        return;
+      }
+
+      errEl.setAttribute('hidden', '');
+      errEl.textContent = '';
+
+      const monthly = price / months;
+      const totalGb = modeEl.value === 'per_month' ? quota * months : quota;
+      const unitCost = price / totalGb;
+      const per100 = unitCost * 100;
+
+      outMonthly.textContent = `¥${monthly.toFixed(2)}`;
+      outTotalGb.textContent = `${totalGb.toLocaleString('zh-CN', { maximumFractionDigits: 1 })} GB`;
+      outUnit.textContent = `¥${unitCost.toFixed(3)}/GB`;
+      outPer100.textContent = `¥${per100.toFixed(2)}`;
+    }
+
+    [priceEl, monthsEl, quotaEl, modeEl].forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    update();
+  })();
+</script>
+
+<style>
+  .jcpro-tool {
+    background: var(--jcpro-surface, #fafbfc);
+    border: 1px solid var(--jcpro-ink, #161b20);
+    padding: 1.25rem;
+  }
+
+  .jcpro-tool__head {
+    border-bottom: 1px solid var(--jcpro-rule, #c9d1d6);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-tool__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .jcpro-tool__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    line-height: 1.6;
+  }
+
+  .jcpro-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .jcpro-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .jcpro-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .jcpro-field input,
+  .jcpro-field select {
+    min-height: 40px;
+    padding: 0 0.65rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    border-radius: 2px;
+    background: #ffffff;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-calc-error {
+    margin-bottom: 0.85rem;
+    padding: 0.6rem 0.75rem;
+    border-left: 3px solid var(--jcpro-accent, #b83a2d);
+    background: #f9ebe9;
+    color: #7e2219;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .jcpro-calc-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .jcpro-metric {
+    padding: 0.85rem;
+    border: 1px solid var(--jcpro-rule, #c9d1d6);
+    background: var(--jcpro-canvas, #eef1f2);
+  }
+
+  .jcpro-metric__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    margin-bottom: 0.3rem;
+  }
+
+  .jcpro-metric__val {
+    font-family: var(--jcpro-font-mono, monospace);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--jcpro-ink, #161b20);
+  }
+
+  .jcpro-metric__val.is-accent {
+    color: var(--jcpro-accent, #b83a2d);
+  }
+
+  .jcpro-calc-hint {
+    margin: 0.85rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--jcpro-ink-muted, #4a5560);
+    line-height: 1.6;
+  }
+</style>
